@@ -1,6 +1,6 @@
 window.PROSPECT_RETENTION_CURVE = Object.freeze({
-  "snapshotId": "savant-2026-11-28-0730-trial-ytd-v1",
-  "asOf": "2026-11-28",
+  "snapshotId": "savant-2026-11-29-0730-trial-ytd-v1",
+  "asOf": "2026-11-29",
   "minimumSample": 20,
   "months": [
     1,
@@ -20,20 +20,20 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
       98,
       93.2,
       86.2,
-      78.9,
+      79,
       68.4,
-      55.7,
+      55.6,
       38,
       30.5
     ],
     "samples": [
-      1871,
+      1875,
       1788,
-      1686,
+      1689,
       1468,
-      1415,
-      1222,
-      990,
+      1418,
+      1225,
+      992,
       484,
       174
     ]
@@ -52,12 +52,12 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
         30.5
       ],
       "samples": [
-        673,
+        674,
         642,
-        600,
+        601,
         537,
         513,
-        480,
+        483,
         432,
         287,
         174
@@ -69,18 +69,18 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
         98.6,
         94,
         86.5,
-        79.4,
+        79.5,
         73.3,
         57.8,
         33,
         null
       ],
       "samples": [
-        538,
+        541,
         515,
-        497,
+        498,
         430,
-        417,
+        420,
         363,
         325,
         197,
@@ -95,7 +95,7 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
         80.6,
         72,
         59.5,
-        43.8,
+        43.9,
         null,
         null
       ],
@@ -106,7 +106,7 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
         309,
         304,
         252,
-        194,
+        196,
         0,
         0
       ]
@@ -115,7 +115,7 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
       "rates": [
         100,
         96.8,
-        92.1,
+        92.2,
         87,
         79,
         69.3,
@@ -126,7 +126,7 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
       "samples": [
         268,
         250,
-        229,
+        230,
         192,
         181,
         127,
