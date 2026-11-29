@@ -1,6 +1,6 @@
 window.PROSPECT_EVENT_HISTORY = Object.freeze({
-  "snapshotId": "savant-2026-11-29-0730-trial-ytd-v1",
-  "asOf": "2026-11-29",
+  "snapshotId": "savant-2026-11-30-0730-trial-ytd-v1",
+  "asOf": "2026-11-30",
   "latestEventId": "event-2026-high",
   "scoringVersion": "v7-operational-member-denominator",
   "memberDefinition": {
