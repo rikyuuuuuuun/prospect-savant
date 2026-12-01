@@ -5,6 +5,7 @@ import { parseFrozenJson } from '../scripts/trial-publication.mjs';
 import { RETENTION_PERIODS } from '../scripts/metric-retention-evidence.mjs';
 import { readETeamMetrics, validateETeamDetails, E_EVALUATION_START, selectETeamMemberMonthlyComparison, includeETeam } from '../scripts/e-team-metrics.mjs';
 import { projectContinuousScores, continuousScore } from '../scripts/continuous-scores.mjs';
+import { applyMemberMonthlyDelta, buildMemberMonthlyComparison, previousMonthEnd } from '../scripts/member-monthly-change.mjs';
 import { aggregateDispositionTrials, buildTrialAnalyticsQuality } from '../scripts/trial-analytics-disposition.mjs';
 import { eMetricSourceRows } from './support/e-team.mjs';
 
@@ -104,23 +105,32 @@ test('E source errors, anonymous field additions and five-team reconciliation di
   assert.throws(() => validateETeamDetails(data), /TOTAL_MISMATCH|ANNUAL/);
 });
 
-test('whole membership compares A–E with the saved month-end total across E launch', async () => {
-  const { data, events } = await fixture();
-  const before = structuredClone(data);
-  const result = projectContinuousScores(data, events).data;
-  const baseline = data.memberMonthlyComparison.headline.members;
-  assert.equal(result.headline.monthlyDelta, data.headline.members + 4 - baseline);
-  assert.equal(result.memberMonthlyComparison.headline.members, baseline);
-  assert.equal(result.memberMonthlyComparison.teams.find(team => team.id === 'E').members, 0);
-  assert.equal(result.teams.find(team => team.id === 'E').monthlyDelta, 4);
-  assert.equal(result.teams.reduce((sum, team) => sum + team.monthlyDelta, 0), result.headline.monthlyDelta);
-  assert.deepEqual(data, before);
-  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  const expression = html.match(/const headlineMemberDeltaComparable = ([\s\S]*?);/)[1];
-  const renderable = new Function('data', 'memberDeltaComparable', 'eTeam', `return ${expression}`);
-  assert.equal(renderable(result, true, result.eTeam), true);
-  assert.equal(renderable(data, true, data.eTeam), false);
-});
+for (const [asOf, eBaseline] of [['2026-11-30', 0], ['2026-12-01', 3]]) {
+  test(`whole membership compares A–E with the saved month-end total on ${asOf}`, async () => {
+    const { data, events } = await fixture();
+    // These scenarios exercise membership projection without date-bound activity histories.
+    delete data.eTeam.analysis;
+    data.asOf = data.eTeam.asOf = data.eTeam.metrics.asOf = asOf;
+    const previousAsOf = previousMonthEnd(asOf);
+    data.memberMonthlyComparison = buildMemberMonthlyComparison({ ...data, asOf: previousAsOf, asOfLabel: previousAsOf });
+    applyMemberMonthlyDelta(data);
+    if (eBaseline) data.eTeam.memberMonthlyComparison = { asOf: previousAsOf, members: eBaseline };
+    const before = structuredClone(data);
+    const result = projectContinuousScores(data, events).data;
+    const baseline = data.memberMonthlyComparison.headline.members + eBaseline;
+    assert.equal(result.headline.monthlyDelta, data.headline.members + 4 - baseline);
+    assert.equal(result.memberMonthlyComparison.headline.members, baseline);
+    assert.equal(result.memberMonthlyComparison.teams.find(team => team.id === 'E').members, eBaseline);
+    assert.equal(result.teams.find(team => team.id === 'E').monthlyDelta, 4 - eBaseline);
+    assert.equal(result.teams.reduce((sum, team) => sum + team.monthlyDelta, 0), result.headline.monthlyDelta);
+    assert.deepEqual(data, before);
+    const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+    const expression = html.match(/const headlineMemberDeltaComparable = ([\s\S]*?);/)[1];
+    const renderable = new Function('data', 'memberDeltaComparable', 'eTeam', `return ${expression}`);
+    assert.equal(renderable(result, true, result.eTeam), true);
+    assert.equal(renderable(data, true, data.eTeam), false);
+  });
+}
 
 test('E month-end membership rolls over, survives same-day retries and never assumes post-launch zero', () => {
   const monthEnd = { asOf: '2026-11-30', members: 7 };
