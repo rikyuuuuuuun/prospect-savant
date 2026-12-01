@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import test from 'node:test';
+import vm from 'node:vm';
 
 test('renders the trial summary and annual admission samples without a new section', async () => {
   const source = await readFile(resolve(process.cwd(), 'index.html'), 'utf8');
@@ -53,6 +54,20 @@ test('renders admission-date notices only from a verified cumulative comparison,
   assert.match(source, /current\.asOf > previous\.asOf/);
   assert.match(source, /team-card-new/);
   assert.match(source, /新規入会 \+\$\{newAdmissionCount\}/);
-  const admissionFunction = source.slice(source.indexOf('const newAdmissionItems'), source.indexOf('const renderAdmissionNotice'));
+  const start = source.indexOf('const newAdmissionItems');
+  const admissionFunction = source.slice(start, source.indexOf('</script>', start));
   assert.doesNotMatch(admissionFunction, /monthlyDelta|\.members/);
+  assert.equal(source.match(/newAdmissionItems\(data\)/g).length, 2);
+  const notices = vm.runInNewContext(admissionFunction + '\nnewAdmissionItems');
+  const snapshot = (asOf, d, e) => ({
+    asOf, fiscalYear: '2026', definition: 'member-master-admission-date-annual-v1',
+    reEnrollmentPolicy: 'including-reenrollment', futureAdmissionCount: 0,
+    teams: { D: { cumulative: d }, E: { cumulative: e } },
+  });
+  const model = { teams: [{id:'D'}, {id:'E'}], admissions: snapshot('2026-11-30', 83, 11),
+    comparison: { admissions: snapshot('2026-11-29', 83, 8) } };
+  assert.deepEqual(Array.from(notices(model), ({id, count}) => [id, count]), [['E', 3]]);
+  model.comparison.admissions = snapshot('2026-11-30', 85, 9);
+  model.admissions = snapshot('2026-12-01', 83, 11);
+  assert.equal(notices(model).length, 0);
 });

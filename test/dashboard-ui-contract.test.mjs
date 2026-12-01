@@ -28,7 +28,8 @@ test('standings view uses the comparison index scale centered on 60', async () =
 test('standings view compares with the previous publication only under the same score version and definitions', async () => {
   const source = await readFile(resolve(process.cwd(), 'index.html'), 'utf8');
   assert.match(source, /comparison\.scoreVersion === data\.scoreVersion\s*&& JSON\.stringify\(comparison\.metricDefinitions/);
-  assert.match(source, /data\.admissions\.fiscalYear === comparison\.admissions\.fiscalYear/);
+  assert.match(source, /current\.fiscalYear !== previous\.fiscalYear/);
+  assert.match(source, /for \(const \{ id, count \} of newAdmissionItems\(data\)\)/);
 });
 
 test('standings view keeps viewer preferences local and tolerant of blocked storage', async () => {
