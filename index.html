@@ -1630,6 +1630,22 @@
     <script src="./school-age-data.js"></script>
     <script src="./trial-data.js"></script>
     <script>
+      const newAdmissionItems = (data) => {
+        const current = data.admissions;
+        const previous = data.comparison?.admissions;
+        const ids = data.teams.map(team => team.id);
+        if (!current || !previous || current.definition !== "member-master-admission-date-annual-v1" || current.definition !== previous.definition) return [];
+        if (current.fiscalYear !== previous.fiscalYear || current.reEnrollmentPolicy !== "including-reenrollment" || previous.reEnrollmentPolicy !== "including-reenrollment") return [];
+        if (current.futureAdmissionCount !== 0 || previous.futureAdmissionCount !== 0 || !(current.asOf > previous.asOf)) return [];
+        const items = ids.map((id) => {
+          const after = current.teams?.[id]?.cumulative;
+          const before = previous.teams?.[id]?.cumulative;
+          return { id, count: after - before, valid: Number.isSafeInteger(after) && after >= 0 && Number.isSafeInteger(before) && before >= 0 };
+        });
+        return items.every((item) => item.valid && item.count >= 0) ? items.filter((item) => item.count > 0) : [];
+      };
+    </script>
+    <script>
       (() => {
         "use strict";
         const data = window.PROSPECT_SAVANT_DATA;
@@ -1894,20 +1910,6 @@
             return;
           }
           target.innerHTML = `<div><div class="trial-summary-label">本日の体験</div><div class="trial-summary-total">${formatNumber.format(today.total)}名</div></div><div class="trial-summary-breakdown">${data.teams.map(team => team.id).map((id) => `<div class="trial-team">${id} TEAM<strong>${formatNumber.format(today.teams[id])}名</strong></div>`).join("")}</div>`;
-        };
-        const newAdmissionItems = () => {
-          const current = data.admissions;
-          const previous = data.comparison?.admissions;
-          const ids = data.teams.map(team => team.id);
-          if (!current || !previous || current.definition !== "member-master-admission-date-annual-v1" || current.definition !== previous.definition) return [];
-          if (current.fiscalYear !== previous.fiscalYear || current.reEnrollmentPolicy !== "including-reenrollment" || previous.reEnrollmentPolicy !== "including-reenrollment") return [];
-          if (current.futureAdmissionCount !== 0 || previous.futureAdmissionCount !== 0 || !(current.asOf > previous.asOf)) return [];
-          const items = ids.map((id) => {
-            const after = current.teams?.[id]?.cumulative;
-            const before = previous.teams?.[id]?.cumulative;
-            return { id, count: after - before, valid: Number.isSafeInteger(after) && after >= 0 && Number.isSafeInteger(before) && before >= 0 };
-          });
-          return items.every((item) => item.valid && item.count >= 0) ? items.filter((item) => item.count > 0) : [];
         };
         const renderAdmissionNotice = (items) => {
           const target = document.getElementById("admission-notice");
@@ -3136,7 +3138,7 @@
           <article class="kpi"><div class="kpi-label">${label}</div><div class="kpi-value">${value}<span class="kpi-unit">${unit}</span></div>${detail && (index === 1 || index === 3) ? `<details class="kpi-conditions"><summary>集計期間・条件</summary><p>${detail}</p></details>` : `<div class="kpi-detail">${detail}</div>`}</article>
         `).join("");
         renderTrialSummary();
-        const newAdmissions = newAdmissionItems();
+        const newAdmissions = newAdmissionItems(data);
         const newAdmissionsByTeam = new Map(newAdmissions.map((item) => [item.id, item.count]));
         renderAdmissionNotice(newAdmissions);
 
@@ -3300,9 +3302,6 @@
           && JSON.stringify(comparison.metricDefinitions || {}) === JSON.stringify(data.metricDefinitions || {})
           && Array.isArray(comparison.teams);
         const prevById = comparable ? Object.fromEntries(comparison.teams.map(team => [team.id, team])) : {};
-        const admissionsComparable = data.admissions && comparison.admissions
-          && data.admissions.fiscalYear === comparison.admissions.fiscalYear
-          && data.admissions.definition === comparison.admissions.definition;
 
         const standings = [...teams].sort((a, b) => b.overall - a.overall || a.id.localeCompare(b.id));
         const rankOf = id => 1 + standings.filter(team => team.overall > byId[id].overall).length;
@@ -3592,11 +3591,8 @@
               if (Number.isFinite(nowRef) && Number.isFinite(prevRef) && nowRef > prevRef) items.push(`<b>${esc(teamName(team.id))}</b> 紹介ポイント <span class="up">+${num(nowRef - prevRef)}pt</span> <em>年度${num(nowRef)}pt</em>`);
             });
           }
-          if (admissionsComparable) {
-            teamIds.forEach(id => {
-              const added = (data.admissions.teams?.[id]?.cumulative ?? 0) - (comparison.admissions.teams?.[id]?.cumulative ?? 0);
-              if (added > 0) items.push(`<b>${esc(teamName(id))}</b> 新規入会 <span class="up">+${num(added)}人</span> <em>年度累計${num(data.admissions.teams[id].cumulative)}人</em>`);
-            });
+          for (const { id, count } of newAdmissionItems(data)) {
+            items.push(`<b>${esc(teamName(id))}</b> 新規入会 <span class="up">+${num(count)}人</span> <em>年度累計${num(data.admissions.teams[id].cumulative)}人</em>`);
           }
           if (lastIndex >= 0) {
             const monthly = teamIds.map(id => ({ id, value: Number(history.teams?.[id]?.[lastIndex]) || 0 })).sort((a, b) => b.value - a.value);
