@@ -1,6 +1,6 @@
 window.PROSPECT_RETENTION_CURVE = Object.freeze({
-  "snapshotId": "savant-2026-12-02-0730-trial-ytd-v1",
-  "asOf": "2026-12-02",
+  "snapshotId": "savant-2026-12-03-0730-trial-ytd-v1",
+  "asOf": "2026-12-03",
   "minimumSample": 20,
   "months": [
     1,
@@ -21,19 +21,19 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
       93.2,
       86.2,
       78.9,
-      68.3,
-      55.5,
+      68.2,
+      55.6,
       38,
       30.5
     ],
     "samples": [
       1876,
-      1791,
-      1696,
+      1792,
+      1698,
       1468,
       1419,
-      1235,
-      996,
+      1239,
+      997,
       484,
       174
     ]
@@ -46,18 +46,18 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
         94.9,
         88.8,
         82.7,
-        69.2,
+        69.3,
         58.4,
         41.5,
         30.5
       ],
       "samples": [
         674,
-        643,
+        644,
         602,
         537,
         513,
-        487,
+        488,
         433,
         287,
         174
@@ -70,7 +70,7 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
         94,
         86.5,
         79.3,
-        73.4,
+        73,
         58,
         33,
         null
@@ -81,7 +81,7 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
         498,
         430,
         421,
-        364,
+        366,
         326,
         197,
         0
@@ -91,22 +91,22 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
       "rates": [
         99.2,
         97.1,
-        90,
+        90.1,
         80.6,
         72,
         59.1,
-        43.4,
+        43.7,
         null,
         null
       ],
       "samples": [
         392,
         381,
-        361,
+        363,
         309,
         304,
         254,
-        198,
+        199,
         0,
         0
       ]
@@ -118,7 +118,7 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
         92.3,
         87,
         79,
-        69.2,
+        68.7,
         64.1,
         null,
         null
@@ -129,7 +129,7 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
         235,
         192,
         181,
-        130,
+        131,
         39,
         0,
         0
