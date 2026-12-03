@@ -1,17 +1,17 @@
 window.PROSPECT_SAVANT_DATA = Object.freeze({
-  "snapshotId": "savant-2026-12-03-0730-trial-ytd-v1",
+  "snapshotId": "savant-2026-12-04-0730-trial-ytd-v1",
   "scoreVersion": "v7-operational-member-denominator",
-  "asOf": "2026-12-03",
-  "asOfLabel": "2026年12月3日",
+  "asOf": "2026-12-04",
+  "asOfLabel": "2026年12月4日",
   "admissions": {
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-04",
     "definition": "member-master-admission-date-annual-v1",
     "fiscalYear": "2026",
     "futureAdmissionCount": 0,
     "reEnrollmentPolicy": "including-reenrollment",
     "teams": {
       "A": {
-        "cumulative": 138
+        "cumulative": 139
       },
       "B": {
         "cumulative": 115
@@ -26,8 +26,8 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
   },
   "periodLabel": "2026年度累計",
   "headline": {
-    "members": 1087,
-    "monthlyDelta": -25,
+    "members": 1086,
+    "monthlyDelta": -26,
     "admissionRate": 74.7,
     "admissionPreviousRate": 70.3,
     "admissionYoYDelta": 4.4,
@@ -35,8 +35,8 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
   },
   "comparison": {
     "scoreVersion": "v7-operational-member-denominator",
-    "previousAsOf": "2026-12-02",
-    "previousAsOfLabel": "2026年12月2日",
+    "previousAsOf": "2026-12-03",
+    "previousAsOfLabel": "2026年12月3日",
     "headline": {
       "members": 1087,
       "monthlyDelta": -25,
@@ -60,7 +60,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         },
         "metricEvidence": {
           "version": "metric-evidence-v1",
-          "asOf": "2026-12-02",
+          "asOf": "2026-12-03",
           "retention": {
             "periods": [
               {
@@ -68,8 +68,8 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
                 "label": "3か月",
                 "months": 3,
                 "weight": 1,
-                "sample": 643,
-                "retained": 633,
+                "sample": 644,
+                "retained": 634,
                 "exited": 10,
                 "rate": 98.4,
                 "relativeScore": 62.5,
@@ -193,7 +193,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
           "family": {
             "definition": "referral-volume-rate-v2",
             "fiscalYear": "2026",
-            "asOf": "2026-12-02",
+            "asOf": "2026-12-03",
             "trialPoints": 8,
             "siblingPoints": 10,
             "points": 18,
@@ -225,7 +225,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         },
         "metricEvidence": {
           "version": "metric-evidence-v1",
-          "asOf": "2026-12-02",
+          "asOf": "2026-12-03",
           "retention": {
             "periods": [
               {
@@ -358,7 +358,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
           "family": {
             "definition": "referral-volume-rate-v2",
             "fiscalYear": "2026",
-            "asOf": "2026-12-02",
+            "asOf": "2026-12-03",
             "trialPoints": 8,
             "siblingPoints": 13,
             "points": 21,
@@ -390,7 +390,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         },
         "metricEvidence": {
           "version": "metric-evidence-v1",
-          "asOf": "2026-12-02",
+          "asOf": "2026-12-03",
           "retention": {
             "periods": [
               {
@@ -410,10 +410,10 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
                 "label": "6か月",
                 "months": 6,
                 "weight": 2,
-                "sample": 361,
-                "retained": 325,
+                "sample": 363,
+                "retained": 327,
                 "exited": 36,
-                "rate": 90,
+                "rate": 90.1,
                 "relativeScore": 12.5,
                 "scored": true
               },
@@ -434,10 +434,10 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
                 "label": "2年",
                 "months": 24,
                 "weight": 4,
-                "sample": 198,
-                "retained": 86,
+                "sample": 199,
+                "retained": 87,
                 "exited": 112,
-                "rate": 43.4,
+                "rate": 43.7,
                 "relativeScore": 12.5,
                 "scored": true
               },
@@ -523,7 +523,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
           "family": {
             "definition": "referral-volume-rate-v2",
             "fiscalYear": "2026",
-            "asOf": "2026-12-02",
+            "asOf": "2026-12-03",
             "trialPoints": 7,
             "siblingPoints": 7,
             "points": 14,
@@ -555,7 +555,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         },
         "metricEvidence": {
           "version": "metric-evidence-v1",
-          "asOf": "2026-12-02",
+          "asOf": "2026-12-03",
           "retention": {
             "periods": [
               {
@@ -688,7 +688,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
           "family": {
             "definition": "referral-volume-rate-v2",
             "fiscalYear": "2026",
-            "asOf": "2026-12-02",
+            "asOf": "2026-12-03",
             "trialPoints": 19,
             "siblingPoints": 11,
             "points": 30,
@@ -712,7 +712,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
       "label": "人物単位運用会員"
     },
     "admissions": {
-      "asOf": "2026-12-02",
+      "asOf": "2026-12-03",
       "definition": "member-master-admission-date-annual-v1",
       "fiscalYear": "2026",
       "futureAdmissionCount": 0,
@@ -818,7 +818,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
       },
       "metricEvidence": {
         "version": "metric-evidence-v1",
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-04",
         "retention": {
           "periods": [
             {
@@ -826,8 +826,8 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
               "label": "3か月",
               "months": 3,
               "weight": 1,
-              "sample": 644,
-              "retained": 634,
+              "sample": 645,
+              "retained": 635,
               "exited": 10,
               "rate": 98.4,
               "relativeScore": 62.5,
@@ -951,7 +951,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         "family": {
           "definition": "referral-volume-rate-v2",
           "fiscalYear": "2026",
-          "asOf": "2026-12-03",
+          "asOf": "2026-12-04",
           "trialPoints": 8,
           "siblingPoints": 10,
           "points": 18,
@@ -968,7 +968,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
           "denominatorBasis": "operational-members-at-asof"
         }
       },
-      "note": "評価根拠｜【定着力】3か月 634/644人継続・非継続10人（98.4%・相対点62.5）、6か月 571/602人継続・非継続31人（94.9%・相対点87.5）、12か月 424/513人継続・非継続89人（82.7%・相対点87.5）、2年 253/433人継続・非継続180人（58.4%・相対点62.5）、3年 119/287人継続・非継続168人（41.5%・相対点75.0）。対象20人未満、または比較可能チームが1つだけの期間は採点から除外し、期間が長いほど1〜8倍で重く全チームの相対順位を加重した結果75点です。 【年度入会力】146人体験のうち129人入会、年度の体験→入会率88.4%（前年同期間82.7%）。全チームの年度入会率を相対評価して88点です。前年同期間率は説明用で、現在点は今年度入会率の相対位置で決まります。 【イベント力】一般会員対象イベントの平均参加率21.4%と継続参加率45.6%を、参加70%・継続30%で統合して76点です。大会参加者限定練習は除外しています。 【成長力】2大会・順位1,068件を対象に、上位10% 69件、10〜20% 48件、20〜30% 46件、上位30%の子ども86人、加重点349点。全チームの相対評価で88点です。 【紹介力】2026年度の紹介18ポイント（紹介体験8人・兄弟姉妹入会10人）。子ども1人につき1ポイントで、同じ家庭の複数紹介も人数分を加算します。紹介者未入力は0点、判別できた既存会員の兄弟姉妹入会は加点。同じ子の再体験・入会は重複加算しません。紹介率は18pt÷基準日の会員342人＝5.26％。人数相対点37.5×70％＋紹介率相対点12.5×30％で30点です。年度累計と現在会員数の比なので、会員数の変化でも率は変わります。 2026年12月2日の18→18ポイント。"
+      "note": "評価根拠｜【定着力】3か月 635/645人継続・非継続10人（98.4%・相対点62.5）、6か月 571/602人継続・非継続31人（94.9%・相対点87.5）、12か月 424/513人継続・非継続89人（82.7%・相対点87.5）、2年 253/433人継続・非継続180人（58.4%・相対点62.5）、3年 119/287人継続・非継続168人（41.5%・相対点75.0）。対象20人未満、または比較可能チームが1つだけの期間は採点から除外し、期間が長いほど1〜8倍で重く全チームの相対順位を加重した結果75点です。 【年度入会力】146人体験のうち129人入会、年度の体験→入会率88.4%（前年同期間82.7%）。全チームの年度入会率を相対評価して88点です。前年同期間率は説明用で、現在点は今年度入会率の相対位置で決まります。 【イベント力】一般会員対象イベントの平均参加率21.4%と継続参加率45.6%を、参加70%・継続30%で統合して76点です。大会参加者限定練習は除外しています。 【成長力】2大会・順位1,068件を対象に、上位10% 69件、10〜20% 48件、20〜30% 46件、上位30%の子ども86人、加重点349点。全チームの相対評価で88点です。 【紹介力】2026年度の紹介18ポイント（紹介体験8人・兄弟姉妹入会10人）。子ども1人につき1ポイントで、同じ家庭の複数紹介も人数分を加算します。紹介者未入力は0点、判別できた既存会員の兄弟姉妹入会は加点。同じ子の再体験・入会は重複加算しません。紹介率は18pt÷基準日の会員342人＝5.26％。人数相対点37.5×70％＋紹介率相対点12.5×30％で30点です。年度累計と現在会員数の比なので、会員数の変化でも率は変わります。 2026年12月3日の18→18ポイント。"
     },
     {
       "id": "B",
@@ -998,7 +998,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
       },
       "metricEvidence": {
         "version": "metric-evidence-v1",
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-04",
         "retention": {
           "periods": [
             {
@@ -1131,7 +1131,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         "family": {
           "definition": "referral-volume-rate-v2",
           "fiscalYear": "2026",
-          "asOf": "2026-12-03",
+          "asOf": "2026-12-04",
           "trialPoints": 8,
           "siblingPoints": 13,
           "points": 21,
@@ -1148,7 +1148,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
           "denominatorBasis": "operational-members-at-asof"
         }
       },
-      "note": "評価根拠｜【定着力】3か月 510/517人継続・非継続7人（98.6%・相対点87.5）、6か月 468/498人継続・非継続30人（94.0%・相対点62.5）、12か月 334/421人継続・非継続87人（79.3%・相対点62.5）、2年 189/326人継続・非継続137人（58.0%・相対点37.5）、3年 65/197人継続・非継続132人（33.0%・相対点25.0）。対象20人未満、または比較可能チームが1つだけの期間は採点から除外し、期間が長いほど1〜8倍で重く全チームの相対順位を加重した結果45点です。 【年度入会力】149人体験のうち113人入会、年度の体験→入会率75.8%（前年同期間84.7%）。全チームの年度入会率を相対評価して63点です。前年同期間率は説明用で、現在点は今年度入会率の相対位置で決まります。 【イベント力】一般会員対象イベントの平均参加率21.8%と継続参加率46.9%を、参加70%・継続30%で統合して78点です。大会参加者限定練習は除外しています。 【成長力】2大会・順位1,068件を対象に、上位10% 31件、10〜20% 37件、20〜30% 39件、上位30%の子ども65人、加重点206点。全チームの相対評価で63点です。 【紹介力】2026年度の紹介21ポイント（紹介体験8人・兄弟姉妹入会13人）。子ども1人につき1ポイントで、同じ家庭の複数紹介も人数分を加算します。紹介者未入力は0点、判別できた既存会員の兄弟姉妹入会は加点。同じ子の再体験・入会は重複加算しません。紹介率は21pt÷基準日の会員315人＝6.67％。人数相対点62.5×70％＋紹介率相対点62.5×30％で63点です。年度累計と現在会員数の比なので、会員数の変化でも率は変わります。 2026年12月2日の21→21ポイント。"
+      "note": "評価根拠｜【定着力】3か月 510/517人継続・非継続7人（98.6%・相対点87.5）、6か月 468/498人継続・非継続30人（94.0%・相対点62.5）、12か月 334/421人継続・非継続87人（79.3%・相対点62.5）、2年 189/326人継続・非継続137人（58.0%・相対点37.5）、3年 65/197人継続・非継続132人（33.0%・相対点25.0）。対象20人未満、または比較可能チームが1つだけの期間は採点から除外し、期間が長いほど1〜8倍で重く全チームの相対順位を加重した結果45点です。 【年度入会力】149人体験のうち113人入会、年度の体験→入会率75.8%（前年同期間84.7%）。全チームの年度入会率を相対評価して63点です。前年同期間率は説明用で、現在点は今年度入会率の相対位置で決まります。 【イベント力】一般会員対象イベントの平均参加率21.8%と継続参加率46.9%を、参加70%・継続30%で統合して78点です。大会参加者限定練習は除外しています。 【成長力】2大会・順位1,068件を対象に、上位10% 31件、10〜20% 37件、20〜30% 39件、上位30%の子ども65人、加重点206点。全チームの相対評価で63点です。 【紹介力】2026年度の紹介21ポイント（紹介体験8人・兄弟姉妹入会13人）。子ども1人につき1ポイントで、同じ家庭の複数紹介も人数分を加算します。紹介者未入力は0点、判別できた既存会員の兄弟姉妹入会は加点。同じ子の再体験・入会は重複加算しません。紹介率は21pt÷基準日の会員315人＝6.67％。人数相対点62.5×70％＋紹介率相対点62.5×30％で63点です。年度累計と現在会員数の比なので、会員数の変化でも率は変わります。 2026年12月3日の21→21ポイント。"
     },
     {
       "id": "C",
@@ -1178,7 +1178,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
       },
       "metricEvidence": {
         "version": "metric-evidence-v1",
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-04",
         "retention": {
           "periods": [
             {
@@ -1198,8 +1198,8 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
               "label": "6か月",
               "months": 6,
               "weight": 2,
-              "sample": 363,
-              "retained": 327,
+              "sample": 364,
+              "retained": 328,
               "exited": 36,
               "rate": 90.1,
               "relativeScore": 12.5,
@@ -1222,10 +1222,10 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
               "label": "2年",
               "months": 24,
               "weight": 4,
-              "sample": 199,
+              "sample": 200,
               "retained": 87,
-              "exited": 112,
-              "rate": 43.7,
+              "exited": 113,
+              "rate": 43.5,
               "relativeScore": 12.5,
               "scored": true
             },
@@ -1311,7 +1311,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         "family": {
           "definition": "referral-volume-rate-v2",
           "fiscalYear": "2026",
-          "asOf": "2026-12-03",
+          "asOf": "2026-12-04",
           "trialPoints": 7,
           "siblingPoints": 7,
           "points": 14,
@@ -1328,13 +1328,13 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
           "denominatorBasis": "operational-members-at-asof"
         }
       },
-      "note": "評価根拠｜【定着力】3か月 370/381人継続・非継続11人（97.1%・相対点37.5）、6か月 327/363人継続・非継続36人（90.1%・相対点12.5）、12か月 219/304人継続・非継続85人（72.0%・相対点12.5）、2年 87/199人継続・非継続112人（43.7%・相対点12.5）。対象20人未満、または比較可能チームが1つだけの期間は採点から除外し、期間が長いほど1〜8倍で重く全チームの相対順位を加重した結果15点です。 【年度入会力】113人体験のうち75人入会、年度の体験→入会率66.4%（前年同期間65.3%）。全チームの年度入会率を相対評価して38点です。前年同期間率は説明用で、現在点は今年度入会率の相対位置で決まります。 【イベント力】一般会員対象イベントの平均参加率12.4%と継続参加率38.4%を、参加70%・継続30%で統合して52点です。大会参加者限定練習は除外しています。 【成長力】2大会・順位1,068件を対象に、上位10% 12件、10〜20% 14件、20〜30% 20件、上位30%の子ども32人、加重点84点。全チームの相対評価で38点です。 【紹介力】2026年度の紹介14ポイント（紹介体験7人・兄弟姉妹入会7人）。子ども1人につき1ポイントで、同じ家庭の複数紹介も人数分を加算します。紹介者未入力は0点、判別できた既存会員の兄弟姉妹入会は加点。同じ子の再体験・入会は重複加算しません。紹介率は14pt÷基準日の会員222人＝6.31％。人数相対点12.5×70％＋紹介率相対点37.5×30％で20点です。年度累計と現在会員数の比なので、会員数の変化でも率は変わります。 2026年12月2日の14→14ポイント。"
+      "note": "評価根拠｜【定着力】3か月 370/381人継続・非継続11人（97.1%・相対点37.5）、6か月 328/364人継続・非継続36人（90.1%・相対点12.5）、12か月 219/304人継続・非継続85人（72.0%・相対点12.5）、2年 87/200人継続・非継続113人（43.5%・相対点12.5）。対象20人未満、または比較可能チームが1つだけの期間は採点から除外し、期間が長いほど1〜8倍で重く全チームの相対順位を加重した結果15点です。 【年度入会力】113人体験のうち75人入会、年度の体験→入会率66.4%（前年同期間65.3%）。全チームの年度入会率を相対評価して38点です。前年同期間率は説明用で、現在点は今年度入会率の相対位置で決まります。 【イベント力】一般会員対象イベントの平均参加率12.4%と継続参加率38.4%を、参加70%・継続30%で統合して52点です。大会参加者限定練習は除外しています。 【成長力】2大会・順位1,068件を対象に、上位10% 12件、10〜20% 14件、20〜30% 20件、上位30%の子ども32人、加重点84点。全チームの相対評価で38点です。 【紹介力】2026年度の紹介14ポイント（紹介体験7人・兄弟姉妹入会7人）。子ども1人につき1ポイントで、同じ家庭の複数紹介も人数分を加算します。紹介者未入力は0点、判別できた既存会員の兄弟姉妹入会は加点。同じ子の再体験・入会は重複加算しません。紹介率は14pt÷基準日の会員222人＝6.31％。人数相対点12.5×70％＋紹介率相対点37.5×30％で20点です。年度累計と現在会員数の比なので、会員数の変化でも率は変わります。 2026年12月3日の14→14ポイント。"
     },
     {
       "id": "D",
       "rank": 3,
-      "members": 208,
-      "monthlyDelta": -4,
+      "members": 207,
+      "monthlyDelta": -5,
       "overall": 42,
       "status": "算出済",
       "metrics": {
@@ -1353,13 +1353,13 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         "eventRate": 11.9,
         "repeatRate": 37.9,
         "referralPoints": 30,
-        "referralRate": 14.423076923076922,
-        "referralMembers": 208
+        "referralRate": 14.492753623188406,
+        "referralMembers": 207
       },
-      "note": "評価根拠｜【定着力】3か月 242/250人継続・非継続8人（96.8%・相対点12.5）、6か月 217/235人継続・非継続18人（92.3%・相対点37.5）、12か月 143/181人継続・非継続38人（79.0%・相対点37.5）、2年 25/39人継続・非継続14人（64.1%・相対点87.5）。対象20人未満、または比較可能チームが1つだけの期間は採点から除外し、期間が長いほど1〜8倍で重く全チームの相対順位を加重した結果55点です。 【年度入会力】117人体験のうち75人入会、年度の体験→入会率64.1%（前年同期間62.4%）。全チームの年度入会率を相対評価して13点です。前年同期間率は説明用で、現在点は今年度入会率の相対位置で決まります。 【イベント力】一般会員対象イベントの平均参加率11.9%と継続参加率37.9%を、参加70%・継続30%で統合して50点です。大会参加者限定練習は除外しています。 【成長力】2大会・順位1,068件を対象に、上位10% 5件、10〜20% 10件、20〜30% 9件、上位30%の子ども19人、加重点44点。全チームの相対評価で13点です。 【紹介力】2026年度の紹介30ポイント（紹介体験19人・兄弟姉妹入会11人）。子ども1人につき1ポイントで、同じ家庭の複数紹介も人数分を加算します。紹介者未入力は0点、判別できた既存会員の兄弟姉妹入会は加点。同じ子の再体験・入会は重複加算しません。紹介率は30pt÷基準日の会員208人＝14.42％。人数相対点87.5×70％＋紹介率相対点87.5×30％で88点です。年度累計と現在会員数の比なので、会員数の変化でも率は変わります。 2026年12月2日の30→30ポイント。\n運用注記｜イベント力は2025年4月のチーム発足後だけを評価しています。",
+      "note": "評価根拠｜【定着力】3か月 242/250人継続・非継続8人（96.8%・相対点12.5）、6か月 217/235人継続・非継続18人（92.3%・相対点37.5）、12か月 143/181人継続・非継続38人（79.0%・相対点37.5）、2年 25/39人継続・非継続14人（64.1%・相対点87.5）。対象20人未満、または比較可能チームが1つだけの期間は採点から除外し、期間が長いほど1〜8倍で重く全チームの相対順位を加重した結果55点です。 【年度入会力】117人体験のうち75人入会、年度の体験→入会率64.1%（前年同期間62.4%）。全チームの年度入会率を相対評価して13点です。前年同期間率は説明用で、現在点は今年度入会率の相対位置で決まります。 【イベント力】一般会員対象イベントの平均参加率11.9%と継続参加率37.9%を、参加70%・継続30%で統合して50点です。大会参加者限定練習は除外しています。 【成長力】2大会・順位1,068件を対象に、上位10% 5件、10〜20% 10件、20〜30% 9件、上位30%の子ども19人、加重点44点。全チームの相対評価で13点です。 【紹介力】2026年度の紹介30ポイント（紹介体験19人・兄弟姉妹入会11人）。子ども1人につき1ポイントで、同じ家庭の複数紹介も人数分を加算します。紹介者未入力は0点、判別できた既存会員の兄弟姉妹入会は加点。同じ子の再体験・入会は重複加算しません。紹介率は30pt÷基準日の会員207人＝14.49％。人数相対点87.5×70％＋紹介率相対点87.5×30％で88点です。年度累計と現在会員数の比なので、会員数の変化でも率は変わります。 2026年12月3日の30→30ポイント。\n運用注記｜イベント力は2025年4月のチーム発足後だけを評価しています。",
       "metricEvidence": {
         "version": "metric-evidence-v1",
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-04",
         "retention": {
           "periods": [
             {
@@ -1492,13 +1492,13 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         "family": {
           "definition": "referral-volume-rate-v2",
           "fiscalYear": "2026",
-          "asOf": "2026-12-03",
+          "asOf": "2026-12-04",
           "trialPoints": 19,
           "siblingPoints": 11,
           "points": 30,
           "calculatedScore": 87.5,
-          "members": 208,
-          "rate": 14.423076923076922,
+          "members": 207,
+          "rate": 14.492753623188406,
           "pointScore": 87.5,
           "rateScore": 87.5,
           "weights": {
@@ -1580,7 +1580,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
   },
   "admissionHistory": {
     "definition": "member-master-admission-date-monthly-v1",
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-04",
     "fiscalYear": "2026",
     "months": [
       "2026-04",
@@ -1606,7 +1606,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         17,
         14,
         4,
-        1,
+        2,
         null,
         null,
         null
@@ -1663,7 +1663,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
       43,
       41,
       29,
-      1,
+      2,
       null,
       null,
       null
@@ -1671,7 +1671,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
   },
   "withdrawalHistory": {
     "definition": "member-retirement-explicit-stop-detected-v1",
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-04",
     "fiscalYear": "2026",
     "months": [
       "2026-04",
@@ -2091,11 +2091,11 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
           },
           {
             "month": "2026-11",
-            "explicit": 5,
+            "explicit": 6,
             "stopped": 0,
             "detected": 0,
-            "count": 5,
-            "cohortCount": 5,
+            "count": 6,
+            "cohortCount": 6,
             "missingEntry": 0,
             "denominator": null,
             "rate": null
@@ -2121,7 +2121,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
   },
   "admissionConversion": {
     "definition": "trial-attendance-fiscal-ytd-v1",
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-04",
     "fiscalYear": "2026",
     "teams": {
       "A": {
@@ -2152,7 +2152,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
   },
   "retentionAvailability": {
     "definition": "historical-retained-forward-confirmed-v2",
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-04",
     "teams": {
       "A": {
         "confirmedWithdrawals": 14,
@@ -2183,7 +2183,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         "unknownWithdrawals": 0,
         "historicalWithdrawals": 60,
         "billingWithdrawals": 0,
-        "rosterDateWithdrawals": 2,
+        "rosterDateWithdrawals": 3,
         "scoreAvailable": true
       }
     }
@@ -2191,10 +2191,10 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
   "memberComposition": {
     "definition": "operational-member-composition-v1",
     "memberDefinition": "operational-person-v1",
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-04",
     "status": "ok",
     "overall": {
-      "members": 1087,
+      "members": 1086,
       "grade": {
         "preschool": 0,
         "k1": 7,
@@ -2204,7 +2204,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         "p2": 182,
         "p3": 170,
         "p4": 173,
-        "p5": 160,
+        "p5": 159,
         "p6": 92,
         "j1": 33,
         "j2": 15,
@@ -2217,33 +2217,33 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
       },
       "gender": {
         "male": 473,
-        "female": 612,
+        "female": 611,
         "other": 0,
         "unknown": 2
       },
       "tenure": {
-        "lt3": 106,
-        "m3to6": 84,
-        "m6to12": 247,
-        "y1to2": 281,
-        "y2to3": 233,
-        "y3to5": 128,
+        "lt3": 104,
+        "m3to6": 85,
+        "m6to12": 248,
+        "y1to2": 280,
+        "y2to3": 232,
+        "y3to5": 129,
         "y5plus": 7,
         "unknown": 1
       },
       "age": {
         "lt5": 17,
         "a5to6": 136,
-        "a7to9": 509,
+        "a7to9": 507,
         "a10to12": 380,
-        "a13to15": 43,
+        "a13to15": 44,
         "a16plus": 1,
         "unknown": 1
       },
       "status": {
-        "active": 1061,
+        "active": 1058,
         "paused": 20,
-        "scheduled": 5,
+        "scheduled": 7,
         "unknown": 1
       },
       "entryYear": {
@@ -2251,13 +2251,13 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         "2022": 31,
         "2023": 115,
         "2024": 243,
-        "2025": 307,
+        "2025": 306,
         "2026": 379,
         "unknown": 1
       },
       "summary": {
-        "knownTenure": 1086,
-        "tenureMonthsTotal": 19758,
+        "knownTenure": 1085,
+        "tenureMonthsTotal": 19777,
         "meanTenureMonths": 18.2,
         "medianTenureMonths": 16
       }
@@ -2292,8 +2292,8 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
           "unknown": 0
         },
         "tenure": {
-          "lt3": 31,
-          "m3to6": 40,
+          "lt3": 29,
+          "m3to6": 42,
           "m6to12": 82,
           "y1to2": 49,
           "y2to3": 63,
@@ -2326,7 +2326,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         },
         "summary": {
           "knownTenure": 342,
-          "tenureMonthsTotal": 7184,
+          "tenureMonthsTotal": 7197,
           "meanTenureMonths": 21,
           "medianTenureMonths": 16
         }
@@ -2364,16 +2364,16 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
           "m3to6": 18,
           "m6to12": 69,
           "y1to2": 68,
-          "y2to3": 71,
-          "y3to5": 58,
+          "y2to3": 70,
+          "y3to5": 59,
           "y5plus": 0,
           "unknown": 1
         },
         "age": {
           "lt5": 5,
           "a5to6": 49,
-          "a7to9": 131,
-          "a10to12": 120,
+          "a7to9": 129,
+          "a10to12": 122,
           "a13to15": 9,
           "a16plus": 0,
           "unknown": 1
@@ -2393,8 +2393,8 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         },
         "summary": {
           "knownTenure": 314,
-          "tenureMonthsTotal": 6163,
-          "meanTenureMonths": 19.6,
+          "tenureMonthsTotal": 6173,
+          "meanTenureMonths": 19.7,
           "medianTenureMonths": 17.5
         }
       },
@@ -2428,8 +2428,8 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         },
         "tenure": {
           "lt3": 18,
-          "m3to6": 12,
-          "m6to12": 49,
+          "m3to6": 11,
+          "m6to12": 50,
           "y1to2": 68,
           "y2to3": 75,
           "y3to5": 0,
@@ -2440,15 +2440,15 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
           "lt5": 1,
           "a5to6": 18,
           "a7to9": 115,
-          "a10to12": 78,
-          "a13to15": 10,
+          "a10to12": 77,
+          "a13to15": 11,
           "a16plus": 0,
           "unknown": 0
         },
         "status": {
-          "active": 208,
+          "active": 206,
           "paused": 12,
-          "scheduled": 2,
+          "scheduled": 4,
           "unknown": 0
         },
         "entryYear": {
@@ -2458,13 +2458,13 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         },
         "summary": {
           "knownTenure": 222,
-          "tenureMonthsTotal": 3687,
+          "tenureMonthsTotal": 3695,
           "meanTenureMonths": 16.6,
           "medianTenureMonths": 16.5
         }
       },
       "D": {
-        "members": 208,
+        "members": 207,
         "grade": {
           "preschool": 0,
           "k1": 2,
@@ -2474,7 +2474,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
           "p2": 48,
           "p3": 32,
           "p4": 35,
-          "p5": 27,
+          "p5": 26,
           "p6": 13,
           "j1": 3,
           "j2": 1,
@@ -2487,7 +2487,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         },
         "gender": {
           "male": 71,
-          "female": 136,
+          "female": 135,
           "other": 0,
           "unknown": 1
         },
@@ -2495,7 +2495,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
           "lt3": 27,
           "m3to6": 14,
           "m6to12": 47,
-          "y1to2": 96,
+          "y1to2": 95,
           "y2to3": 24,
           "y3to5": 0,
           "y5plus": 0,
@@ -2505,25 +2505,25 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
           "lt5": 2,
           "a5to6": 33,
           "a7to9": 107,
-          "a10to12": 62,
+          "a10to12": 61,
           "a13to15": 4,
           "a16plus": 0,
           "unknown": 0
         },
         "status": {
-          "active": 203,
+          "active": 202,
           "paused": 4,
           "scheduled": 1,
           "unknown": 0
         },
         "entryYear": {
           "2024": 28,
-          "2025": 107,
+          "2025": 106,
           "2026": 73
         },
         "summary": {
-          "knownTenure": 208,
-          "tenureMonthsTotal": 2724,
+          "knownTenure": 207,
+          "tenureMonthsTotal": 2712,
           "meanTenureMonths": 13.1,
           "medianTenureMonths": 14
         }
@@ -2533,7 +2533,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
   "admissionConversionHistory": {
     "status": "ok",
     "definition": "trial-attendance-fiscal-monthly-v1",
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-04",
     "fiscalYear": "2026",
     "months": [
       "2026-04",
@@ -2705,7 +2705,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
   "acquisitionHistory": {
     "definition": "club-discovery-source-v1",
     "status": "ok",
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-04",
     "since": "2026-11-02",
     "timezone": "Asia/Tokyo",
     "teams": {
@@ -2738,11 +2738,11 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         "total": 7
       },
       "E": {
-        "flyer": 32,
+        "flyer": 33,
         "referral": 2,
         "other": 1,
         "unknown": 0,
-        "total": 35
+        "total": 36
       }
     },
     "months": [
@@ -2818,20 +2818,20 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
             "total": 0
           },
           "E": {
-            "flyer": 4,
+            "flyer": 5,
             "referral": 0,
             "other": 0,
             "unknown": 0,
-            "total": 4
+            "total": 5
           }
         }
       }
     ]
   },
   "eTeam": {
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-04",
     "members": 11,
-    "allMembers": 1098,
+    "allMembers": 1097,
     "definition": "trial-attendance-fiscal-ytd-v1",
     "annual": {
       "trials": 17,
@@ -2845,7 +2845,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
     },
     "metrics": {
       "definition": "common-team-metrics-v1",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "admissions": 11,
       "retention": {
         "periods": [
@@ -3103,13 +3103,13 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
     },
     "analysis": {
       "today": {
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-04",
         "status": "ok",
         "count": 0
       },
       "admissionHistory": {
         "definition": "member-master-admission-date-monthly-v1",
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-04",
         "fiscalYear": "2026",
         "months": [
           "2026-04",
@@ -3135,7 +3135,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
             17,
             14,
             4,
-            1,
+            2,
             null,
             null,
             null
@@ -3206,7 +3206,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
           43,
           41,
           40,
-          1,
+          2,
           null,
           null,
           null
@@ -3214,7 +3214,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
       },
       "withdrawalHistory": {
         "definition": "member-retirement-explicit-stop-detected-v1",
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-04",
         "fiscalYear": "2026",
         "months": [
           "2026-04",
@@ -3634,11 +3634,11 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
               },
               {
                 "month": "2026-11",
-                "explicit": 5,
+                "explicit": 6,
                 "stopped": 0,
                 "detected": 0,
-                "count": 5,
-                "cohortCount": 5,
+                "count": 6,
+                "cohortCount": 6,
                 "missingEntry": 0,
                 "denominator": null,
                 "rate": null
@@ -3772,7 +3772,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
       "admissionConversionHistory": {
         "status": "ok",
         "definition": "trial-attendance-fiscal-monthly-v1",
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-04",
         "fiscalYear": "2026",
         "months": [
           "2026-04",
@@ -3974,10 +3974,10 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
       "memberComposition": {
         "definition": "operational-member-composition-v1",
         "memberDefinition": "operational-person-v1",
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-04",
         "status": "ok",
         "overall": {
-          "members": 1098,
+          "members": 1097,
           "grade": {
             "preschool": 0,
             "k1": 8,
@@ -3987,7 +3987,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
             "p2": 185,
             "p3": 172,
             "p4": 175,
-            "p5": 160,
+            "p5": 159,
             "p6": 92,
             "j1": 33,
             "j2": 15,
@@ -4000,33 +4000,33 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
           },
           "gender": {
             "male": 475,
-            "female": 621,
+            "female": 620,
             "other": 0,
             "unknown": 2
           },
           "tenure": {
-            "lt3": 117,
-            "m3to6": 84,
-            "m6to12": 247,
-            "y1to2": 281,
-            "y2to3": 233,
-            "y3to5": 128,
+            "lt3": 115,
+            "m3to6": 85,
+            "m6to12": 248,
+            "y1to2": 280,
+            "y2to3": 232,
+            "y3to5": 129,
             "y5plus": 7,
             "unknown": 1
           },
           "age": {
             "lt5": 18,
             "a5to6": 137,
-            "a7to9": 517,
+            "a7to9": 515,
             "a10to12": 381,
-            "a13to15": 43,
+            "a13to15": 44,
             "a16plus": 1,
             "unknown": 1
           },
           "status": {
-            "active": 1072,
+            "active": 1069,
             "paused": 20,
-            "scheduled": 5,
+            "scheduled": 7,
             "unknown": 1
           },
           "entryYear": {
@@ -4034,13 +4034,13 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
             "2022": 31,
             "2023": 115,
             "2024": 243,
-            "2025": 307,
+            "2025": 306,
             "2026": 390,
             "unknown": 1
           },
           "summary": {
-            "knownTenure": 1097,
-            "tenureMonthsTotal": 19758,
+            "knownTenure": 1096,
+            "tenureMonthsTotal": 19777,
             "meanTenureMonths": 18,
             "medianTenureMonths": 16
           }
@@ -4075,8 +4075,8 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
               "unknown": 0
             },
             "tenure": {
-              "lt3": 31,
-              "m3to6": 40,
+              "lt3": 29,
+              "m3to6": 42,
               "m6to12": 82,
               "y1to2": 49,
               "y2to3": 63,
@@ -4109,7 +4109,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
             },
             "summary": {
               "knownTenure": 342,
-              "tenureMonthsTotal": 7184,
+              "tenureMonthsTotal": 7197,
               "meanTenureMonths": 21,
               "medianTenureMonths": 16
             }
@@ -4147,16 +4147,16 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
               "m3to6": 18,
               "m6to12": 69,
               "y1to2": 68,
-              "y2to3": 71,
-              "y3to5": 58,
+              "y2to3": 70,
+              "y3to5": 59,
               "y5plus": 0,
               "unknown": 1
             },
             "age": {
               "lt5": 5,
               "a5to6": 49,
-              "a7to9": 131,
-              "a10to12": 120,
+              "a7to9": 129,
+              "a10to12": 122,
               "a13to15": 9,
               "a16plus": 0,
               "unknown": 1
@@ -4176,8 +4176,8 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
             },
             "summary": {
               "knownTenure": 314,
-              "tenureMonthsTotal": 6163,
-              "meanTenureMonths": 19.6,
+              "tenureMonthsTotal": 6173,
+              "meanTenureMonths": 19.7,
               "medianTenureMonths": 17.5
             }
           },
@@ -4211,8 +4211,8 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
             },
             "tenure": {
               "lt3": 18,
-              "m3to6": 12,
-              "m6to12": 49,
+              "m3to6": 11,
+              "m6to12": 50,
               "y1to2": 68,
               "y2to3": 75,
               "y3to5": 0,
@@ -4223,15 +4223,15 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
               "lt5": 1,
               "a5to6": 18,
               "a7to9": 115,
-              "a10to12": 78,
-              "a13to15": 10,
+              "a10to12": 77,
+              "a13to15": 11,
               "a16plus": 0,
               "unknown": 0
             },
             "status": {
-              "active": 208,
+              "active": 206,
               "paused": 12,
-              "scheduled": 2,
+              "scheduled": 4,
               "unknown": 0
             },
             "entryYear": {
@@ -4241,13 +4241,13 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
             },
             "summary": {
               "knownTenure": 222,
-              "tenureMonthsTotal": 3687,
+              "tenureMonthsTotal": 3695,
               "meanTenureMonths": 16.6,
               "medianTenureMonths": 16.5
             }
           },
           "D": {
-            "members": 208,
+            "members": 207,
             "grade": {
               "preschool": 0,
               "k1": 2,
@@ -4257,7 +4257,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
               "p2": 48,
               "p3": 32,
               "p4": 35,
-              "p5": 27,
+              "p5": 26,
               "p6": 13,
               "j1": 3,
               "j2": 1,
@@ -4270,7 +4270,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
             },
             "gender": {
               "male": 71,
-              "female": 136,
+              "female": 135,
               "other": 0,
               "unknown": 1
             },
@@ -4278,7 +4278,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
               "lt3": 27,
               "m3to6": 14,
               "m6to12": 47,
-              "y1to2": 96,
+              "y1to2": 95,
               "y2to3": 24,
               "y3to5": 0,
               "y5plus": 0,
@@ -4288,25 +4288,25 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
               "lt5": 2,
               "a5to6": 33,
               "a7to9": 107,
-              "a10to12": 62,
+              "a10to12": 61,
               "a13to15": 4,
               "a16plus": 0,
               "unknown": 0
             },
             "status": {
-              "active": 203,
+              "active": 202,
               "paused": 4,
               "scheduled": 1,
               "unknown": 0
             },
             "entryYear": {
               "2024": 28,
-              "2025": 107,
+              "2025": 106,
               "2026": 73
             },
             "summary": {
-              "knownTenure": 208,
-              "tenureMonthsTotal": 2724,
+              "knownTenure": 207,
+              "tenureMonthsTotal": 2712,
               "meanTenureMonths": 13.1,
               "medianTenureMonths": 14
             }
@@ -4378,7 +4378,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
       }
     },
     "previous": {
-      "asOf": "2026-12-02",
+      "asOf": "2026-12-03",
       "team": {
         "id": "E",
         "members": 11,
@@ -4407,7 +4407,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         },
         "metricEvidence": {
           "version": "metric-evidence-v1",
-          "asOf": "2026-12-02",
+          "asOf": "2026-12-03",
           "retention": {
             "periods": [
               {
@@ -4541,7 +4541,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
             },
             "denominatorBasis": "operational-members-at-asof",
             "fiscalYear": "2026",
-            "asOf": "2026-12-02"
+            "asOf": "2026-12-03"
           },
           "event": {
             "eventCount": 0,
