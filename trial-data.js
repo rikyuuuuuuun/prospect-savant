@@ -19,8 +19,8 @@ window.PROSPECT_TRIAL_DATA = Object.freeze({
     "fiscalYear": "2026",
     "teams": {
       "A": {
-        "admissions": 130,
-        "trials": 149
+        "admissions": 132,
+        "trials": 150
       },
       "B": {
         "admissions": 113,
