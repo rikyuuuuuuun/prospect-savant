@@ -1,6 +1,6 @@
 window.PROSPECT_RETENTION_CURVE = Object.freeze({
-  "snapshotId": "savant-2026-12-09-0730-trial-ytd-v1",
-  "asOf": "2026-12-09",
+  "snapshotId": "savant-2026-12-10-0730-trial-ytd-v1",
+  "asOf": "2026-12-10",
   "minimumSample": 20,
   "months": [
     1,
@@ -21,20 +21,20 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
       93.2,
       86.2,
       78.9,
-      68.4,
+      68.3,
       55.7,
-      37.9,
+      38,
       31.6
     ],
     "samples": [
-      1882,
-      1806,
-      1711,
+      1886,
+      1807,
+      1712,
       1470,
-      1419,
-      1249,
+      1420,
+      1251,
       1002,
-      488,
+      489,
       177
     ]
   },
@@ -54,7 +54,7 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
       "samples": [
         674,
         650,
-        606,
+        607,
         538,
         513,
         488,
@@ -69,10 +69,10 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
         98.7,
         94,
         86.5,
-        79.3,
-        73,
+        79.4,
+        73.1,
         58,
-        33,
+        33.3,
         null
       ],
       "samples": [
@@ -80,10 +80,10 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
         524,
         499,
         430,
-        421,
-        371,
+        422,
+        372,
         326,
-        200,
+        201,
         0
       ]
     },
@@ -94,18 +94,18 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
         89.9,
         80.6,
         72,
-        59.5,
+        59.3,
         44.1,
         null,
         null
       ],
       "samples": [
-        395,
+        396,
         381,
         367,
         309,
         304,
-        257,
+        258,
         202,
         0,
         0
@@ -125,7 +125,7 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
       ],
       "samples": [
         269,
-        251,
+        252,
         239,
         193,
         181,
