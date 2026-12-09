@@ -47,7 +47,7 @@ export function validateAdmissionHistory(history, data, teamIds = IDS) {
 }
 
 // Resolve the existing private source link; never embed a Workspace ID in public code or output.
-export async function fetchAdmissionHistory({ spreadsheetId, token, asOf, requestJson, additionalTeamResults }) {
+export async function fetchAdmissionHistory({ spreadsheetId, token, asOf, requestJson, additionalTeamResults, comparison }) {
   const batchUrl = (id, ranges, mode = 'UNFORMATTED_VALUE', dimension = 'COLUMNS') => {
     const params = new URLSearchParams({ valueRenderOption: mode, majorDimension: dimension, dateTimeRenderOption: 'SERIAL_NUMBER' });
     ranges.forEach(range => params.append('ranges', range));
@@ -67,10 +67,18 @@ export async function fetchAdmissionHistory({ spreadsheetId, token, asOf, reques
     const raw = await requestJson(url, token);
     check(raw.valueRanges?.length === 2, 'SOURCE_INCOMPLETE');
     const input = { dates: raw.valueRanges[0]?.values?.[0], teams: raw.valueRanges[1]?.values?.[0], asOf };
-    return { history: buildAdmissionHistory(input), ...(additionalTeamResults ? { eHistory: buildAdmissionHistory(input, [...IDS, 'E']) } : {}) };
+    const ids = additionalTeamResults ? [...IDS, 'E'] : IDS;
+    let baseline;
+    if (validDate(comparison?.previousAsOf) && comparison.previousAsOf < asOf && fiscalYearFor(comparison.previousAsOf) === fiscalYearFor(asOf)) {
+      const previous = buildAdmissionHistory({ ...input, asOf: comparison.previousAsOf }, ids);
+      const counts = Object.fromEntries(ids.map(id => [id, previous.teams[id].reduce((sum, n) => sum + (n ?? 0), 0)]));
+      baseline = { asOf, previousAsOf: previous.asOf, counts };
+    }
+    return { history: buildAdmissionHistory(input), ...(additionalTeamResults ? { eHistory: buildAdmissionHistory(input, ids) } : {}), baseline };
   };
   const history = await capture();
   check(JSON.stringify(history) === JSON.stringify(await capture()), 'SOURCE_CHANGED_DURING_READ');
   if (additionalTeamResults) additionalTeamResults.admissionHistory = history.eHistory;
+  if (comparison) comparison.baseline = history.baseline;
   return history.history;
 }

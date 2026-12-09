@@ -11,7 +11,8 @@ import { E_METRIC_RANGE } from './e-team-metrics.mjs';
 import { REFERRAL_RANGE } from './referral-evidence.mjs';
 import { MEMBER_READBACK_RANGE, MEMBER_GATE_RANGE, readMemberReceipt, assertMemberSourceReadback, validateSourceQuality } from './source-member-readback.mjs';
 import { createSign } from 'node:crypto';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { parseFrozenJson } from './trial-publication.mjs';
 import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { discoverDailyTrialSchema, fiscalYearFor, normalise, parseSheetIds, serialToIsoDate, TEAM_IDS, tokyoDate } from './private-trial-aggregate.mjs';
@@ -356,7 +357,9 @@ async function capturePrivateSavantSource({ spreadsheetId, serviceAccountJson, t
   const eTrialSpreadsheetId = eTeamAnalysis ? ranges[E_METRIC_RANGE]?.[5]?.[18] : undefined;
   if (eTeamAnalysis && (typeof eTrialSpreadsheetId !== 'string' || !/^[A-Za-z0-9_-]{20,}$/.test(eTrialSpreadsheetId))) throw new Error('E_TRIAL_SOURCE_CONFIG_INVALID');
   const trialAggregate = await fetchPrivateTrialAggregate({ spreadsheetId, serviceAccountJson, trialSheetIdsJson, targetDate: asOf, getToken, requestJson, retryOptions, allowUnavailable: true, eTrialSpreadsheetId, additionalTeamResults: eTeamAnalysis });
-  const admissionHistory = await fetchAdmissionHistory({ spreadsheetId, token, asOf, requestJson: createRetriableGoogleJson({ requestJson, ...retryOptions }), additionalTeamResults: eTeamAnalysis });
+  const published = parseFrozenJson(await readFile(new URL('../data.js', import.meta.url), 'utf8'), 'data.js');
+  const admissionComparison = { previousAsOf: published.asOf === asOf ? published.comparison?.previousAsOf : published.asOf };
+  const admissionHistory = await fetchAdmissionHistory({ spreadsheetId, token, asOf, requestJson: createRetriableGoogleJson({ requestJson, ...retryOptions }), additionalTeamResults: eTeamAnalysis, comparison: admissionComparison });
   const withdrawalHistory = await fetchWithdrawalHistory({ spreadsheetId, token, asOf, requestJson: createRetriableGoogleJson({ requestJson, ...retryOptions }), additionalTeamResults: eTeamAnalysis });
   let trialConversionHistory;
   try {
@@ -382,6 +385,7 @@ async function capturePrivateSavantSource({ spreadsheetId, serviceAccountJson, t
   try { acquisitionHistory=await fetchAcquisitionHistory({spreadsheetId,token,asOf,requestJson:createRetriableGoogleJson({requestJson,...retryOptions})}); }
   catch { acquisitionHistory=unavailableAcquisition(asOf);console.warn('ACQUISITION_SOURCE_UNAVAILABLE'); }
   const privateSnapshot = {
+    admissionNoticeBaseline: admissionComparison.baseline,
     eTeamAnalysis,
     acquisitionHistory,
     memberComposition,

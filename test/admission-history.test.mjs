@@ -28,3 +28,25 @@ test('private fetch emits only anonymous counts and rejects concurrent changes',
  };
  await assert.rejects(()=>fetchAdmissionHistory({spreadsheetId:'savant',token:'unused',asOf:'2026-09-06',requestJson}),/SOURCE_CHANGED_DURING_READ/);
 });
+
+test('re-reads the comparison cutoff with corrected teams and the original timestamp boundary', async () => {
+  const prior = serial('2026-12-08');
+  const comparison = { previousAsOf: '2026-12-08' };
+  const makeRequest = (changing) => {
+    let reads = 0;
+    return async raw => {
+      const u = new URL(raw);
+      if (u.searchParams.get('valueRenderOption') === 'FORMULA') return { valueRanges: [{ values: [['=IMPORTRANGE("https://docs.google.com/spreadsheets/d/master/edit","\'12_Savant連携\'!A4:AE9")']] }] };
+      if (!u.pathname.endsWith('values:batchGet')) return { sheets: [{ properties: { title: '01_会員マスター', gridProperties: { rowCount: 100, columnCount: 33 } } }] };
+      const swapped = changing && ++reads === 2;
+      return { valueRanges: [
+        { values: [['入会日', prior, prior + 0.25, prior + 0.5]] },
+        { values: [['主チーム', swapped ? 'A' : 'E', swapped ? 'E' : 'A', 'E']] },
+      ] };
+    };
+  };
+  const options = { spreadsheetId: 'savant', token: 'unused', asOf: '2026-12-09', comparison, additionalTeamResults: {} };
+  await fetchAdmissionHistory({ ...options, requestJson: makeRequest(false) });
+  assert.deepEqual(comparison.baseline, { asOf: '2026-12-09', previousAsOf: '2026-12-08', counts: { A: 0, B: 0, C: 0, D: 0, E: 1 } });
+  await assert.rejects(fetchAdmissionHistory({ ...options, requestJson: makeRequest(true) }), /CHANGED_DURING_READ/);
+});

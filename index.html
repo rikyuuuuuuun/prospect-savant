@@ -1637,9 +1637,11 @@
         if (!current || !previous || current.definition !== "member-master-admission-date-annual-v1" || current.definition !== previous.definition) return [];
         if (current.fiscalYear !== previous.fiscalYear || current.reEnrollmentPolicy !== "including-reenrollment" || previous.reEnrollmentPolicy !== "including-reenrollment") return [];
         if (current.futureAdmissionCount !== 0 || previous.futureAdmissionCount !== 0 || !(current.asOf > previous.asOf)) return [];
+        const baseline = data.admissionNoticeBaseline;
+        if (baseline && (baseline.asOf !== current.asOf || baseline.previousAsOf !== previous.asOf)) return [];
         const items = ids.map((id) => {
           const after = current.teams?.[id]?.cumulative;
-          const before = previous.teams?.[id]?.cumulative;
+          const before = baseline ? baseline.counts?.[id] : previous.teams?.[id]?.cumulative;
           return { id, count: after - before, valid: Number.isSafeInteger(after) && after >= 0 && Number.isSafeInteger(before) && before >= 0 };
         });
         return items.every((item) => item.valid && item.count >= 0) ? items.filter((item) => item.count > 0) : [];

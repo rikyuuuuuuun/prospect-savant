@@ -11,7 +11,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { validateAdmissions } from './admission-notices.mjs';
+import { reconciledNoticeBaseline, validateAdmissions } from './admission-notices.mjs';
 import { MEMBER_DELTA_DEFINITION, assertMemberMonthlyState } from './member-monthly-change.mjs';
 
 const REQUIRED_FILES = [
@@ -127,6 +127,11 @@ export async function validateSnapshot(rootDir = process.cwd()) {
   }
   if (data.comparison?.admissions !== undefined) {
     try { validateAdmissions(data.comparison.admissions, 'COMPARISON_ADMISSIONS'); } catch (error) { add(errors, false, error.message); }
+  }
+  if (data.admissionNoticeBaseline !== undefined) {
+    try {
+      add(errors, Boolean(reconciledNoticeBaseline(data, data.admissionNoticeBaseline)), 'Unverified admission notice baseline');
+    } catch (error) { add(errors, false, error.message); }
   }
   add(errors, data.scoreVersion === manifest.scoreVersion, 'data.js scoreVersion must match manifest');
   add(errors, events.scoringVersion === manifest.scoreVersion, 'event-data.js scoringVersion must match manifest');
