@@ -171,12 +171,14 @@ export async function googleJson(url, token, { fetchImpl = fetch, timeoutMs = GO
 
 export function createRetriableGoogleJson({ requestJson = googleJson, sleep = wait, random = Math.random, logger = console.warn, maxAttempts = GOOGLE_SHEETS_MAX_ATTEMPTS } = {}) {
   return async (url, token) => {
+    let timeoutMs = GOOGLE_SHEETS_TIMEOUT_MS;
     for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
       try {
-        return await requestJson(url, token);
+        return await requestJson(url, token, { timeoutMs });
       } catch (error) {
         const failure = transientSheetsFailure(error);
         if (!failure || attempt === maxAttempts) throw error;
+        if (failure.code === 'GOOGLE_SHEETS_TIMEOUT') timeoutMs = Math.min(60_000, timeoutMs * 2);
         const diagnostic = failure.status === null ? `code=${failure.code}` : `status=${failure.status}`;
         logger(`Google Sheets transient read failure: ${diagnostic} attempt=${attempt}/${maxAttempts}; retrying`);
         await sleep(retryDelayMilliseconds(failure, attempt, random));

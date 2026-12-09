@@ -181,6 +181,21 @@ test('reads only bounded dates/notes and fails closed when any of four team sour
   assert.deepEqual(multipleTables.aggregates, { A: { today: 2 }, B: { today: 1 }, C: { today: 1 }, D: { today: 1 } });
 });
 
+test('allows a slow sheet longer on retry and resets the deadline for the next request', async () => {
+  const timeouts = [];
+  const read = createRetriableGoogleJson({
+    requestJson: async (_url, _token, options) => {
+      timeouts.push(options.timeoutMs);
+      if (timeouts.length <= 3) throw new Error('GOOGLE_SHEETS_TIMEOUT');
+      return { ok: true };
+    },
+    sleep: async () => {}, logger: () => {},
+  });
+  await read('first sheet', 'unused');
+  await read('next sheet', 'unused');
+  assert.deepEqual(timeouts, [15000, 30000, 60000, 60000, 15000]);
+});
+
 test('recovers all four trial aggregates after one B-team Sheets 503 without real waiting', async () => {
   let bAttempts = 0;
   const delays = [];
