@@ -16,7 +16,7 @@ import { resolve, join } from 'node:path';
 import { spawn } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { gitBlobSha, parseFrozenJson, publishTrialData, validatePublishedTrialData } from './trial-publication.mjs';
-import { validateAdmissions } from './admission-notices.mjs';
+import { reconciledNoticeBaseline, validateAdmissions } from './admission-notices.mjs';
 import { validateSnapshot } from './validate-snapshot.mjs';
 import { fiscalYearFor, serialToIsoDate, trialPublicInput } from './private-trial-aggregate.mjs';
 import { applyMemberMonthlyDelta, MEMBER_MONTHLY_SOURCE_RANGE, selectSourceConfirmedMemberMonthlyComparison } from './member-monthly-change.mjs';
@@ -353,6 +353,9 @@ async function publishInto(root, snapshot) {
     else if (previousExtension?.previous?.asOf === data.comparison?.previousAsOf) eTeam.previous = previousExtension.previous;
     data.eTeam = eTeam;
   }
+  delete data.admissionNoticeBaseline;
+  const noticeBaseline = reconciledNoticeBaseline(data, snapshot.admissionNoticeBaseline);
+  if (noticeBaseline) data.admissionNoticeBaseline = noticeBaseline;
   if (snapshot.memberComposition) data.memberComposition = validateMemberComposition(snapshot.memberComposition, data);
   else delete data.memberComposition;
   data.admissionConversion = assertAnnualConversionSource(snapshot, asOf);

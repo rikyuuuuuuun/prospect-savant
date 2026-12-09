@@ -29,6 +29,35 @@ export function validateAdmissions(admissions, label = 'ADMISSIONS') {
   return admissions;
 }
 
+// The historical publication stays intact. Only the team attribution for notices
+// can be restated, and only if the original five-team (or legacy four-team)
+// total is reproduced at exactly the same cutoff.
+export function reconciledNoticeBaseline(data, baseline) {
+  if (!baseline) return;
+  const current = data.admissions;
+  const previous = data.comparison?.admissions;
+  if (!previous || baseline.asOf !== current?.asOf || baseline.previousAsOf !== previous.asOf ||
+      previous.asOf !== data.comparison.previousAsOf || !(previous.asOf < current.asOf) ||
+      current.fiscalYear !== previous.fiscalYear || current.definition !== previous.definition) return;
+  const ids = [...TEAM_IDS];
+  const before = ids.map(id => previous.teams[id]?.cumulative);
+  const after = ids.map(id => current.teams[id]?.cumulative);
+  if (data.eTeam?.metrics) {
+    if (data.eTeam.previous?.asOf !== previous.asOf) return;
+    ids.push('E');
+    before.push(data.eTeam.previous.admissions);
+    after.push(data.eTeam.metrics.admissions);
+  }
+  exact(baseline, ['asOf', 'previousAsOf', 'counts'], 'NOTICE_BASELINE');
+  exact(baseline.counts, ids, 'NOTICE_BASELINE_TEAMS');
+  const restated = ids.map(id => baseline.counts[id]);
+  const count = value => Number.isSafeInteger(value) && value >= 0;
+  assert([...before, ...after, ...restated].every(count), 'NOTICE_BASELINE_COUNT_INVALID');
+  assert(restated.every((n, i) => n <= after[i]), 'NOTICE_BASELINE_ABOVE_CURRENT');
+  const total = counts => counts.reduce((sum, n) => sum + n, 0);
+  if (total(restated) === total(before) && restated.some((n, i) => n !== before[i])) return baseline;
+}
+
 /**
  * Returns only safely comparable admission-date deltas. Any missing
  * provenance, definition change, rollback, self-comparison, future-date risk,

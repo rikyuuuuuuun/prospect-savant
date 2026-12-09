@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { admissionNoticeItems } from '../scripts/admission-notices.mjs';
+import { admissionNoticeItems, reconciledNoticeBaseline } from '../scripts/admission-notices.mjs';
 
 const aggregate = ({ asOf = '2026-08-24', fiscalYear = '2026', counts = { A: 10, B: 20, C: 30, D: 40 }, futureAdmissionCount = 0, reEnrollmentPolicy = 'including-reenrollment' } = {}) => ({
   asOf,
@@ -46,4 +46,21 @@ test('does not depend on membership or monthlyDelta values', () => {
   current.monthlyDelta = 99;
   current.members = { A: 999, B: 999, C: 999, D: 999 };
   assert.deepEqual(admissionNoticeItems(current, previous), []);
+});
+
+test('accepts a past D-to-E correction only with the same prior cutoff, population and total', () => {
+  const previousAsOf = '2026-12-08', asOf = '2026-12-09';
+  const data = {
+    admissions: aggregate({ asOf, counts: { A: 12, B: 20, C: 30, D: 39 } }),
+    comparison: { previousAsOf, admissions: aggregate({ asOf: previousAsOf }) },
+    eTeam: { metrics: { admissions: 16 }, previous: { asOf: previousAsOf, admissions: 14 } },
+  };
+  const counts = { A: 10, B: 20, C: 30, D: 39, E: 15 };
+  const baseline = { asOf, previousAsOf, counts };
+  assert.deepEqual(reconciledNoticeBaseline(data, baseline), baseline);
+  assert.equal(data.comparison.admissions.teams.D.cumulative, 40);
+  assert.equal(reconciledNoticeBaseline(data, { ...baseline, previousAsOf: '2026-12-07' }), undefined);
+  assert.equal(reconciledNoticeBaseline(data, { ...baseline, counts: { ...counts, E: 14 } }), undefined);
+  assert.throws(() => reconciledNoticeBaseline(data, { ...baseline, counts: { ...counts, E: 17 } }), /ABOVE_CURRENT/);
+  assert.throws(() => reconciledNoticeBaseline(data, { ...baseline, counts: { ...counts, extra: 0 } }), /TEAMS_INVALID/);
 });

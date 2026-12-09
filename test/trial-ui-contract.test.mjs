@@ -70,4 +70,10 @@ test('renders admission-date notices only from a verified cumulative comparison,
   model.comparison.admissions = snapshot('2026-11-30', 85, 9);
   model.admissions = snapshot('2026-12-01', 83, 11);
   assert.equal(notices(model).length, 0);
+  model.admissionNoticeBaseline = { asOf: '2026-12-01', previousAsOf: '2026-11-30', counts: { D: 83, E: 11 } };
+  assert.equal(notices(model).length, 0); // A correction alone is not a new admission.
+  model.admissions = snapshot('2026-12-01', 83, 12);
+  assert.deepEqual(Array.from(notices(model), ({id, count}) => [id, count]), [['E', 1]]);
+  model.admissionNoticeBaseline.previousAsOf = '2026-11-29';
+  assert.equal(notices(model).length, 0);
 });
