@@ -2,8 +2,11 @@ import { appendFile, readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { tokyoDate } from './daily-publication-gate.mjs';
 
+const tokyoClock = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+export const beforeSourceDeadline = now => tokyoClock.format(now) < '09:30';
+export const inSourceWaitWindow = now => tokyoClock.format(now) >= '06:07' && beforeSourceDeadline(now);
+
 export function evaluateSourceFreshness(source, { targetDate = tokyoDate(), now = new Date() } = {}) {
-  const clock = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now);
   const asOf = source?.trialAggregate?.targetDate || '';
   if (asOf && !/^\d{4}-\d{2}-\d{2}$/.test(asOf)) throw new Error('SOURCE_ASOF_INVALID');
   if (asOf > targetDate) throw new Error('SOURCE_ASOF_FUTURE');
@@ -11,7 +14,7 @@ export function evaluateSourceFreshness(source, { targetDate = tokyoDate(), now 
   const waiting = source?.readiness?.reason === 'MEMBER_SYNC_PENDING' || (asOf && asOf < targetDate);
   if (!ready && !waiting) throw new Error('SOURCE_READINESS_INVALID');
   const pendingReason = ready ? null : (source?.readiness?.reason || (asOf && asOf < targetDate ? 'SOURCE_ASOF_BEHIND' : 'SOURCE_NOT_READY'));
-  return { sourceAsOf: asOf, targetDate, ready, pendingReason, action: ready ? 'generate-candidate' : 'waiting-for-source', errorCode: !ready && clock >= '09:30' ? 'DAILY_SOURCE_DEADLINE_MISSED' : null };
+  return { sourceAsOf: asOf, targetDate, ready, pendingReason, action: ready ? 'generate-candidate' : 'waiting-for-source', errorCode: !ready && !beforeSourceDeadline(now) ? 'DAILY_SOURCE_DEADLINE_MISSED' : null };
 }
 
 async function main() {

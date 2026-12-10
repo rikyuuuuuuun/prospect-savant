@@ -4,6 +4,17 @@ import { readFile } from 'node:fs/promises';
 import { buildSavantBundle, staffRedirectHtml } from '../scripts/build-staff-pages.mjs';
 import { verifyLivePages, SNAPSHOT_FILES } from '../scripts/verify-live-pages.mjs';
 import { waitForPrivateSource } from '../scripts/wait-private-savant-source.mjs';
+import { inSourceWaitWindow } from '../scripts/source-freshness-gate.mjs';
+
+test('pending source waits only during the morning publication window in Tokyo', async () => {
+  for (const [time, expected] of [['06:06', false], ['06:07', true], ['09:29', true], ['09:30', false]]) {
+    assert.equal(inSourceWaitWindow(new Date(`2026-12-10T${time}:00+09:00`)), expected);
+  }
+  const result = await waitForPrivateSource({ capture: async () => ({}), probe: () => ({ ready: false }),
+    waitMinutes: 60, canWaitForPending: inSourceWaitWindow, now: () => Date.parse('2026-12-10T01:52:00+09:00'),
+    sleep: () => assert.fail('unexpected wait'), logger: () => {} });
+  assert.deepEqual(result, { attempts: 1, ready: false });
+});
 
 async function responses(transform = (file, bytes) => bytes) {
   const bundle = await buildSavantBundle('.');

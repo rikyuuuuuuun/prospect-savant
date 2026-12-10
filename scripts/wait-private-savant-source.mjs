@@ -1,12 +1,12 @@
 import { appendFile, readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { fetchPrivateSavantSource } from './fetch-private-savant-source.mjs';
-import { evaluateSourceFreshness } from './source-freshness-gate.mjs';
+import { evaluateSourceFreshness, inSourceWaitWindow } from './source-freshness-gate.mjs';
 
 const TRANSIENT_SOURCE_ERROR = /^GOOGLE_SHEETS_(?:429|5\d\d|TIMEOUT|NETWORK)$/;
 
 // Waiting never accepts a blocked source: the full capture and freshness checks must pass.
-export async function waitForPrivateSource({ capture, probe, waitMinutes = 0, now = Date.now, sleep = ms => new Promise(r => setTimeout(r, ms)), logger = console.log }) {
+export async function waitForPrivateSource({ capture, probe, waitMinutes = 0, now = Date.now, canWaitForPending = () => true, sleep = ms => new Promise(r => setTimeout(r, ms)), logger = console.log }) {
   if (!Number.isFinite(waitMinutes) || waitMinutes < 0 || waitMinutes > 60) throw Error('SOURCE_WAIT_WINDOW_INVALID');
   const deadline = now() + waitMinutes * 60000;
   let attempts = 0;
@@ -27,7 +27,7 @@ export async function waitForPrivateSource({ capture, probe, waitMinutes = 0, no
       blocked = error;
       detail = `; reason=${error.message}`;
     }
-    if (now() + 300000 > deadline) {
+    if (now() + 300000 > deadline || (!blocked && !canWaitForPending(now()))) {
       if (blocked) throw blocked;
       logger(`Source not ready (attempt ${attempts}${detail}); wait window exhausted`);
       return { attempts, ready: false };
@@ -40,6 +40,7 @@ export async function waitForPrivateSource({ capture, probe, waitMinutes = 0, no
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   waitForPrivateSource({
     waitMinutes: Number(process.env.SOURCE_WAIT_MINUTES || '0'),
+    canWaitForPending: inSourceWaitWindow,
     capture: async () => { await fetchPrivateSavantSource({ spreadsheetId: process.env.SAVANT_SPREADSHEET_ID, serviceAccountJson: process.env.GOOGLE_SERVICE_ACCOUNT_JSON, trialSheetIdsJson: process.env.PROSPECT_TRIAL_SHEET_IDS_JSON, outputPath: process.argv[2] || '.private/savant-source.json' }); return JSON.parse(await readFile(process.argv[2] || '.private/savant-source.json', 'utf8')); },
     probe: source => evaluateSourceFreshness(source, { targetDate: process.env.TARGET_DATE }),
   }).then(async result => {
