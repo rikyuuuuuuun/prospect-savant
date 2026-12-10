@@ -97,7 +97,8 @@ jobs:
             '',
           ].join('\n'));
           NODE
-      - name: Dispatch the canonical publisher
+      - id: publisher
+        name: Dispatch the canonical publisher
         if: steps.freshness.outputs.needs_recovery == 'true'
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
@@ -114,18 +115,48 @@ jobs:
             });
             const run = await waitForRecovery({
               requestId,
-              listRuns: async () => (await github.rest.actions.listWorkflowRuns({ owner: context.repo.owner, repo: context.repo.repo, workflow_id: 'daily-savant-publish.yml', event: 'workflow_dispatch', per_page: 50 })).data.workflow_runs,
+              listRuns: async () => (await github.rest.actions.listWorkflowRuns({ ...context.repo, workflow_id: 'daily-savant-publish.yml', event: 'workflow_dispatch', per_page: 50 })).data?.workflow_runs,
+              getRun: async run_id => (await github.rest.actions.getWorkflowRun({ ...context.repo, run_id })).data,
               sleep: ms => new Promise(resolve => setTimeout(resolve, ms)),
             });
-            const response = await github.rest.repos.getContent({ owner: context.repo.owner, repo: context.repo.repo, path: 'snapshot-manifest.json', ref: 'main' });
-            const published = JSON.parse(Buffer.from(response.data.content, 'base64').toString('utf8'));
-            const { tokyoDate } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/daily-publication-gate.mjs`);
-            if (published.asOf !== tokyoDate()) throw new Error('RECOVERY_PUBLICATION_STILL_STALE');
-            await core.summary.addRaw(`Publisher verified: ${run.html_url}\nPublished asOf: ${published.asOf}\n`).write();
+            core.setOutput('run_id', run.id);
+            await core.summary.addRaw(`Publisher: ${run.html_url}\n`).write();
+      - name: Read the latest published snapshot
+        if: steps.publisher.outcome == 'success'
+        run: git pull --ff-only origin main
+      - id: outcome
+        name: Check for an explicit source deferral
+        if: steps.publisher.outcome == 'success'
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        env:
+          TARGET_DATE: ${{ steps.freshness.outputs.target_date }}
+          PUBLISHER_RUN: ${{ steps.publisher.outputs.run_id }}
+        with:
+          script: |
+            const { readFile } = require('node:fs/promises');
+            const scripts = process.env.GITHUB_WORKSPACE + '/scripts';
+            const { readRecoveryApi, publisherDeferred, needsRecovery } = await import(`${scripts}/recovery-watchdog.mjs`);
+            const { tokyoDate } = await import(`${scripts}/daily-publication-gate.mjs`);
+            const target = process.env.TARGET_DATE;
+            if (tokyoDate() !== target) throw Error('RECOVERY_TARGET_DATE_CHANGED');
+            const manifest = JSON.parse(await readFile('snapshot-manifest.json', 'utf8'));
+            needsRecovery({ currentAsOf: manifest.asOf, targetDate: target, publicationStatus: manifest.publication?.status });
+            if (manifest.asOf === target) return;
+            const jobs = await readRecoveryApi(async () => {
+              const response = await github.rest.actions.listJobsForWorkflowRun({ ...context.repo, run_id: Number(process.env.PUBLISHER_RUN) });
+              if (!Array.isArray(response.data?.jobs) || !response.data.jobs.length) throw Error('RECOVERY_API_EMPTY_RESPONSE');
+              return response.data.jobs;
+            }, ms => new Promise(resolve => setTimeout(resolve, ms)));
+            if (!publisherDeferred(jobs, target, manifest.asOf)) throw Error('RECOVERY_PUBLICATION_STILL_STALE');
+            const { verifyLivePages } = await import(`${scripts}/verify-live-pages.mjs`);
+            await verifyLivePages({ expectedAsOf: manifest.asOf });
+            core.setOutput('deferred', 'true');
+            await core.summary.addRaw(`SOURCE_PENDING target=${target} retainedAsOf=${manifest.asOf} files=7/7\n`).write();
       - name: Verify the live result, including unchanged-snapshot redeploys
-        run: |
-          git pull --ff-only origin main
-          EXPECTED_AS_OF='${{ steps.freshness.outputs.target_date }}' node scripts/verify-live-pages.mjs .
+        if: steps.outcome.outputs.deferred != 'true'
+        env:
+          EXPECTED_AS_OF: ${{ steps.freshness.outputs.target_date }}
+        run: node scripts/verify-live-pages.mjs .
       - name: Record recovery decision
         if: always()
         shell: bash

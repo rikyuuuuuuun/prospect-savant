@@ -37,6 +37,7 @@ jobs:
         shell: bash
         env:
           SNAPSHOT_SCOPE: ${{ matrix.scope }}
+          CHECK_SAVANT_DATE: ${{ github.event_name == 'workflow_run' && (github.event.workflow_run.name == 'Publish Prospect Savant' || github.event.workflow_run.name == 'Recover Prospect Savant Daily Publish') }}
         run: |
           node --input-type=module <<'NODE'
           const origin = 'https://prospect-portal.rikuhirata713.chatgpt.site';
@@ -48,10 +49,25 @@ jobs:
           };
           const scope = process.env.SNAPSHOT_SCOPE;
           if (!Object.hasOwn(paths, scope)) throw new Error('invalid_scope');
+          async function savantDateIsCurrent() {
+            const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date());
+            const manifest = new URL('https://rikyuuuuuuun.github.io/prospect-savant/snapshot-manifest.json');
+            manifest.searchParams.set('verify', String(Date.now()));
+            const response = await fetch(manifest, { signal: AbortSignal.timeout(15000) });
+            if (!response.ok) throw Error('SAVANT_MANIFEST_UNAVAILABLE');
+            const { asOf } = await response.json();
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(asOf) || asOf > today) throw Error('SAVANT_MANIFEST_DATE_INVALID');
+            if (asOf < today) {
+              console.log(`Prior Savant snapshot retained: published=${asOf} target=${today}`);
+              return false;
+            }
+            return true;
+          }
           const tokenUrl = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
           tokenUrl.searchParams.set('audience', origin + '/daily-projects');
           for (let attempt = 0; attempt < 4; attempt++) {
             try {
+              if (process.env.CHECK_SAVANT_DATE === 'true' && !(await savantDateIsCurrent())) process.exit(0);
               const identityResponse = await fetch(tokenUrl, {
                 headers: { Authorization: 'Bearer ' + process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN },
                 signal: AbortSignal.timeout(15000),

@@ -41,6 +41,7 @@ jobs:
       current: ${{ steps.candidate.outputs.candidate_is_current == 'true' || steps.daily-gate.outputs.action == 'skipped-already-current' }}
       target_date: ${{ steps.daily-gate.outputs.target_date }}
       changed: ${{ steps.changes.outputs.changed || 'false' }}
+      live_matches: ${{ steps.live-check.outputs.matches || 'false' }}
       candidate_as_of: ${{ steps.candidate.outputs.candidate_as_of || steps.source-freshness.outputs.source_as_of }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -85,6 +86,9 @@ jobs:
           set -euo pipefail
           node scripts/wait-private-savant-source.mjs .private/savant-source.json
           node scripts/source-freshness-gate.mjs .private/savant-source.json
+      - name: Source pending before deadline for ${{ steps.daily-gate.outputs.target_date }}
+        if: steps.source-freshness.outputs.source_is_current == 'false'
+        run: echo 'SOURCE_PENDING — prior publication retained' >> "$GITHUB_STEP_SUMMARY"
       - name: Generate and validate a complete candidate snapshot
         if: steps.daily-gate.outputs.should_fetch_source == 'true' && steps.source-freshness.outputs.source_is_current == 'true'
         shell: bash
@@ -134,6 +138,23 @@ jobs:
           echo 'candidateAsOf: ${{ steps.candidate.outputs.candidate_as_of || steps.source-freshness.outputs.source_as_of }}' >> "$GITHUB_STEP_SUMMARY"
           echo 'candidateIsCurrent: ${{ steps.source-freshness.outputs.source_is_current }}' >> "$GITHUB_STEP_SUMMARY"
           echo 'changed: ${{ steps.changes.outputs.changed }}' >> "$GITHUB_STEP_SUMMARY"
+      - id: live-check
+        name: Check whether the unchanged recovery candidate is already live
+        if: inputs.recovery_request_id != '' && inputs.publish == true && steps.changes.outputs.changed == 'false'
+        env:
+          TARGET_DATE: ${{ steps.daily-gate.outputs.target_date }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFile } from 'node:fs/promises';
+          import { verifyLivePages } from './scripts/verify-live-pages.mjs';
+          try {
+            await verifyLivePages({ expectedAsOf: process.env.TARGET_DATE, attempts: 1 });
+          } catch (error) {
+            console.log('Live verification requires redeployment:', error.message);
+            process.exit(0);
+          }
+          await appendFile(process.env.GITHUB_OUTPUT, 'matches=true\n');
+          NODE
       - name: Record the anonymous trial candidate summary
         if: steps.changes.outputs.changed == 'true'
         shell: bash
@@ -180,7 +201,7 @@ jobs:
     name: Commit verified snapshot and deploy Pages with recovery
     needs: prepare
     if: >-
-      (needs.prepare.outputs.changed == 'true' || (inputs.publish == true && needs.prepare.outputs.current == 'true')) &&
+      (needs.prepare.outputs.changed == 'true' || (inputs.publish == true && needs.prepare.outputs.current == 'true' && needs.prepare.outputs.live_matches != 'true')) &&
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'schedule' || inputs.publish == true)
     runs-on: ubuntu-latest

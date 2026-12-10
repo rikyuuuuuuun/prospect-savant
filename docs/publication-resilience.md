@@ -13,6 +13,13 @@ A pending new reservation or an unavailable daily trial sheet must not stop veri
 
 Recovery pulse operations continue to change only the pulse line on the dedicated automation branch.
 
+## 日次回復の確認手順
+
+1. Recoveryが起動した同じリクエストIDのPublishを確認する。GitHubの読み取りが一時的に500または空応答になったときは、最大3回読み直す。公開の起動は1回に限る。
+2. 会員同期が未完了なら、06:07 JST前は1回確認して次の定時枠へ引き継ぐ。09:30までの同期待ちを明示したPublishだけ、前日版の実HTTP一致を確認して `SOURCE_PENDING` と記録できる。期限超過、前々日以前、当日版が出ない理由が不明な場合は失敗として調査する。
+3. 当日版の `partial` は公開マニフェスト、`trial-data.js` の `today`、Publishの `TRIAL_DAILY_DEFERRED` を突き合わせる。`TRIAL_SYNC_PENDING` なら会員マスター14の当日受付、会場表の日付・受付注記、09のS列を照合する。同日・同じ候補を公開済みの場合は実HTTPの7ファイルと入口・バンドルを照合し、差がある場合に再配備する。
+4. 体験の正本が揃った後、通常のRecoveryで `complete` と7ファイルの一致を確認し、続くポータル保存の成否を確認する。
+
 ## Future reservation reconciliation versus today's count
 
 A reflected reservation strictly after the snapshot date, with no canonical S match or legacy/generated-ID evidence, cannot change today's reservation count or the confirmed attendance cohort. After the complete remaining history passes the existing strict quality check, read and validate all four physical daily sources and their readbacks normally. Such future-only pending receipts no longer suppress today's verified counts.

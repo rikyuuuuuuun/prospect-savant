@@ -8,6 +8,7 @@ import { projectContinuousScores, continuousScore } from '../scripts/continuous-
 import { applyMemberMonthlyDelta, buildMemberMonthlyComparison, previousMonthEnd } from '../scripts/member-monthly-change.mjs';
 import { aggregateDispositionTrials, buildTrialAnalyticsQuality } from '../scripts/trial-analytics-disposition.mjs';
 import { eMetricSourceRows } from './support/e-team.mjs';
+import { buildMemberComposition } from '../scripts/member-composition.mjs';
 
 const read = async file => parseFrozenJson(await readFile(new URL('../' + file, import.meta.url), 'utf8'), file);
 
@@ -35,16 +36,14 @@ async function fixture() {
   conversion.teams.E.trials[month] = 5; conversion.total.trials[month] += 5;
   const withdrawal = structuredClone(data.withdrawalHistory);
   withdrawal.teams.E = { unknownMonth: 0, months: withdrawal.teams.A.months.map(row => row === null ? null : Object.fromEntries(Object.entries(row).map(([key, value]) => [key, key === 'month' ? value : ['denominator', 'rate'].includes(key) ? null : 0]))) };
-  const composition = structuredClone(data.memberComposition);
-  const eComposition = structuredClone(composition.teams.A);
-  eComposition.members = 4;
-  for (const key of ['grade', 'gender', 'tenure', 'age', 'status', 'entryYear']) {
-    eComposition[key] = Object.fromEntries(Object.keys(eComposition[key]).map(bucket => [bucket, 0]));
-    eComposition[key].unknown = 4;
-    composition.overall[key].unknown = (composition.overall[key].unknown || 0) + 4;
-  }
-  eComposition.summary = { knownTenure: 0, tenureMonthsTotal: 0, meanTenureMonths: null, medianTenureMonths: null };
-  composition.teams.E = eComposition; composition.overall.members += 4;
+  // This scenario needs a complete composition even when today's live candidate withholds it.
+  const expectedCounts = Object.fromEntries(data.teams.map(team => [team.id, team.members]));
+  const countsWithE = { ...expectedCounts, E: e.members };
+  const records = Object.entries(countsWithE).flatMap(([team, members]) =>
+    Array.from({ length: members }, (_, i) => ({ id: `${team}-${i}`, person: `${team}-${i}`, team, status: '在籍' })));
+  const roster = { records, settings: [], asOf: data.asOf };
+  data.memberComposition = buildMemberComposition({ ...roster, expectedCounts });
+  const composition = buildMemberComposition({ ...roster, expectedCounts: countsWithE }, Object.keys(countsWithE));
   e.analysis = { admissionHistory: admissions, admissionConversionHistory: conversion, withdrawalHistory: withdrawal, memberComposition: composition, today: { asOf: data.asOf, status: 'ok', count: 0 } };
   data.eTeam = e;
   return { data, events, curve, schoolAge, trial };
