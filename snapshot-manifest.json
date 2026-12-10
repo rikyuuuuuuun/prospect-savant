@@ -5,7 +5,7 @@
   "scoreVersion": "v7-operational-member-denominator",
   "sourceCommit": "sheets-readback-sha256:d99526dc44776aeae3d7cfea62ad6d999c6a8decc38122c509a49a5de7194c8a",
   "files": {
-    "data.js": "9249c2bd1be219993398ce23f5a675b5e1011d42",
+    "data.js": "5ef2c662dbef65a62ee0df00f0ed18b8f0358775",
     "event-data.js": "69bab9009de21dcfeea8b0526c5aef97e168eb52",
     "retention-data.js": "53bd1e7efa48971180df51c462eac21b621d67d6",
     "school-age-data.js": "49476c9fd5472f4906cdee989ad8f9654ca0460c"
@@ -50,6 +50,6 @@
     "denominatorDate": "2026-08-09"
   },
   "publication": {
-    "status": "partial"
+    "status": "complete"
   }
 }

@@ -4,10 +4,15 @@ window.PROSPECT_TRIAL_DATA = Object.freeze({
   "timezone": "Asia/Tokyo",
   "sourceKind": "private-sheets-readonly-anonymous-aggregate-v2",
   "today": {
-    "status": "unavailable",
+    "status": "ok",
     "date": "2026-12-10",
-    "total": null,
-    "teams": null
+    "total": 2,
+    "teams": {
+      "A": 2,
+      "B": 0,
+      "C": 0,
+      "D": 0
+    }
   },
   "annual": {
     "status": "ok",
