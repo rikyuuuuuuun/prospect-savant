@@ -20,7 +20,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         "cumulative": 87
       },
       "D": {
-        "cumulative": 87
+        "cumulative": 86
       }
     }
   },
@@ -1648,7 +1648,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         10,
         8,
         11,
-        4,
+        3,
         null,
         null,
         null
@@ -1663,7 +1663,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
       43,
       41,
       29,
-      8,
+      7,
       null,
       null,
       null
@@ -1781,11 +1781,11 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
           },
           {
             "month": "2026-12",
-            "explicit": 5,
+            "explicit": 7,
             "stopped": 0,
             "detected": 0,
-            "count": 5,
-            "cohortCount": 5,
+            "count": 7,
+            "cohortCount": 7,
             "missingEntry": 0,
             "denominator": null,
             "rate": null
@@ -2155,7 +2155,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
     "asOf": "2026-12-11",
     "teams": {
       "A": {
-        "confirmedWithdrawals": 14,
+        "confirmedWithdrawals": 16,
         "unknownWithdrawals": 0,
         "historicalWithdrawals": 320,
         "billingWithdrawals": 0,
@@ -2216,15 +2216,15 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         "unknown": 1
       },
       "gender": {
-        "male": 475,
-        "female": 615,
+        "male": 476,
+        "female": 614,
         "other": 0,
         "unknown": 2
       },
       "tenure": {
-        "lt3": 100,
+        "lt3": 102,
         "m3to6": 85,
-        "m6to12": 257,
+        "m6to12": 255,
         "y1to2": 274,
         "y2to3": 236,
         "y3to5": 131,
@@ -2234,16 +2234,16 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
       "age": {
         "lt5": 17,
         "a5to6": 136,
-        "a7to9": 508,
-        "a10to12": 385,
+        "a7to9": 509,
+        "a10to12": 384,
         "a13to15": 44,
         "a16plus": 1,
         "unknown": 1
       },
       "status": {
-        "active": 1048,
-        "paused": 20,
-        "scheduled": 23,
+        "active": 1043,
+        "paused": 27,
+        "scheduled": 21,
         "unknown": 1
       },
       "entryYear": {
@@ -2257,7 +2257,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
       },
       "summary": {
         "knownTenure": 1091,
-        "tenureMonthsTotal": 19995,
+        "tenureMonthsTotal": 19981,
         "meanTenureMonths": 18.3,
         "medianTenureMonths": 17
       }
@@ -2286,15 +2286,15 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
           "unknown": 0
         },
         "gender": {
-          "male": 160,
-          "female": 185,
+          "male": 161,
+          "female": 184,
           "other": 0,
           "unknown": 0
         },
         "tenure": {
-          "lt3": 30,
+          "lt3": 32,
           "m3to6": 39,
-          "m6to12": 87,
+          "m6to12": 85,
           "y1to2": 48,
           "y2to3": 63,
           "y3to5": 70,
@@ -2304,16 +2304,16 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         "age": {
           "lt5": 9,
           "a5to6": 36,
-          "a7to9": 159,
-          "a10to12": 120,
+          "a7to9": 160,
+          "a10to12": 119,
           "a13to15": 20,
           "a16plus": 1,
           "unknown": 0
         },
         "status": {
-          "active": 336,
-          "paused": 4,
-          "scheduled": 5,
+          "active": 331,
+          "paused": 11,
+          "scheduled": 3,
           "unknown": 0
         },
         "entryYear": {
@@ -2326,8 +2326,8 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
         },
         "summary": {
           "knownTenure": 345,
-          "tenureMonthsTotal": 7263,
-          "meanTenureMonths": 21.1,
+          "tenureMonthsTotal": 7249,
+          "meanTenureMonths": 21,
           "medianTenureMonths": 15
         }
       },
@@ -2834,7 +2834,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
     "allMembers": 1108,
     "definition": "trial-attendance-fiscal-ytd-v1",
     "annual": {
-      "trials": 25,
+      "trials": 30,
       "admissions": 16,
       "previousTrials": 0,
       "previousAdmissions": 0
@@ -2846,7 +2846,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
     "metrics": {
       "definition": "common-team-metrics-v1",
       "asOf": "2026-12-11",
-      "admissions": 16,
+      "admissions": 17,
       "retention": {
         "periods": [
           {
@@ -3177,7 +3177,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
             10,
             8,
             11,
-            4,
+            3,
             null,
             null,
             null
@@ -3191,7 +3191,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
             0,
             0,
             11,
-            5,
+            6,
             null,
             null,
             null
@@ -3324,11 +3324,11 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
               },
               {
                 "month": "2026-12",
-                "explicit": 5,
+                "explicit": 7,
                 "stopped": 0,
                 "detected": 0,
-                "count": 5,
-                "cohortCount": 5,
+                "count": 7,
+                "cohortCount": 7,
                 "missingEntry": 0,
                 "denominator": null,
                 "rate": null
@@ -3919,7 +3919,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
               0,
               0,
               17,
-              8,
+              13,
               null,
               null,
               null
@@ -3950,7 +3950,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
             51,
             58,
             47,
-            15,
+            20,
             null,
             null,
             null
@@ -3999,15 +3999,15 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
             "unknown": 1
           },
           "gender": {
-            "male": 480,
-            "female": 626,
+            "male": 481,
+            "female": 625,
             "other": 0,
             "unknown": 2
           },
           "tenure": {
-            "lt3": 116,
+            "lt3": 118,
             "m3to6": 85,
-            "m6to12": 257,
+            "m6to12": 255,
             "y1to2": 274,
             "y2to3": 236,
             "y3to5": 131,
@@ -4017,16 +4017,16 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
           "age": {
             "lt5": 18,
             "a5to6": 139,
-            "a7to9": 517,
-            "a10to12": 388,
+            "a7to9": 518,
+            "a10to12": 387,
             "a13to15": 44,
             "a16plus": 1,
             "unknown": 1
           },
           "status": {
-            "active": 1064,
-            "paused": 20,
-            "scheduled": 23,
+            "active": 1059,
+            "paused": 27,
+            "scheduled": 21,
             "unknown": 1
           },
           "entryYear": {
@@ -4040,7 +4040,7 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
           },
           "summary": {
             "knownTenure": 1107,
-            "tenureMonthsTotal": 20000,
+            "tenureMonthsTotal": 19986,
             "meanTenureMonths": 18.1,
             "medianTenureMonths": 15
           }
@@ -4069,15 +4069,15 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
               "unknown": 0
             },
             "gender": {
-              "male": 160,
-              "female": 185,
+              "male": 161,
+              "female": 184,
               "other": 0,
               "unknown": 0
             },
             "tenure": {
-              "lt3": 30,
+              "lt3": 32,
               "m3to6": 39,
-              "m6to12": 87,
+              "m6to12": 85,
               "y1to2": 48,
               "y2to3": 63,
               "y3to5": 70,
@@ -4087,16 +4087,16 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
             "age": {
               "lt5": 9,
               "a5to6": 36,
-              "a7to9": 159,
-              "a10to12": 120,
+              "a7to9": 160,
+              "a10to12": 119,
               "a13to15": 20,
               "a16plus": 1,
               "unknown": 0
             },
             "status": {
-              "active": 336,
-              "paused": 4,
-              "scheduled": 5,
+              "active": 331,
+              "paused": 11,
+              "scheduled": 3,
               "unknown": 0
             },
             "entryYear": {
@@ -4109,8 +4109,8 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
             },
             "summary": {
               "knownTenure": 345,
-              "tenureMonthsTotal": 7263,
-              "meanTenureMonths": 21.1,
+              "tenureMonthsTotal": 7249,
+              "meanTenureMonths": 21,
               "medianTenureMonths": 15
             }
           },
