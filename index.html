@@ -153,8 +153,13 @@
         .find-button { min-height: 44px; }
       }
       @media (max-width: 640px) {
+        /* 100vw includes the scrollbar on desktop. Size the logo to the space the header actually has. */
+        @supports (width: 1cqw) {
+          .topbar { container-type: inline-size; }
+          .brand { --bar-width: 100cqw; }
+        }
         .topbar-inner { gap: 8px; }
-        .brand { --logo-width: clamp(94px, 100vw - 271px, 114px); font-size: 14px; gap: 1.75em; letter-spacing: .015em; }
+        .brand { --logo-width: clamp(78px, var(--bar-width, 100vw) - 271px, 114px); font-size: 14px; gap: 1.75em; letter-spacing: .015em; }
         .as-of { font-size: 12px; }
         .as-of svg, .find-button span, .find-button kbd { display: none; }
         .find-button { padding: 0; justify-content: center; min-width: 44px; margin-right: -10px; background: transparent; border: 0; }
@@ -163,7 +168,7 @@
         :is(#finder,#score-detail)[open] { max-height: 84dvh; min-height: min(52dvh, 360px); }
       }
       @media (max-width: 365px) {
-        .brand { --logo-width: 90px; font-size: 12px; gap: 1.65em; white-space: nowrap; }
+        .brand { --logo-width: clamp(72px, var(--bar-width, 100vw) - 230px, 90px); font-size: 12px; gap: 1.65em; white-space: nowrap; }
         .topbar-inner { gap: 4px; }
         .as-of { white-space: nowrap; }
         .as-of { font-size: 11px; }
