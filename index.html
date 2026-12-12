@@ -14,8 +14,8 @@
         --navy-900: #0d2238;
         --navy-800: #173957;
         --ink: #142235;
-        --muted: #68788a;
-        --line: #dbe3ea;
+        --ink: #11253b;
+        --muted: #50667b;
         --panel: #ffffff;
         --page: #f3f6f9;
         --red: #c8403b;
@@ -57,85 +57,108 @@
         outline-offset: 3px;
       }
 
-      .topbar {
-        position: sticky;
-        top: 0;
-        z-index: 20;
-        color: white;
-        background: rgba(8, 24, 39, 0.96);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-        backdrop-filter: blur(12px);
+      :root {
+        --header-h: 60px;
+        --screen-gap: 16px;
+        --surface: 0 1px 2px rgb(12 37 61 / .05), 0 4px 8px -6px rgb(12 37 61 / .09);
+        --selection: #e9f3fb;
       }
-
-      .topbar-inner,
-      .container {
-        width: min(1180px, calc(100% - 32px));
-        margin-inline: auto;
+      html { scroll-padding-top: calc(var(--header-h) + 64px); }
+      body { -webkit-text-size-adjust: 100%; }
+      button, select, summary { cursor: pointer; }
+      button { color: inherit; }
+      button:focus-visible, summary:focus-visible, select:focus-visible, input:focus-visible,
+      [tabindex="0"]:focus-visible { outline: 3px solid #3475a7; outline-offset: 2px; }
+      .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+      .topbar-inner, .container { width: min(1180px, 100% - 64px); margin-inline: auto; }
+      .topbar { position: sticky; top: 0; z-index: 20; background: var(--navy-950); color: white; }
+      .topbar-inner { display: flex; align-items: center; gap: 24px; height: var(--header-h); }
+      .brand, .find-button, .as-of, .page-name, #pin-team { display: flex; align-items: center; gap: 8px; }
+      .brand { padding: 0; min-height: 44px; margin-right: auto; color: white; font: 800 18px/1 Arial,sans-serif; letter-spacing: .025em; background: none; border: 0; }
+      .brand b { color: #84c9fa; }
+      .as-of { font-size: 13px; color: #d0deec; }
+      :is(.as-of, .find-button, #pin-team, .finder-head, .kpi, .trend-heading, #board-table) svg {
+        flex: none; width: 18px; height: 18px; stroke: currentColor; stroke-linecap: round;
+        stroke-linejoin: round; stroke-width: 1.7; fill: none;
       }
-
-      .topbar-inner {
-        min-height: 62px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
+      .find-button { min-height: 36px; border-radius: 8px; padding: 0 10px; font-size: 13px; background: #182e43; border: 1px solid #364c61; }
+      .find-button kbd { min-width: 19px; margin-left: 32px; font: 13px/18px Arial; border-radius: 4px; background: #2c445b; color: #dde9f4; }
+      .topbar button:focus-visible, .trend :focus-visible { outline-color: #85cdff; }
+      .dashboard-nav { position: sticky; top: var(--header-h); z-index: 19; background: #fff; border-bottom: 1px solid var(--line); }
+      .view-controls { display: flex; align-items: stretch; gap: clamp(4px,.65vw,10px); }
+      .view-controls button {
+        display: inline-flex; align-items: center; gap: 8px; padding: 0 8px; min-height: 48px;
+        background: transparent; border: 0; color: #4a6075; font-size: 14px; font-weight: 600;
       }
+      .view-controls .nav-icon { color: inherit; }
+      .view-controls button[aria-pressed="true"] { color: var(--blue-deep); box-shadow: inset 0 -3px var(--blue); }
+      .view-controls button:last-child { margin-inline-start: auto; }
+      .view-controls button:focus-visible { outline-offset: -3px; }
+      .team-picker, .analysis-picker { display: none; }
+      .workspace-heading { padding: 24px 0 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+      .page-name { gap: 16px; }
+      #pin-message { margin: 0; width: 100%; font-size: 14px; color: var(--blue-deep); }
+      #pin-message:empty { display: none; }
+      #pin-team { padding: 0 8px; min-height: 36px; gap: 4px; background: none; border: 0; border-radius: 6px; font-weight: 600; font-size: 13px; color: var(--blue-deep); }
+      #pin-team[aria-pressed="true"] svg { fill: var(--selection); }
+      .switch, .team-switch { display: flex; align-items: center; padding: 4px; border-radius: 10px; background: #e4ebf1; gap: 2px; }
+      .switch button, .team-switch button { min-height: 32px; padding: 0 14px; border: 0; border-radius: 7px; background: transparent; font-size: 14px; font-weight: 600; color: #425970; }
+      .switch button[aria-pressed="true"], .team-switch button[aria-pressed="true"] { color: var(--navy-900); background: white; box-shadow: 0 1px 3px rgb(8 24 39 / .16); }
+      .team-switch button { min-width: 48px; }
+      .team-switch button[aria-pressed="true"] { background: var(--navy-800); color: white; }
 
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 11px;
-        min-width: 0;
+      /* A single search surface, contained in the offline bundle. */
+      body:has(:is(#finder,#score-detail)[open]) { overflow: hidden; }
+      :is(#finder,#score-detail) { width: min(520px, 100% - 32px); margin: min(12vh, 120px) auto auto; padding: 12px 16px; color: var(--ink); border: 0; border-radius: 16px; box-shadow: 0 12px 40px rgb(8 24 39 / .22); }
+      :is(#finder,#score-detail)[open] { display: flex; flex-direction: column; max-height: 72dvh; }
+      :is(#finder,#score-detail)::backdrop { background: rgb(5 21 37 / .48); }
+      .finder-head { display: flex; align-items: center; justify-content: space-between; }
+      .finder-head h2 { margin: 0; font-size: 18px; }
+      .finder-head button { width: 44px; height: 44px; margin-right: -8px; display: grid; place-items: center; border: 0; background: transparent; }
+      #find-input { border: 1px solid var(--line); border-radius: 8px; background: var(--page); width: 100%; min-height: 48px; margin: 8px 0; padding: 0 12px; font-size: 16px; }
+      #find-results { overflow-y: auto; overscroll-behavior: contain; }
+      #find-results button { width: 100%; display: grid; grid-template-columns: 20px 1fr auto; gap: 12px; align-items: center; padding: 10px 8px; min-height: 48px; background: transparent; border: none; border-radius: 6px; text-align: left; font-size: 15px; }
+      #find-results button:focus-visible { outline-offset: -3px; background: var(--selection); }
+      #find-results small, #find-results p { color: var(--muted); font-size: 13px; }
+      @media (min-width: 901px) and (max-width: 1100px) {
+        .view-controls { gap: 4px; justify-content: space-between; }
+        .view-controls .nav-icon { display: none; }
+        .view-controls button { gap: 4px; padding: 0 4px; font-size: 13px; }
       }
-
-      .brand-mark {
-        width: 34px;
-        aspect-ratio: 1;
-        display: grid;
-        place-items: center;
-        border: 1px solid rgba(255, 255, 255, 0.35);
-        border-radius: 50%;
-        font-weight: 800;
-        letter-spacing: -0.04em;
-        background: linear-gradient(135deg, var(--red), var(--blue));
+      @media (max-width: 900px) {
+        :root { --header-h: 52px; --screen-gap: 12px; }
+        .topbar-inner, .container { width: calc(100% - 32px); }
+        .view-controls, .team-switch { display: none; }
+        .dashboard-nav-inner { display: flex; align-items: center; min-height: 48px; gap: 12px; }
+        .analysis-picker, .team-picker { display: flex; align-items: center; gap: 6px; min-width: 0; }
+        .analysis-picker { flex: 1; }
+        .team-picker { border-left: 1px solid var(--line); padding-left: 12px; }
+        .dashboard-nav select { min-height: 44px; width: 100%; min-width: 0; border: none; border-radius: 0; background: white; font-size: 16px; font-weight: 600; color: var(--ink); }
+        .workspace-heading { padding: 16px 0 12px; }
+        .page-name { width: 100%; justify-content: space-between; gap: 4px; }
+        #pin-team { min-height: 44px; margin: -6px 0; }
+        .find-button { min-height: 44px; }
       }
-
-      .brand-copy { min-width: 0; }
-      .brand-copy strong { display: block; font-size: 15px; letter-spacing: 0.08em; }
-
-      .update-pill {
-        flex: 0 0 auto;
-        padding: 7px 11px;
-        color: #dce6ee;
-        border: 1px solid rgba(255,255,255,0.16);
-        border-radius: 999px;
-        font-size: 12px;
+      @media (max-width: 640px) {
+        .topbar-inner { gap: 8px; }
+        .brand { font-size: 14px; gap: 6px; letter-spacing: 0; }
+        .brand svg { width: 26px; }
+        .as-of { font-size: 12px; }
+        .as-of svg, .find-button span, .find-button kbd { display: none; }
+        .find-button { padding: 0; justify-content: center; min-width: 44px; margin-right: -10px; background: transparent; border: 0; }
+        .find-button svg { width: 21px; height: 21px; }
+        :is(#finder,#score-detail) { margin: auto auto 0; width: 100%; max-width: 100%; border-radius: 18px 18px 0 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+        :is(#finder,#score-detail)[open] { max-height: 84dvh; min-height: min(52dvh, 360px); }
       }
-
-      .hero {
-        position: relative;
-        overflow: hidden;
-        color: white;
-        background:
-          radial-gradient(circle at 84% 8%, rgba(52,117,167,0.45), transparent 30%),
-          radial-gradient(circle at 10% 92%, rgba(200,64,59,0.28), transparent 34%),
-          linear-gradient(145deg, var(--navy-950), var(--navy-800));
-      }
-
-      .hero::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
-        background-size: 32px 32px;
-        mask-image: linear-gradient(to bottom, black, transparent 86%);
-      }
-
-      .hero-inner {
-        position: relative;
-        z-index: 1;
-        padding: 54px 0 40px;
+      @media (max-width: 365px) {
+        .brand { font-size: 11px; gap: 4px; white-space: nowrap; }
+        .brand svg { width: 22px; }
+        .topbar-inner { gap: 4px; }
+        .as-of { white-space: nowrap; }
+        .as-of { font-size: 11px; }
+        .dashboard-nav-inner { gap: 6px; }
+        .team-picker { padding-left: 6px; }
+        .topbar-inner, .container { width: calc(100% - 24px); }
       }
 
       .eyebrow {
@@ -147,40 +170,242 @@
         text-transform: uppercase;
       }
 
-      h1 {
-        max-width: 780px;
-        margin: 0;
-        font-size: clamp(34px, 6vw, 66px);
-        line-height: 1.04;
-        letter-spacing: -0.045em;
+      h1, .hero h2 { margin: 0; font-size: 26px; line-height: 1.35; letter-spacing: -.02em; }
+      .hero h2 { font-size: 18px; }
+      .hero-inner { display: grid; gap: var(--screen-gap); grid-template-columns: minmax(0,1fr); }
+      .race-overview, .summary-grid { display: grid; grid-template-columns: minmax(0,1.06fr) minmax(0,1fr); gap: var(--screen-gap); align-items: start; }
+      .race-overview { align-items: stretch; }
+      .race-overview > section, .summary-grid > *, .trial-summary, .team-board {
+        min-width: 0; background: var(--panel); box-shadow: var(--surface); border: 1px solid var(--line); border-radius: 16px;
       }
-
-      .kpi-grid {
-        display: grid; grid-template-columns: repeat(4,minmax(0,1fr));
-        border-block: 1px solid rgba(255,255,255,.25); margin-top: 20px;
+      .scores-heading, .score-key, .leaders-heading, .trend-heading, .board-heading, .board-footer {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
       }
-      .kpi {
-        display: grid; grid-template-rows: subgrid; grid-row: span 3;
-        min-width: 0; padding: 14px 20px; border-inline-start: 1px solid rgba(255,255,255,.2);
+      #scores { padding: 16px 20px 4px; display: flex; flex-direction: column; color: #fff; border-color: var(--navy-900); background: var(--navy-900); }
+      .scores-heading { min-height: 36px; }
+      .index-scale { display: inline-flex; align-items: center; gap: 6px; color: #d0dfee; font-size: 12px; }
+      .index-scale i { display: inline-block; width: 68px; height: 6px; border-radius: 2px; background: linear-gradient(to right,#72c4ff,#284861,#ff897e); }
+      .index-scale span:last-child { color: white; padding-left: 6px; }
+      #score-matrix { width: 100%; flex: 1; border-spacing: 0; table-layout: fixed; font: 500 14px/1.3 Arial,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif; color: #e6f0fa; }
+      #score-matrix th { font-weight: 500; }
+      #score-matrix th:first-child { width: 108px; text-align: left; }
+      #score-matrix thead th:first-child { color: #b9cee0; font-size: 13px; }
+      #score-matrix th button { font-size: 14px; font-weight: 600; border: 0; background: none; width: 100%; min-height: 44px; padding: 0; white-space: nowrap; }
+      #score-matrix th button::before { content: ""; display: inline-block; width: 5px; height: 13px; margin-right: 6px; transform: skew(-14deg); background: var(--team); vertical-align: -1px; }
+      #score-matrix td { font-weight: 600; font-size: 17px; padding: 3px; text-align: center; }
+      #score-matrix .rating, #score-matrix .na {
+        display: flex; justify-content: center; align-items: center; min-height: 32px; gap: 6px; padding: 4px;
+        border-radius: 5px; line-height: 1.2; color: #fff;
+        background: color-mix(in srgb, var(--shade) calc(var(--amount) * .42), #213b54);
       }
-      .kpi:first-child { border-inline-start: 0; }
-      .kpi-label { color: #d5e0e8; font-size: 13px; text-wrap: balance; word-break: auto-phrase; }
-      .kpi-value { margin-top: 3px; line-height: 1.2; font-size: clamp(30px, 3vw, 40px); font-weight: 800; font-variant-numeric: tabular-nums; }
-      .kpi-unit { margin-left: 3px; font-size: 13px; font-weight: 500; color: #d5e0e8; }
-      .kpi-detail { min-height: 17px; margin-top: 4px; color: #b7c8d6; font-size: 10px; font-variant-numeric: tabular-nums; }
+      #score-matrix .na { color: #bbcede; background: #152e45; }
+      #score-matrix tbody tr:first-child th { letter-spacing: .02em; font-weight: 700; }
+      #score-matrix tbody tr:first-child td { padding-bottom: 9px; }
+      #score-matrix tbody tr:first-child .rating { min-height: 48px; font: bold 24px Arial; color: #102638; background: color-mix(in srgb, var(--shade) var(--amount), #e0ebf6); }
+      #score-matrix small { font: 600 12px/1.3 Arial,sans-serif; }
+      #score-matrix .picked { background: #29475f; }
+      #score-matrix thead .picked { border-radius: 8px 8px 0 0; }
+      #score-matrix tr:last-child .picked { border-radius: 0 0 8px 8px; }
+      #score-matrix .picked .rating { box-shadow: inset 0 0 0 1px #cde4f7; }
+      #scores :focus-visible { outline-color: #9ed8ff; outline-offset: -2px; }
+      .score-key { font-size: 13px; color: #bfd0df; }
+      .score-key button, .research-link, .leaders-heading button, .board-footer button {
+        display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; color: var(--blue-deep);
+        background: transparent; border: 0; font-weight: 600; font-size: 14px;
+      }
+      .score-key button { color: #e4f3ff; font-size: 13px; }
+      #leaderboard { padding: 12px 20px 4px; display: flex; flex-direction: column; }
+      .leaders-heading { min-height: 44px; }
+      #leaders-list { display: grid; grid-template-rows: auto; grid-auto-rows: 1fr; flex: 1; }
+      .leader, .leader-legend {
+        display: grid; grid-template-columns: 36px 84px 44px 72px minmax(0,1fr);
+        align-items: center; gap: 8px; color: var(--muted); font-size: 12px; text-align: center;
+      }
+      .leader-legend { min-height: 36px; }
+      .leader-legend span:nth-child(2), .leader-legend span:last-child, .goal-note { text-align: left; }
+      .leader {
+        border: 0; border-top: 1px solid #e6edf3; padding: 0; width: 100%; min-height: 48px;
+        background: white; font-size: 14px; color: var(--ink);
+      }
+      .leader[aria-pressed="true"] { background: var(--selection); box-shadow: 8px 0 var(--selection), -8px 0 var(--selection); }
+      .position { font: 700 19px Arial; color: var(--muted); }
+      .leader:first-of-type .position { color: #94610c; }
+      .leader-name, .team-letter { display: inline-flex; align-items: center; }
+      .leader-name { gap: 6px; font-size: 13px; font-weight: 600; }
+      .team-letter { justify-content: center; width: 28px; height: 28px; border-radius: 7px; font: 700 16px/1 Arial; background: color-mix(in srgb,var(--team) 12%,white); color: color-mix(in srgb,var(--team) 72%, #071421); }
+      .leader strong { font: bold 22px Arial; }
+      .to-next { color: var(--muted); }
+      .goal-note { line-height: 1.45; overflow-wrap: anywhere; }
+      .goal-note span, .overtake-goal b span { display: inline-block; }
+      #estimate-notes { border-top: 1px solid var(--line); }
+      #estimate-notes details { margin: 0; color: var(--muted); font-size: 13px; }
+      #estimate-notes summary { min-height: 44px; padding: 10px 0; }
+      .trial-summary { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: center; padding: 10px 24px; }
+      .trial-summary > div:first-child, .trial-team { display: flex; align-items: center; gap: 16px; }
+      .trial-summary-label { font-size: 15px; font-weight: 600; }
+      .trial-summary-total { font: 700 26px Arial,sans-serif; }
+      .trial-summary small, .kpi-unit, #trend-readout small { margin-left: 3px; color: var(--muted); font-size: 14px; font-weight: 500; }
+      .trial-summary-breakdown { display: grid; grid-template-columns: repeat(var(--teams), minmax(0,1fr)); gap: 8px; }
+      .trial-team { justify-content: center; min-height: 44px; background: none; border: 0; border-radius: 8px; padding: 0; }
+      .trial-team strong { font: 600 20px Arial,sans-serif; }
+      .trial-team[aria-pressed="true"] { background: var(--selection); }
+      .trial-summary-unavailable { color: var(--muted); font-size: 14px; }
+      .admission-notice { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; color: #6b4600; background: #fff5db; border: 1px solid #ecce86; border-radius: 12px; padding: 12px 20px; font-weight: 600; }
+      .admission-notice-asof { margin-left: auto; font-size: 13px; font-weight: 400; }
+      #results-title { margin: 12px 0 -4px; font-size: 20px; }
+      .summary-grid { align-items: stretch; }
+      .kpi-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .kpi { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; padding: 16px 24px; }
+      .kpi:nth-child(even) { border-left: 1px solid var(--line); }
+      .kpi:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .kpi-label { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #344f68; }
+      .kpi-label svg { color: var(--blue); }
+      .kpi-value, #trend-readout strong { margin: 4px 0; font: 700 34px/1.2 Arial,sans-serif; letter-spacing: -.025em; }
+      .kpi-detail { font-size: 13px; color: var(--muted); }
+      .kpi-detail b { padding-left: 2px; font-weight: 600; }
+      .kpi-conditions summary { position: absolute; top: 4px; right: 4px; min-height: 44px; width: 44px; display: grid; place-items: center; color: #61798d; list-style: none; }
+      .kpi-conditions summary::-webkit-details-marker { display: none; }
+      .kpi-conditions p { position: absolute; z-index: 4; left: 8px; right: 8px; top: 44px; padding: 14px; margin: 0; font-size: 14px; border-radius: 10px; background: var(--navy-800); color: white; box-shadow: var(--shadow); }
+      .kpi-detail .up, #board-table .up { color: #216e51; }
+      .kpi-detail .down, #board-table .down { color: var(--red-deep); }
 
-      .trial-summary { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; margin-top: 12px; padding: 13px 16px; border: 1px solid rgba(125, 211, 252, 0.32); border-radius: 10px; background: rgba(14, 116, 144, 0.2); }
-      .trial-summary-label { color: #d5e0e8; font-size: 13px; letter-spacing: 0.04em; }
-      .trial-summary-total { margin-top: 2px; font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; }
-      .trial-summary-breakdown { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-      .trial-team { min-width: 0; padding-left: 10px; border-left: 1px solid rgba(255,255,255,0.18); color: #d5e0e8; font-size: 11px; }
-      .trial-team strong { display: block; margin-top: 1px; color: white; font-size: 17px; font-variant-numeric: tabular-nums; }
-      .trial-summary-unavailable { color: #fee2e2; font-size: 12px; }
+      .trend { display: flex; flex-direction: column; padding: 16px 24px; }
+      .trend-heading button[data-goto] { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0; background: none; border: 0; font-size: 16px; }
+      .trend-heading svg { color: var(--muted); }
+      #trend-readout { display: flex; gap: 12px; align-items: baseline; font-size: 14px; color: var(--muted); }
+      #trend-readout strong { color: var(--ink); }
+      #trend-plot { position: relative; min-height: 112px; flex: 1; margin: 14px 20px 28px 36px; }
+      #trend-chart, #trend-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #trend-month { position: absolute; width: calc(100% + 16px); height: calc(100% + 32px); left: -8px; top: -4px; margin: 0; cursor: crosshair; opacity: 0; touch-action: pan-y; }
+      #trend-plot:has(input:focus-visible) { outline: 2px solid var(--blue); outline-offset: 6px; }
+      .grid-line { position: absolute; width: 100%; border-bottom: 1px dashed var(--line); }
+      .grid-line span { position: absolute; right: calc(100% + 10px); transform: translateY(-50%); color: var(--muted); font-size: 12px; }
+      .reading { position: absolute; inset-block: 0; width: 0; }
+      .reading b { position: absolute; top: calc(100% + 8px); transform: translateX(-50%); white-space: nowrap; font-size: 12px; font-weight: 500; color: var(--muted); }
+      .reading i { position: absolute; left: 0; bottom: var(--height); transform: translate(-50%,50%); width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--blue); background: white; }
+      .reading.is-current b { font-weight: 700; color: var(--blue-deep); }
+      .reading.is-current i { background: var(--blue-deep); border-color: white; box-shadow: 0 0 0 4px #3475a72b; width: 13px; height: 13px; }
+      .is-monthly .reading { width: min(28px, 52% / var(--count)); transform: translateX(-50%); text-align: center; }
+      .is-monthly .reading i { bottom: 0; transform: none; height: var(--height); width: 100%; border-radius: 4px 4px 0 0; background: #88bade; border: 0; box-shadow: none; }
+      .is-monthly .is-current i { background: var(--blue-deep); }
 
-      .admission-notice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; padding: 13px 16px; color: #fff7d6; border: 1px solid rgba(251, 191, 36, 0.62); border-radius: 10px; background: rgba(146, 64, 14, 0.34); }
-      .admission-notice-title { font-size: 14px; font-weight: 800; }
-      .admission-notice-teams { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
-      .admission-notice-asof { margin-left: auto; color: #fde68a; font-size: 11px; }
+      .board-heading { padding: 16px 20px; }
+      .board-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+      #board-table { border-collapse: separate; border-spacing: 0; width: 100%; text-align: right; white-space: nowrap; font-size: 16px; }
+      #board-table :is(th,td) { padding: 0 16px; border-top: 1px solid #e5ecf2; }
+      #board-table td { font-weight: 600; height: 52px; }
+      #board-table small { color: var(--muted); margin-left: 2px; font-size: 13px; font-weight: 500; }
+      #board-table button { display: inline-flex; align-items: center; justify-content: end; gap: 4px; background: transparent; border: 0; padding: 0; min-height: 44px; font-size: 13px; font-weight: 600; }
+      #board-table thead th { background: #f7fafc; color: var(--muted); }
+      #board-table svg { width: 14px; height: 18px; color: #72869b; }
+      #board-table [aria-sort] button, #board-table [aria-sort] svg { color: var(--blue-deep); }
+      #board-table [aria-sort="ascending"] svg { transform: rotate(180deg); }
+      #board-table th:first-child { position: sticky; left: 0; z-index: 1; padding-left: 20px; text-align: left; }
+      #board-table tbody th { background: white; }
+      #board-table th[scope="row"] button { gap: 8px; }
+      #board-table tr.picked > * { background: var(--selection); }
+      .rate-line { display: inline-block; width: clamp(24px, 3.4vw, 56px); background: #eaf0f5; margin-right: 8px; height: 6px; border-radius: 2px; vertical-align: middle; }
+      .rate-line::before { display: block; content: ""; height: 100%; width: var(--value); background: var(--team); border-radius: inherit; }
+      .board-footer { border-top: 1px solid var(--line); padding: 4px 20px; color: var(--muted); font-size: 13px; }
+      .board-footer button { flex-shrink: 0; }
+      @media (hover:hover) and (pointer:fine) {
+        :is(.leader,.trial-team,.view-controls button,#pin-team,#find-results button):hover,
+        #board-table tbody tr:hover > * { background: #edf5fb; }
+        .team-switch button:not([aria-pressed="true"]):hover { background: #f8fbff; }
+        .leaders-heading button:hover, .board-footer button:hover, .trend-heading button[data-goto]:hover { text-decoration: underline; }
+        .find-button:hover { background: #2b455e; }
+      }
+      @media (max-width:1100px) {
+        #scores { padding-inline: 12px; }
+        #score-matrix th:first-child { width: 90px; }
+        #score-matrix th button span { display: none; }
+        #score-matrix tbody tr:first-child .rating { flex-direction: column; gap: 1px; font-size: 21px; }
+        #board-table :is(th,td) { padding-inline: 10px; }
+        .rate-line { display: none; }
+        .kpi { padding: 16px; }
+        .leader, .leader-legend { grid-template-columns: 32px 84px 32px 56px minmax(0,1fr); gap: 5px; }
+      }
+      @media (min-width:901px) and (max-width:1000px) {
+        .leader, .leader-legend { grid-template-columns: 30px 42px 32px 52px minmax(0,1fr); gap: 5px; }
+        .leader-name { justify-content: center; }
+        .leader-name span:last-child { display: none; }
+        .leader-legend span:nth-child(2) { text-align: center; }
+      }
+      @media (max-width:900px) {
+        .race-overview, .summary-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+        #leaderboard { padding: 8px 12px; }
+        .leader, .leader-legend { grid-template-columns: 32px 50px 32px 54px minmax(0,1fr); gap: 6px; }
+        .leader-name { justify-content: center; }
+        .leader-name span:last-child { display:none; }
+        .leader-legend span:nth-child(2) { text-align:center; }
+        .goal-note { font-size: 13px; }
+        .kpi-label > svg { display: none; }
+        .kpi-conditions summary { right: 0; }
+        .trend { padding: 12px 16px; }
+        .reading b.minor { display: none; }
+        .switch button { min-height: 44px; }
+      }
+      @media (max-width:780px) {
+        .race-overview, .summary-grid { grid-template-columns: minmax(0,1fr); }
+        h1 { font-size: 22px; }
+        #scores { padding: 8px 12px 0; }
+        #score-matrix th:first-child { width: 82px; font-size: 13px; }
+        #score-matrix th button { font-size: 16px; }
+        #score-matrix td { padding: 2px; font-size: 16px; }
+        #score-matrix .rating, #score-matrix .na { min-height: 30px; }
+        #leaderboard { padding: 4px 12px; }
+        .leader { min-height: 44px; }
+        .leader-legend { min-height: 24px; }
+        .leader strong { font-size: 19px; }
+        .leader .team-letter { width: 24px; height: 24px; font-size: 14px; }
+        .leader-name { font-size: 12px; }
+        .trial-team { gap: 4px; }
+        .kpi-value { font-size: 30px; }
+        .kpi-detail b { display: inline-block; }
+        .board-heading { padding: 12px; }
+        .switch button { padding: 0 12px; }
+        #board-table th:first-child { padding-inline: 12px 8px; box-shadow: 1px 0 var(--line); }
+        #board-table .team-word { display: none; }
+        #board-table :is(th,td) { padding-inline: 8px; }
+        .board-footer { padding: 10px 12px; }
+      }
+      @media (max-width:520px) {
+        .trial-team { flex-direction: column; }
+        .trial-team strong { font-size: 18px; }
+        .trial-summary .team-letter { width: 100%; height: 24px; font-size: 14px; }
+        .trial-summary-total { font-size: 22px; }
+        .trial-summary > div:first-child { justify-content: space-between; }
+        .kpi-grid { position: relative; }
+        .kpi { padding: 14px 12px; }
+        .kpi-conditions summary { top: 2px; }
+        .kpi-conditions p { inset-inline: 4px auto; width: calc(200% - 8px); }
+        .kpi:nth-child(even) .kpi-conditions p { inset-inline: auto 4px; }
+        .kpi-value { font-size: 28px; }
+        .trend-heading button[data-goto] { font-size: 15px; }
+        .board-heading h2 { font-size: 16px; }
+        .switch button { font-size: 14px; padding: 0 8px; }
+        .reading b { font-size: 11px; }
+      }
+      @media (max-width:389px) {
+        .leader, .leader-legend { grid-template-columns: 24px 40px 32px 50px minmax(0,1fr); gap: 4px; }
+      }
+      @media (max-width:365px) {
+        .hero h2 { font-size: 16px; }
+        #scores { padding-inline: 8px; }
+        #score-matrix th:first-child { width: 70px; font-size: 12px; }
+        #score-matrix td { font-size: 15px; }
+        .index-scale i { width: 48px; }
+        .leader, .leader-legend { grid-template-columns: 22px 37px 27px 47px minmax(0,1fr); gap: 3px; }
+        .leader-legend { font-size: 11px; }
+        .goal-note { font-size: 12px; }
+        .kpi-label { font-size: 13px; }
+        .kpi-detail, #trend-readout span { font-size: 12px; }
+        .trend { padding-inline: 12px; }
+        .trend-heading button[data-goto] { font-size: 14px; }
+        .switch button { font-size: 13px; padding-inline: 6px; }
+      }
+      #team-filters { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); max-width: 480px; gap: 4px; }
+      #team-filters button { padding-inline: 0; }
 
       .main { padding: 0 0 56px; }
 
@@ -670,7 +895,7 @@
       .admission-team-chart h3 small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
       .admission-chart-scroll { overflow-x: auto; }
       @media (max-width: 780px) { .admission-history-chart { grid-template-columns: 1fr; } }
-      .admission-history-chart svg { display: block; width: 100%; min-width: 480px; }
+      .admission-history-chart svg { display: block; width: 100%; min-width: 600px; }
       .admission-history-chart [role="button"] { cursor: pointer; }
       .admission-history-chart [role="button"]:focus { outline: 2px solid var(--blue); outline-offset: -2px; }
       .admission-history-detail { margin: 0; padding: 14px 20px; background: #eef4f8; font-weight: 700; font-size: 14px; }
@@ -716,9 +941,6 @@
       .noscript { margin: 30px auto; max-width: 720px; padding: 20px; color: #7b2d2a; background: #fff2f1; border: 1px solid #f0c4c1; border-radius: 12px; }
 
       @media (max-width: 900px) {
-        .kpi-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-        .kpi:nth-child(odd) { border-inline-start: 0; }
-        .kpi:nth-child(n+3) { border-block-start: 1px solid rgba(255,255,255,.2); }
         .movement-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
         .movement-item:nth-child(4n) { border-right: 1px solid #e6ecf1; }
         .movement-item:nth-child(2n) { border-right: 0; }
@@ -731,16 +953,9 @@
       }
 
       @media (max-width: 640px) {
-        .topbar-inner, .container { width: min(100% - 22px, 1180px); }
-        .update-pill { max-width: 138px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .hero-inner { padding: 36px 0 30px; }
-        .kpi { padding: 14px; }
-        .trial-summary { grid-template-columns: 1fr; gap: 10px; padding: 12px 14px; }
+        .trial-summary { grid-template-columns: 1fr; gap: 10px; padding: 12px; }
         .trial-summary-breakdown { gap: 5px; }
-        .trial-team { min-width: 0; padding-left: 7px; font-size: 10px; }
-        .trial-team strong { font-size: 15px; }
-        .admission-notice { align-items: flex-start; padding: 12px 14px; }
-        .admission-notice-asof { width: 100%; margin-left: 0; }
+        .admission-notice-asof { margin-left: 0; }
         .section-heading { align-items: start; flex-direction: column; gap: 6px; }
         .section-heading p { text-align: left; }
         .scale-card { grid-template-columns: 1fr; gap: 25px; }
@@ -792,22 +1007,9 @@
 
       /* Purpose-based navigation keeps every analysis available without one long default page. */
       [hidden], .view-hidden { display: none !important; }
-      .hero-inner { padding: 28px 0 24px; }
-      h1 { font-size: clamp(30px, 4vw, 44px); line-height: 1.2; }
-      .dashboard-nav { position: sticky; top: 62px; z-index: 19; background: rgba(255,255,255,.97); border-bottom: 1px solid #dce4eb; }
-      .view-controls { display: flex; gap: 4px; overflow-x: auto; padding: 8px 0; scroll-padding-inline: 16px; }
-      .view-controls button { flex: 0 0 auto; border: 0; background: transparent; color: #526578; border-radius: 6px; min-height: 44px; padding: 10px 16px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
-      @media (hover: hover) and (pointer: fine) { .view-controls button:hover { background: #edf3f8; } }
-      button:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px solid #3475a7; outline-offset: 3px; }
-      .workspace-heading { scroll-margin-top: 140px; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 32px 0 24px; }
-      .workspace-heading h2 { font-size: 26px; margin: 0; }
-      .workspace-heading p:last-child { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
-      .team-picker { display: grid; gap: 8px; min-width: 240px; color: #526578; font-size: 12px; }
-      .team-picker select { font: inherit; font-size: 14px; font-weight: 700; color: var(--navy-800); background: white; padding: 11px 14px; border: 1px solid #cdd8e2; border-radius: 10px; }
-      .section { margin-top: 28px; scroll-margin-top: 140px; }
-      h2[id] { scroll-margin-top: 140px; }
-      .section-heading h2 { font-size: 24px; }
-      .section-heading .eyebrow { font-size: 10px; margin-bottom: 5px; }
+      .section { margin-top: 28px; }
+      .section-heading h2 { font-size: 22px; }
+      .section-heading .eyebrow, .bt-card-head .eyebrow { display: none; }
       .team-card { box-shadow: var(--shadow); }
       .team-explanation { border-top: 1px solid #e5ebf0; background: #f8fafc; }
       .team-explanation summary { padding: 15px 22px; font-size: 12px; color: #425a70; cursor: pointer; font-weight: 700; }
@@ -816,16 +1018,6 @@
       .scale-card { margin-bottom: 16px; }
       .rate-comparison-note { line-height: 1.6; }
       .team-grid:has(.team-card[hidden]) { grid-template-columns: minmax(0, 1fr); max-width: 880px; margin-inline: auto; }
-      @media (max-width: 780px) {
-        .hero-inner { padding: 22px 0 20px; }
-        .dashboard-nav { top: 62px; }
-        .view-controls button { padding: 10px 13px; font-size: 12px; }
-        .workspace-heading { align-items: stretch; flex-direction: column; gap: 16px; padding-top: 22px; }
-        .team-picker { min-width: 0; }
-        .team-picker span { display: none; }
-        .workspace-heading h2 { font-size: 24px; }
-        .section-heading h2 { font-size: 22px; }
-      }
       @media print {
         .dashboard-nav, .workspace-heading { scroll-margin-top: 140px; display: none !important; }
         .view-hidden { display: block !important; }
@@ -846,11 +1038,11 @@
       .withdrawal-stats strong { display:block; font-size:30px; }
       .withdrawal-stats small { font-size:13px; margin-left:4px; }
       .withdrawal-stats .withdrawal-rate { font-size:24px; }
-      .withdrawal-bars { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); align-items:end; gap:3px; margin:20px 0 10px; overflow-x:auto; }
+      .withdrawal-bars { display:grid; grid-template-columns:repeat(12,minmax(44px,1fr)); align-items:end; gap:3px; margin:20px 0 10px; overflow-x:auto; overscroll-behavior-inline:contain; padding-bottom:8px; }
       .withdrawal-bars button { display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:125px; padding:4px 0; border:0; border-bottom:2px solid transparent; background:transparent; color:#425a70; cursor:pointer; font:inherit; font-size:12px; }
       .withdrawal-bars button[aria-pressed="true"] { background:#eaf1f7; border-bottom-color:#3475a7; border-radius:4px 4px 0 0; }
       .withdrawal-bars i { display:block; width:65%; background:#748fa5; border-radius:3px 3px 0 0; margin:4px 0; }
-      .withdrawal-bars small { font-size:10px; white-space:nowrap; }
+      .withdrawal-bars small { font-size:13px; white-space:nowrap; }
       .withdrawal-future { display:flex; flex-direction:column; text-align:center; gap:6px; color:#8794a0; padding-bottom:6px; }
       .withdrawal-unknown { border-top:1px solid #e4eaf0; padding-top:12px; }
       .withdrawal-method { margin-top:20px; font-size:12px; line-height:1.8; }
@@ -894,16 +1086,11 @@
       .bt-myteam button { min-width: 44px; min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-weight: 800; letter-spacing: 0; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
       .bt-myteam button[aria-pressed="true"] { background: var(--navy-800); border-color: var(--navy-800); color: #fff; box-shadow: inset 0 -3px 0 var(--bt-c, transparent); }
 
-      .bt-ticker { position: relative; overflow: hidden; margin-bottom: 18px; border-radius: 12px; background: var(--navy-900); color: #fff; box-shadow: var(--shadow); }
-      .bt-ticker:focus-visible { outline: 3px solid rgba(52, 117, 167, 0.38); outline-offset: 3px; }
-      .bt-ticker-label { position: absolute; z-index: 2; inset: 0 auto 0 0; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: var(--red-deep); font-size: 11px; font-weight: 900; letter-spacing: .14em; }
-      
-      .bt-ticker-track { display: flex; width: max-content; gap: 44px; padding: 12px 0 12px 130px; animation: bt-marquee var(--bt-dur, 40s) linear infinite; font-size: 13px; white-space: nowrap; }
-      .bt-ticker:hover .bt-ticker-track, .bt-ticker:focus-within .bt-ticker-track { animation-play-state: paused; }
-      .bt-ticker-item b { color: #fff; }
-      .bt-ticker-item em { font-style: normal; color: #b7c8d6; }
-      .bt-ticker-item .up { color: #8fd9b6; } .bt-ticker-item .down { color: #f2a19c; }
-      @keyframes bt-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      .bt-ticker { margin-bottom: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: white; color: var(--navy-800); }
+      .bt-ticker summary { min-height: 44px; padding: 11px 16px; font-size: 14px; font-weight: 600; }
+      .bt-ticker-track { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px 20px; padding: 4px 16px 16px; font-size: 14px; }
+      .bt-ticker-item em { font-style: normal; color: var(--muted); }
+      .bt-ticker-item .up { color: var(--green); } .bt-ticker-item .down { color: var(--red-deep); }
 
       .bt-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 18px; align-items: start; }
       .bt-card { min-width: 0; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); }
@@ -964,28 +1151,12 @@
       .bt-hot { background: #fae7e5; color: #8e2926; }
       .bt-safe { background: #e4eff7; color: #245b86; }
 
-      .bt-vs-pick { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-bottom: 16px; }
-      .bt-vs-pick select { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-bottom: 3px solid var(--bt-c); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-weight: 900; }
-      .bt-vs-pick .bt-btn { min-width: 48px; font-size: 15px; }
-      .bt-vs-score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-bottom: 16px; padding: 12px; border-radius: 14px; background: #f6f8fa; text-align: center; font-weight: 900; }
-      .bt-vs-score strong { display: block; font-size: 38px; line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
-      .bt-vs-score span { color: var(--muted); font-size: 11px; }
-      .bt-vs-score .verdict { color: var(--navy-800); font-size: 12px; }
-      .bt-vs-rows { display: grid; gap: 13px; }
-      .bt-vs-row-head { display: grid; grid-template-columns: 1fr auto 1fr; margin-bottom: 5px; font-size: 12px; font-variant-numeric: tabular-nums; }
-      .bt-vs-row-head span:first-child { text-align: left; } .bt-vs-row-head span:last-child { text-align: right; }
-      .bt-vs-row-head span { color: var(--muted); font-weight: 700; }
-      .bt-vs-row-head span.win { color: var(--ink); font-weight: 900; }
-      .bt-vs-row-head b { color: #34485a; font-size: 12px; }
-      .bt-tug { position: relative; display: flex; height: 10px; overflow: hidden; border-radius: 999px; background: #e5ebf0; }
-      .bt-tug i { display: block; height: 100%; transition: flex-grow .9s cubic-bezier(.2,.8,.2,1); }
-      .bt-tug::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #fff; }
 
       .bt-seg { display: inline-flex; padding: 3px; border-radius: 10px; background: #edf2f6; }
       .bt-seg button { min-height: 30px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 800; cursor: pointer; }
       .bt-seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
       .bt-admit-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 14px; align-items: end; }
-      .bt-bars { position: relative; height: 216px; }
+      .bt-bars { position: relative; height: var(--rows-height, 260px); }
       .bt-hbar { position: absolute; top: 0; left: 0; right: 0; height: 44px; display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: center; gap: 8px; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
       .bt-hbar-name { font-size: 12px; font-weight: 900; }
       .bt-hbar-track { position: relative; height: 30px; margin-right: 76px; }
@@ -1020,36 +1191,8 @@
         .bt-month strong { font-size: 38px; }
         .bt-podium { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .bt-mission-big strong { font-size: 44px; }
-        .bt-ticker-track { padding-left: 110px; }
       }
-      @media (prefers-reduced-motion: reduce) {
-        .bt-ticker-track { animation: none; flex-wrap: wrap; width: auto; gap: 6px 24px; padding: 12px 16px 12px 130px; white-space: normal; }
-        .bt-ticker-track [aria-hidden="true"] { display: none; }
-      }
-      /* Analysis navigation and summary directory */
-      .analysis-picker { display: none; }
-      .view-controls { gap: 8px; padding: 0; }
-      .view-controls button {
-        min-height: 48px; padding: 10px 14px; border-radius: 0;
-        border-bottom: 3px solid transparent;
-      }
-      .view-controls button[aria-pressed="true"] {
-        color: var(--navy-950); background: transparent; border-bottom-color: var(--blue-deep);
-      }
-      .view-controls button:last-child { margin-inline-start: auto; }
-      .view-controls button:focus-visible { outline-offset: -4px; }
-      @media screen and (max-width: 900px) {
-        .view-controls { display: none; }
-        .analysis-picker {
-          display: flex; align-items: center; gap: 12px; min-height: 52px;
-          color: #526578; font-size: 13px;
-        }
-        .analysis-picker select {
-          flex: 1; min-width: 0; min-height: 44px; padding-inline: 8px;
-          border: 0; background-color: white; color: var(--navy-800);
-          font-size: 16px; font-weight: 700; cursor: pointer;
-        }
-      }
+      /* Analysis directory */
 
       .guide-section { margin-top: 0; }
       .guide-head h3 { margin: 0 0 10px; font-size: 16px; }
@@ -1084,8 +1227,9 @@
       .view-pager strong { font-size: 16px; }
       .view-pager span { overflow: hidden; color: var(--muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
 
-      .to-top { position: fixed; z-index: 25; right: 16px; bottom: 16px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--navy-800); color: #fff; box-shadow: 0 8px 20px rgba(8, 24, 39, 0.28); cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s, transform .2s; }
-      .to-top.is-visible { opacity: 1; pointer-events: auto; transform: none; }
+      .to-top { display: none; }
+      .to-top.is-visible { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; font-size: 13px; background: none; color: white; border: 0; }
+      .topbar .as-of:has(+ .to-top.is-visible) { display: none; }
       .to-top svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
       @media (max-width: 560px) {
@@ -1249,7 +1393,7 @@
       .cx-hbar-fill.is-planned { background: repeating-linear-gradient(135deg, var(--cx-c) 0 6px, color-mix(in srgb, var(--cx-c) 45%, #fff) 6px 12px); }
       .cx-hbar-marker { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--navy-950); opacity: .6; }
       .cx-hbar-val { text-align: right; font-size: 15px; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
-      .cx-hbar-val small { display: block; color: var(--muted); font-size: 10px; font-weight: 700; }
+      .cx-hbar-val small { display: block; white-space: normal; text-wrap: balance; overflow-wrap: anywhere; color: var(--muted); font-size: 10px; font-weight: 700; }
       .cx-dumbbell { display: grid; gap: 14px; }
       .cx-db-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) 74px; align-items: center; gap: 10px; transition: opacity .2s; }
       .cx-db-track { position: relative; height: 26px; }
@@ -1273,12 +1417,8 @@
       @media (max-width: 560px) { .cx-hbar, .cx-db-row { grid-template-columns: 44px minmax(0, 1fr) 64px; gap: 8px; } .cx-db-axis { margin: 2px 72px 0 52px; } }
 
       /* Readability pass: original Savant palette, tactile controls, responsive data. */
-      .kpi-detail { font-size: 12px; color: #d5e0e8; line-height: 1.6; }
-      .kpi-conditions { margin-top: 8px; color: #d5e0e8; font-size: 12px; }
-      .kpi-conditions summary { cursor: pointer; padding-block: 4px; }
-      .kpi-conditions p { margin: 8px 0 0; line-height: 1.6; }
       .cx-note, .cx-toolbar p { font-size: 13px; line-height: 1.6; }
-      .team-picker select, .filter-button, .bt-btn, .composition-switches button,
+      .filter-button, .bt-btn, .composition-switches button,
       .cmp-seg button, .cmp-focus button {
         min-height: 36px; box-shadow: 0 1px 2px rgba(16,40,64,.08);
       }
@@ -1302,35 +1442,9 @@
         .comparison-table tbody tr:hover, .cx-table tbody tr:hover { background: #f3f6f9; }
       }
       @media screen and (max-width: 780px) {
-        .topbar-inner, .container { width: calc(100% - 40px); }
-        .topbar-inner { min-height: 62px; gap: 8px; }
-        .brand-copy strong { font-size: 13px; letter-spacing: .02em; }
-        .brand-mark { flex: 0 0 30px; width: 30px; }
-        .update-pill { flex: 0 1 auto; min-width: 0; max-width: none; padding: 4px 0; border: 0; font-size: 12px; line-height: 1.4; text-align: right; white-space: normal; }
-        .hero-inner { padding: 20px 0; }
-        h1 { font-size: 30px; }
-        .kpi { padding: 12px; }
-        .kpi-label { font-size: 14px; }
-        .kpi-value { font-size: 30px; }
-        .kpi-detail { font-size: 14px; line-height: 1.5; }
-        .kpi-conditions { font-size: 14px; }
-        .kpi-conditions summary { min-height: 44px; display: flex; align-items: center; gap: 4px; }
-        .kpi-conditions summary::before { content: "+"; }
-        .kpi-conditions[open] summary::before { content: "−"; }
-        .trial-summary { padding: 16px; gap: 12px; }
-        .trial-summary-breakdown { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
-        .trial-team { padding-left: 4px; font-size: 12px; }
-        .trial-team strong { font-size: 18px; }
-        .trial-summary-label { font-size: 14px; }
-        .trial-summary > div:first-child { display: flex; align-items: baseline; gap: 12px; }
-        .trial-summary-total { margin-top: 0; }
         .overtake-assumptions summary { min-height: 44px; padding-block: 12px; font-size: 15px; }
         .overtake-assumptions p { font-size: 14px; }
-        .workspace-heading { padding-top: 24px; }
-        .workspace-heading p:last-child, .section-heading p { font-size: 15px; line-height: 1.7; }
-        .team-picker { font-size: 14px; }
-        .team-picker span { display: block; }
-        .team-picker select { font-size: 16px; min-height: 44px; }
+        .section-heading p { font-size: 14px; line-height: 1.65; }
         .team-grid { gap: 24px; }
         .team-card-head { grid-template-columns: 80px minmax(0,1fr); gap: 16px; padding: 20px; }
         .score-ring { width: 80px; }
@@ -1364,6 +1478,163 @@
         select, input { font-size: 16px; min-height: 44px; }
         button, summary { min-height: 44px; }
       }
+      #score-matrix td button { width: 100%; border: 0; font: inherit; color: inherit; }
+      #score-detail { padding-bottom: max(16px,env(safe-area-inset-bottom)); }
+      #score-evidence { overflow-y: auto; overscroll-behavior: contain; }
+      #score-evidence .detail-score { display:flex; align-items:center; gap:16px; margin: 8px 0 4px; padding: 12px 16px; border-radius: 10px; background: color-mix(in srgb,var(--team) 9%,white); color: var(--muted); font-size: 14px; }
+      .detail-score strong { color: var(--ink); font: bold 38px Arial; }
+      .detail-score small { font-size: 15px; padding-left: 4px; }
+      .detail-estimate { padding: 12px 2px 10px; border-bottom: 1px solid var(--line); font-size: 15px; }
+      .detail-estimate h3 { font-size: 16px; margin: 0; }
+      #score-evidence .detail-estimate p { margin: 4px 0 8px; line-height: 1.55; text-wrap: pretty; }
+      #score-evidence dl { margin: 8px 0; }
+      #score-evidence dl div { display: flex; align-items: center; gap: 12px; min-height: 48px; justify-content: space-between; border-bottom: 1px solid var(--line); font-size: 15px; padding: 6px 2px; }
+      #score-evidence dd { text-align: right; margin: 0; white-space: nowrap; }
+      #score-evidence dd small { display: block; color: var(--muted); font-size: 13px; }
+      #score-evidence p { font-size: 14px; color: var(--muted); margin: 12px 0 8px; }
+      #detail-link { border: none; border-radius: 10px; background: var(--navy-800); color: white; font-size: 15px; min-height: 48px; margin-top: 12px; }
+      @media (hover:hover) and (pointer:fine) {
+        #score-matrix :is(button.rating,button.na):hover { outline: 2px solid #bcdffa; outline-offset: -2px; }
+      }
+      @media (max-width:900px), (pointer:coarse) {
+        #score-matrix .rating, #score-matrix .na { min-height: 40px; }
+        #score-matrix button { position: relative; }
+        #score-matrix button::after { content: ""; position: absolute; inset: -2px; }
+        .score-key { font-size: 12px; }
+        .score-key button { font-size: 12px; }
+      }
+      @media (max-width:365px) {
+        .score-key { font-size: 11px; }
+        .score-key button { gap: 2px; }
+      }
+
+      /* Research and the linked readings on the overview */
+      .highlights-heading, .research-head, .research-meta {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      }
+      .highlights-heading { margin: 0 0 8px; }
+      #highlights-list {
+        display: grid; grid-template-columns: repeat(var(--cards),minmax(0,1fr));
+        border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--surface); background: white;
+      }
+      #highlights-list button { display: flex; flex-direction: column; padding: 16px 20px; background: none; text-align: left; gap: 3px; border: 0; min-width: 0; border-left: 1px solid var(--line); }
+      #highlights-list button:first-child { border: 0; }
+      #highlights-list button > span { display: flex; align-items: center; gap: 6px; width: 100%; font-size: 14px; }
+      #highlights-list button > span:first-child { color: var(--muted); font-size: 13px; font-weight: 600; }
+      #highlights-list i { width: 8px; height: 8px; background: var(--team); border-radius: 50%; }
+      #highlights-list b { color: var(--blue-deep); font-size: 16px; margin-left: auto; }
+      #highlights-list strong { font-size: 26px; line-height: 1.35; }
+      #highlights-list small { color: var(--muted); font-size: 13px; }
+      .research-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      #research-search { flex: 1 1 250px; min-width: 0; width: 100%; padding: 0 14px; border-radius: 10px; border: 1px solid #c5d2dd; font-size: 16px; background: white; min-height: 44px; }
+      #research-groups { display: flex; flex-wrap: wrap; gap: 6px; }
+      #research-groups button { font-size: 14px; padding: 0 12px; min-height: 40px; background: #fff; color: #264661; border-radius: 8px; border: 1px solid var(--line); }
+      #research-groups button[aria-pressed="true"] { background: var(--navy-800); border-color: var(--navy-800); color: white; }
+      .research-meta { margin: 16px 0 10px; color: var(--muted); font-size: 14px; }
+      #research-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr)); gap: 16px; }
+      .research-card { display: flex; flex-direction: column; min-width: 0; padding: 12px 20px 16px; background: var(--panel); border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--surface); }
+      .research-card:only-child { width: min(100%,800px); }
+      .research-head h3 { font-size: 17px; font-weight: 600; margin: 0; }
+      .research-head button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 8px; color: var(--muted); background: none; margin-right: -10px; }
+      .research-head svg { fill: none; width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; vertical-align: middle; }
+      .research-head button[aria-pressed="true"] svg { fill: var(--blue-deep); color: var(--blue-deep); }
+      .research-card p { margin: 0 0 12px; font-size: 13px; color: var(--muted); min-height: 42px; }
+      #admission-history-section .cx-hbar { grid-template-columns: 36px minmax(0,1fr) minmax(96px, 126px); }
+      .cx-hbar-val small { line-height: 1.4; }
+      #event-section .cx-hbar, #withdrawal-section .cx-hbar { grid-template-columns: 30px minmax(0,1fr) 112px; }
+      .scale-card { padding: 18px 30px 18px 20px; }
+      .scale-track { margin-top: 20px; }
+      .scale-tick { top: -22px; white-space: nowrap; font-size: 12px; }
+      @media (max-width:640px) {
+        .scale-card { gap: 8px; }
+        .scale-tick { font-size: 11px; }
+      }
+      .admission-history-table summary, .composition-method summary, .composition-table button { min-height: 44px; min-width: 44px; }
+      #admission-history-table { overflow-x: auto; overscroll-behavior-inline: contain; }
+      #admission-history-table table { white-space: nowrap; font-size: 14px; }
+      .admission-chart-scroll, .withdrawal-bars { scrollbar-width: thin; scrollbar-color: #b9c9d7 transparent; }
+      .admission-history-chart .admission-team-chart h3 small { font-size: 14px; }
+      .curve-filter-button, button[data-filter], .filter-button { touch-action: manipulation; }
+      .research-row { display: grid; grid-template-columns: 28px 1fr 100px; gap: 12px; flex: 1; align-items: center; min-height: 48px; padding: 4px 0; }
+      .research-row.picked { background: var(--selection); box-shadow: 8px 0 var(--selection), -8px 0 var(--selection); }
+      .stat-rail { position: relative; height: 10px; background: #eef2f6; border-radius: 3px; }
+      .stat-rail i { position: absolute; background: var(--team); height: 100%; border-radius: 3px; }
+      .stat-rail::after { content:""; height: 14px; position: absolute; top: -2px; width: 1px; background: #8b9caf; left: var(--zero); }
+      .stat-reading { text-align: right; line-height: 1.35; }
+      .stat-reading b { font-size: 17px; }
+      .stat-reading small { display: block; font-size: 13px; color: var(--muted); }
+      #research-status:empty { display: none; }
+      #research-status:not(:empty) { position: sticky; bottom: 12px; padding: 12px 16px; border-radius: 8px; background: var(--navy-900); color: white; font-size: 14px; }
+      @media (hover: hover) and (pointer: fine) {
+        #highlights-list button:hover, .research-head button:hover, #research-groups button[aria-pressed="false"]:hover { background: var(--selection); }
+      }
+
+      /* Each analysis begins with the data instead of a repeated title and picker. */
+      body:is([data-view="composition"],[data-view="standings"],[data-view="events"]) .main > section:not(.view-hidden) > .section-heading,
+      body[data-view="composition"] #composition-filters, body[data-view="composition"] .cmp-focus,
+      body[data-view="admissions"] #admission-history-filters { display: none; }
+      body:not([data-view="overview"],[data-view="all"]) .main > .section:not(.view-hidden):not(.section:not(.view-hidden) ~ .section) { margin-top: 0; }
+      .guide-section { margin: 24px 0; }
+      .guide-grid { border-radius: 12px; background: #fff; border: 1px solid var(--line); padding: 0 16px; }
+      .guide-tile { border-bottom: 1px solid #edf2f6; }
+      .cmp-insights { grid-template-columns: repeat(auto-fit, minmax(min(100%,190px),1fr)); }
+      .cmp-insight { background: #f8fafc; border-radius: 8px; padding: 14px; }
+      .cmp-insight li, .cmp-block-head p, .cx-block-head p, .cx-block p, .cmp-metric p,
+      .bt-card-head > span, .bt-title-label, .bt-title-raw, .bt-title-gap, .bt-gap, .bt-move,
+      .movement-head span, .movement-kicker, .movement-label { font-size: 13px; letter-spacing: 0; }
+      .cmp-metric .cmp-mval, .cmp-metric .cmp-mrow-name { font-size: 14px; }
+      .cmp-seg, .filter-button { border-radius: 10px; }
+      .cmp-seg button { font-weight: 600; border-radius: 7px; }
+      .bt-myteam { font-size: 14px; letter-spacing: 0; }
+      .bt-myteam button { padding: 0 8px; border-radius: 8px; }
+      .bt-admit-stage { overflow: visible; }
+      .bt-mission-big strong small { font-size: 20px; }
+      .bt-bar, .bt-hbar, .bt-hbar-fill, .bt-hbar-val { transition: none; }
+      .section-heading p { color: var(--muted); }
+      .section-heading h2 { font-size: 20px; }
+      .admission-history-tools { padding: 12px 20px; }
+      #admission-history-summary { margin: 0; font-size: 14px; }
+      .cmp-seg button, .cx-details summary, .bt-btn, .team-tools button, .curve-filter-button { font-size: 14px; }
+      .bt-card, .cx-block, .cmp-block, .team-card, .admission-history-panel { box-shadow: var(--surface); }
+      @media (max-width: 1050px) {
+        #highlights-list button { padding-inline: 12px; }
+        #research-groups button { min-height: 44px; }
+      }
+      @media (max-width:780px) {
+        #highlights-list { grid-template-columns: minmax(0,1fr); }
+        #highlights-list button { display: grid; grid-template-columns: 72px 1fr auto; padding: 10px 14px; border-left: 0; border-top: 1px solid var(--line); gap: 2px 8px; align-items: center; min-height: 50px; }
+        #highlights-list button > span:first-child { font-size: 13px; }
+        #highlights-list button > span { grid-column: 2; grid-row: 1; font-size: 14px; }
+        #highlights-list button > span:first-child { grid-column: 1; }
+        #highlights-list b { display: none; }
+        #highlights-list small { grid-column: 2 / -1; }
+        #highlights-list strong { grid-column: 3; font-size: 18px; }
+        #research-groups { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; gap: 4px; }
+        #research-groups button { padding: 0 4px; }
+        .research-card { padding: 8px 16px 12px; }
+        .admission-history-chart { padding-inline: 10px; }
+        .admission-history-legend::after { content:'グラフを左右に動かして月を選択'; color: var(--muted); }
+        .admission-history-legend { font-size: 13px; }
+        .research-card p { font-size: 14px; min-height: 0; }
+        .research-row { grid-template-columns: 26px minmax(20px,1fr) 95px; gap: 10px; }
+        .research-head h3 { font-size: 16px; }
+        .bt-myteam { gap: 4px; flex-basis: 100%; }
+        .bt-myteam button { flex: 1; min-width: 36px; min-height: 44px; }
+        .bt-myteam button:last-child { flex: 1.4; }
+        .bt-topline { margin-bottom: 12px; }
+        .bt-mission-list li, .bt-gap, .cx-block-head p, .cmp-block-head p, .cmp-insight li { font-size: 14px; }
+        .bt-rank small { display: none; }
+        .bt-card-head, .bt-lane-name { flex-wrap: wrap; }
+        .guide-grid { padding: 0 10px; }
+        .guide-tile { gap: 8px; grid-template-columns: 20px minmax(0,1fr) 14px; }
+        .guide-label { font-size: 14px; }
+        .team-tools button, .curve-filter-button, .cmp-seg button, .cx-details summary, .bt-btn { min-height: 44px; }
+      }
+      @media (max-width: 480px) {
+        .bt-myteam { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)) 1.3fr; }
+        .bt-myteam button { grid-row:2; padding:0; font-size:14px; }
+        .bt-myteam { white-space:nowrap; }
+      }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -1374,11 +1645,22 @@
   <body>
     <header class="topbar">
       <div class="topbar-inner">
-        <div class="brand">
-          <div class="brand-mark" aria-hidden="true">P</div>
-          <div class="brand-copy"><strong>PROSPECT SAVANT</strong></div>
+        <button class="brand" type="button" data-goto="overview" aria-label="Prospect Savant チーム概要">
+          <svg viewBox="0 0 40 36" aria-hidden="true" width="36" height="32">
+            <path fill="#fff" d="M10 2h17c9 0 13 5 11 12-2 7-7 10-15 10h-7l2-7h6c3 0 5-1 6-4s-1-4-4-4H8z"/>
+            <path fill="#73c5fa" d="M7 12h9l-6 22H1z"/>
+          </svg>
+          <span>PROSPECT <b>SAVANT</b></span>
+        </button>
+        <div class="as-of">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v4m10-4v4M3 10h18"/><rect x="3" y="5" width="18" height="16" rx="3"/></svg>
+          <span id="update-pill">基準日を取得中</span>
         </div>
-        <div class="update-pill" id="update-pill">データ基準日を取得中</div>
+        <button type="button" class="to-top" id="to-top" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>先頭へ</button>
+        <button type="button" class="find-button" id="find-button" aria-label="分析を検索" aria-haspopup="dialog" aria-keyshortcuts="/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          <span>分析を検索</span><kbd>/</kbd>
+        </button>
       </div>
     </header>
 
@@ -1387,6 +1669,7 @@
         <div class="view-controls" role="group" aria-label="表示する分析">
           <button type="button" data-view="overview" aria-pressed="true">チーム概要</button>
           <button type="button" data-view="standings" aria-pressed="false">チーム順位</button>
+          <button type="button" data-view="research" aria-pressed="false">チーム研究</button>
           <button type="button" data-view="composition" aria-pressed="false">会員構成</button>
           <button type="button" data-view="admissions" aria-pressed="false">実入会の推移</button>
           <button type="button" data-view="retention" aria-pressed="false">定着・継続</button>
@@ -1395,25 +1678,105 @@
           <button type="button" data-view="all" aria-pressed="false">すべて</button>
         </div>
         <label class="analysis-picker">
-          <span>分析メニュー</span>
+          <span class="sr-only">分析メニュー</span>
+          <span id="chosen-icon" aria-hidden="true"></span>
           <select id="nav-more"></select>
+        </label>
+        <label class="team-picker">
+          <span class="sr-only">表示チーム</span>
+          <select id="dashboard-team"><option value="ALL">全チーム</option></select>
         </label>
       </div>
     </nav>
-    <section class="hero">
+    <dialog id="finder" aria-labelledby="finder-title">
+      <form method="dialog" class="finder-head">
+        <h2 id="finder-title">分析を検索</h2>
+        <button value="close" aria-label="検索を閉じる" type="submit" formnovalidate>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </form>
+      <input type="search" id="find-input" aria-label="指標・チームを検索" autocomplete="off" placeholder="入会率、退会、Aチーム など" autofocus>
+      <div id="find-results"></div>
+    </dialog>
+    <dialog id="score-detail" aria-labelledby="detail-title">
+      <form class="finder-head" method="dialog">
+        <h2 id="detail-title"></h2>
+        <button type="submit" aria-label="内訳を閉じる" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </form>
+      <div id="score-evidence"></div>
+      <button type="button" id="detail-link"></button>
+    </dialog>
+    <div class="container workspace-heading" id="workspace-heading" hidden>
+      <div class="page-name">
+        <h1 id="workspace-title" tabindex="-1">チーム概要</h1>
+        <button type="button" id="pin-team" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 3 6 6-3 1-4 5v3l-8-8h3l5-4zM10 14l-7 7"/></svg>
+          <span>自チームに設定</span>
+        </button>
+      </div>
+      <div class="team-switch" id="team-switch" role="group" aria-label="表示チーム"></div>
+      <p id="pin-message" role="status"></p>
+    </div>
+    <section class="hero" aria-label="実績の概要">
       <div class="container hero-inner">
-        <h1 tabindex="-1">全チームの実績</h1>
-        <div class="kpi-grid" id="headline-kpis" aria-label="全体の主要指標"></div>
+        <div class="race-overview" id="race-overview">
+          <section id="scores" aria-labelledby="scores-title">
+            <div class="scores-heading">
+              <h2 id="scores-title">チーム指標</h2>
+              <div class="index-scale"><span>低</span><i></i><span>高</span><span>基準 60</span></div>
+            </div>
+            <table id="score-matrix" aria-label="全チームのOVERALLと5指標"></table>
+            <div class="score-key"><span>数字で内訳を表示　— は対象外</span><button type="button" data-goto="reference">配点と集計方法 <span aria-hidden="true">→</span></button></div>
+          </section>
+          <section id="leaderboard" aria-labelledby="leaders-title">
+            <div class="leaders-heading"><h2 id="leaders-title">総合順位</h2>
+              <button type="button" data-goto="standings">順位の詳細 <span aria-hidden="true">→</span></button>
+            </div>
+            <div id="leaders-list"></div>
+            <div id="estimate-notes"></div>
+          </section>
+        </div>
         <section class="trial-summary" id="trial-summary" aria-label="本日の体験人数" aria-live="polite"></section>
         <section class="admission-notice" id="admission-notice" aria-live="polite" hidden></section>
+        <h2 id="results-title">全チームの実績</h2>
+        <div class="summary-grid">
+          <div class="kpi-grid" id="headline-kpis" aria-label="主要指標"></div>
+          <section class="trend" id="trend" aria-labelledby="trend-title">
+            <div class="trend-heading">
+              <h2 id="trend-title"><button type="button" data-goto="admissions">実入会の推移<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></h2>
+              <div class="switch" id="trend-mode" role="group" aria-label="実入会の集計">
+                <button type="button" data-mode="total" aria-pressed="true">累計</button>
+                <button type="button" data-mode="month" aria-pressed="false">月別</button>
+              </div>
+            </div>
+            <div id="trend-readout"></div>
+            <div id="trend-plot">
+              <div id="trend-chart" aria-hidden="true"></div>
+              <input type="range" id="trend-month" min="0" max="0" value="0" aria-label="実入会の月を選択">
+            </div>
+          </section>
+        </div>
+        <section class="highlights" aria-labelledby="highlights-title">
+          <div class="highlights-heading">
+            <h2 id="highlights-title">チーム研究</h2>
+            <button class="research-link" type="button" data-goto="research" id="all-research">項目を見る</button>
+          </div>
+          <div id="highlights-list"></div>
+        </section>
+        <section class="team-board" id="team-board" aria-labelledby="board-title">
+          <div class="board-heading">
+            <h2 id="board-title">実数・率の一覧</h2>
+            <button type="button" class="research-link" data-goto="research">チーム研究へ <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="board-scroll" tabindex="0" role="region" aria-label="チーム比較表">
+            <table id="board-table" aria-describedby="board-note"></table>
+          </div>
+          <div class="board-footer"><span id="board-note"></span><button type="button" data-goto="standings">順位を見る <span aria-hidden="true">→</span></button></div>
+        </section>
       </div>
     </section>
 
     <main class="container main" id="dashboard-main">
-      <div class="workspace-heading" id="workspace-heading" hidden>
-        <div><h2 id="workspace-title" tabindex="-1">チーム概要</h2><p id="workspace-description"></p></div>
-        <label class="team-picker">表示チーム<select id="dashboard-team"><option value="ALL">全チームを比較</option><option value="A">A TEAM</option><option value="B">B TEAM</option><option value="C">C TEAM</option><option value="D">D TEAM</option><option value="E">E TEAM</option></select><span>各グラフでも個別に選べます</span></label>
-      </div>
       <section class="section" id="standings-section" aria-labelledby="standings-title">
         <div class="section-heading">
           <div><p class="eyebrow" style="color:var(--blue-deep)">STANDINGS</p><h2 id="standings-title">チーム順位</h2></div>
@@ -1422,38 +1785,28 @@
         <div class="bt-topline">
           <div class="bt-myteam" id="bt-myteam" role="group" aria-label="所属チームを選択">所属チーム</div>
         </div>
-        <div class="bt-ticker" id="bt-ticker" tabindex="0" aria-label="前回公開からの主な変化。ホバーまたはフォーカスで一時停止">
-          <div class="bt-ticker-label">UPDATES</div>
+        <details class="bt-ticker" id="bt-ticker">
+          <summary>順位と指標の変化</summary>
           <div class="bt-ticker-track" id="bt-ticker-track"></div>
-        </div>
+        </details>
         <div class="bt-grid">
           <article class="bt-card">
-            <div class="bt-card-head"><div><p class="eyebrow">OVERALL STANDINGS</p><h3>総合順位</h3></div><button type="button" class="bt-btn" id="bt-replay">再表示</button></div>
+            <div class="bt-card-head"><div><p class="eyebrow">OVERALL STANDINGS</p><h3>総合順位</h3></div><span>比較指数・基準60</span></div>
             <div class="bt-race" id="bt-race"></div>
           </article>
           <article class="bt-card bt-mission" id="bt-mission">
-            <div class="bt-card-head"><div><p class="eyebrow">FOCUS METRICS</p><h3>所属チームの重点指標</h3></div><span>総合点への影響度順</span></div>
+            <div class="bt-card-head"><h3>所属チームの指標</h3></div>
             <div id="bt-mission-body" aria-live="polite"></div>
           </article>
           <article class="bt-card bt-full">
-            <div class="bt-card-head"><div><p class="eyebrow">NEXT TARGET</p><h3>各チームの逆転目標</h3></div><span>実績を伸ばす具体的な目安</span></div>
+            <div class="bt-card-head"><h3>逆転までの目安</h3><span>1つ上の順位を上回る条件の試算</span></div>
             <div class="overtake-grid" id="overtake-targets"></div>
           </article>
           <article class="bt-card bt-full">
-            <div class="bt-card-head"><div><p class="eyebrow">CATEGORY LEADERS</p><h3>部門別首位</h3></div><span>2位との差が5点以内は「僅差」</span></div>
+            <div class="bt-card-head"><h3>部門別首位</h3></div>
             <div class="bt-titles" id="bt-titles"></div>
           </article>
-          <article class="bt-card">
-            <div class="bt-card-head"><div><p class="eyebrow">COMPARISON</p><h3>チーム間比較</h3></div><span>5指標の優劣</span></div>
-            <div class="bt-vs-pick">
-              <select id="bt-vs-left" aria-label="左のチーム"></select>
-              <button type="button" class="bt-btn" id="bt-vs-swap" aria-label="左右を入れ替え">⇄</button>
-              <select id="bt-vs-right" aria-label="右のチーム"></select>
-            </div>
-            <div class="bt-vs-score" id="bt-vs-score" aria-live="polite"></div>
-            <div class="bt-vs-rows" id="bt-vs-rows"></div>
-          </article>
-          <article class="bt-card">
+          <article class="bt-card bt-full">
             <div class="bt-card-head"><div><p class="eyebrow">ADMISSIONS</p><h3>年度入会推移</h3></div>
             </div>
             <div class="bt-admit-stage">
@@ -1467,6 +1820,19 @@
             <div class="bt-podium" id="bt-podium"></div>
           </article>
         </div>
+      </section>
+
+      <section id="research-section" class="section" aria-label="チーム研究">
+        <div class="research-toolbar">
+          <input id="research-search" type="search" autocomplete="off" placeholder="指標を検索　例：兄弟、進学、大会" aria-label="すべての研究項目を検索">
+          <div role="group" id="research-groups" aria-label="研究項目の分類"></div>
+        </div>
+        <div class="research-meta">
+          <span id="research-count" role="status"></span>
+          <span>— は対象外・未集計</span>
+        </div>
+        <div id="research-grid"></div>
+        <p id="research-status" role="status"></p>
       </section>
 
       <section class="section guide-section" id="guide-section" aria-labelledby="guide-title">
@@ -1519,7 +1885,7 @@
       <section class="section" aria-labelledby="profiles-title">
         <div class="section-heading">
           <div><p class="eyebrow" style="color:var(--blue-deep)">TEAM PROFILES</p><h2 id="profiles-title">チーム・プロフィール</h2></div>
-          <p>60を基準にした比較指数です。達成率ではなく、低い点数は「何もしていない」、高い点数は「完璧」という意味ではありません。</p>
+          <p>60を基準にした比較指数です。赤は基準より高く、青は低い値を示します。</p>
         </div>
         <div class="scale-card" aria-label="スコアの読み方">
           <div class="scale-title">SCORE SCALE</div>
@@ -1619,7 +1985,6 @@
       </section>
       <nav class="view-pager" id="view-pager" aria-label="前後の分析" hidden></nav>
     </main>
-    <button type="button" class="to-top" id="to-top" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
     <footer><div class="container footer-inner"><span>PROSPECT SAVANT｜スタッフ共有用ダッシュボード</span><span id="footer-date"></span></div></footer>
     <noscript><div class="noscript">このダッシュボードの表示にはJavaScriptが必要です。</div></noscript>
@@ -1630,6 +1995,13 @@
     <script src="./school-age-data.js"></script>
     <script src="./trial-data.js"></script>
     <script>
+      const viewerPreferences = {
+        get(key) { try { return JSON.parse(window.localStorage.getItem(key)); } catch { return null; } },
+        set(key, value) {
+          try { window.localStorage.setItem(key, JSON.stringify(value)); return true; }
+          catch { return false; }
+        }
+      };
       const newAdmissionItems = (data) => {
         const current = data.admissions;
         const previous = data.comparison?.admissions;
@@ -1645,6 +2017,76 @@
           return { id, count: after - before, valid: Number.isSafeInteger(after) && after >= 0 && Number.isSafeInteger(before) && before >= 0 };
         });
         return items.every((item) => item.valid && item.count >= 0) ? items.filter((item) => item.count > 0) : [];
+      };
+    </script>
+    <script>
+      // Only compare readings from this publication. A gap invalidates the cumulative series.
+      const admissionSeries = (data, id) => {
+        const h = data.admissionHistory, a = data.admissions;
+        if (!h || !a || h.asOf !== data.asOf || a.asOf !== data.asOf || h.fiscalYear !== a.fiscalYear
+          || h.definition !== 'member-master-admission-date-monthly-v1'
+          || a.definition !== 'member-master-admission-date-annual-v1'
+          || !Array.isArray(h.months)) return null;
+        const last = h.months.indexOf(data.asOf.slice(0, 7));
+        if (last < 0) return null;
+        const ids = id === 'ALL' ? data.teams.map(team => team.id) : [id];
+        const result = h.months.slice(0, last + 1).map(month => ({ month, count: 0, total: 0 }));
+        for (const key of ids) {
+          let total = 0;
+          for (const [i, row] of result.entries()) {
+            const count = h.teams?.[key]?.[i];
+            if (!Number.isSafeInteger(count) || count < 0) return null;
+            total += count;
+            row.count += count;
+            row.total += total;
+          }
+          if (total !== a.teams?.[key]?.cumulative) return null;
+        }
+        if (id === 'ALL' && result.some((row, i) => row.count !== h.total?.[i])) return null;
+        return result;
+      };
+
+      const compareReading = (a, b, direction) => {
+        // An unavailable reading always sorts last, in either direction.
+        if (!Number.isFinite(a) || !Number.isFinite(b)) return Number.isFinite(b) - Number.isFinite(a);
+        return (a - b) * direction;
+      };
+      // The next strictly higher score can change when the publisher recomputes the index.
+      const buildStandings = data => {
+        const assumptions = '<details class="overtake-assumptions"><summary>逆転の試算条件</summary><p>点差は現在の総合点の差です。人数は、入会・紹介を増やした場合に直上を上回る組み合わせの一例です。比較指数は全チームで再計算するため、他チームの実績を固定しても点数は変わります。試算できた場合は、トップのOVERALLから試算後の順位と点数を確認できます。</p><p>継続率・大会・イベントの過去実績は固定。紹介入会は入会人数の内数で、新たな紹介体験から入会する想定です。それ以外は体験済みの未入会者から優先し、不足分は新たな体験からの入会とします。試した組み合わせで逆転できない場合は、人数の目安を出しません。</p></details>';
+        const ranked = data.teams.filter(t => Number.isFinite(t.overall)).sort((a,b) => b.overall - a.overall || a.id.localeCompare(b.id));
+        const ordered = [...ranked, ...data.teams.filter(t => !Number.isFinite(t.overall))];
+        const preview = t => {
+          if (!Number.isFinite(t.overall)) return { rank:"—", gap:"—", note:"総合点の集計待ち" };
+          const higher = ranked.filter(other => other.overall > t.overall);
+          const rank = higher.length + 1;
+          const top = higher.at(-1);
+          if (!top) {
+            const next = ranked.find(other => other.overall < t.overall);
+            const tied = ranked.filter(other => other.overall === t.overall).length > 1;
+            return {rank, gap:"—", note:tied ? "同率首位" : next ? `2位との差 ${t.overall - next.overall}点` : "首位"};
+          }
+          const goal = data.overtakeTargets?.[t.id];
+          const gap = top.overall - t.overall;
+          const target = ranked.find(team => team.id === goal?.targetId);
+          const plan = goal?.scenarios?.[0];
+          let note = "目安は確認中", projection = null;
+          if (target?.overall === top.overall && goal.gap === gap && goal.definition === 'future-admission-referral-gains-v2') {
+            if (goal.status === 'no-plan') note = "入会・紹介のみでは目安なし";
+            if (goal.status === 'ready' && plan?.pass === true &&
+                [plan.admissions,plan.referredAdmissions,plan.referralTrials,plan.ownScore,plan.rivalScore,plan.rank]
+                  .every(n => Number.isSafeInteger(n) && n >= 0) &&
+                plan.admissions + plan.referralTrials > 0 && plan.referredAdmissions === Math.min(plan.admissions, plan.referralTrials) &&
+                plan.ownScore > plan.rivalScore && plan.rank > 0 && plan.rank < rank) {
+              projection = `試算後は${plan.ownScore}点で${plan.rank}位。直上のチームは${top.overall}点から${plan.rivalScore}点に変わります。`;
+              note = plan.admissions > 0
+                ? `入会あと${plan.admissions}人${plan.referredAdmissions ? `（うち紹介入会${plan.referredAdmissions}人）` : ''}`
+                : `紹介体験あと${plan.referralTrials}人`;
+            }
+          }
+          return {rank, gap:`${gap}点`, note, projection, above:top.overall};
+        };
+        return { ordered, preview, assumptions };
       };
     </script>
     <script>
@@ -1700,12 +2142,15 @@
           .replaceAll('"', "&quot;")
           .replaceAll("'", "&#039;");
 
-        const activateProfileTeam = (teamId) => {
+        const activateProfileTeam = id => {
+          const picker = document.getElementById("dashboard-team");
+          picker.value = id;
+          picker.dispatchEvent(new Event("change"));
           document.querySelector('[data-view="overview"]')?.click();
-          const target = document.querySelector(`#team-filters [data-filter="${teamId}"]`)
-            || document.querySelector('#team-filters [data-filter="ALL"]');
-          if (target) target.click();
-          document.getElementById("profiles-title")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          const title = document.getElementById("profiles-title");
+          title.tabIndex = -1;
+          title.focus({ preventScroll: true });
+          title.closest("section").scrollIntoView({ behavior: "instant", block: "start" });
         };
 
         const referralComparable = () =>
@@ -1906,12 +2351,19 @@
         const renderTrialSummary = () => {
           const target = document.getElementById("trial-summary");
           const today = trialData?.today;
-          const current = today?.status === "ok" && today.date === tokyoDate();
+          const current = today?.status === "ok" && today.date === tokyoDate()
+            && Number.isSafeInteger(today.total) && today.total >= 0
+            && data.teams.every(({id}) => Number.isSafeInteger(today.teams?.[id]) && today.teams[id] >= 0)
+            && data.teams.reduce((sum, {id}) => sum + today.teams[id], 0) === today.total;
           if (!current) {
-            target.innerHTML = `<div><div class="trial-summary-label">本日の体験</div><div class="trial-summary-total">確認中</div></div><div class="trial-summary-unavailable">当日の人数は確認中のため、人数は表示していません。ほかの指標の更新日は、画面上部のデータ基準日をご確認ください。</div>`;
+            target.innerHTML = `<div><div class="trial-summary-label">本日の体験</div><div class="trial-summary-total">確認中</div></div><div class="trial-summary-unavailable">当日の人数は表示していません。ほかの指標は上部のデータ基準日をご確認ください。</div>`;
             return;
           }
-          target.innerHTML = `<div><div class="trial-summary-label">本日の体験</div><div class="trial-summary-total">${formatNumber.format(today.total)}名</div></div><div class="trial-summary-breakdown">${data.teams.map(team => team.id).map((id) => `<div class="trial-team">${id} TEAM<strong>${formatNumber.format(today.teams[id])}名</strong></div>`).join("")}</div>`;
+          target.innerHTML = `<div class="today-total"><div class="trial-summary-label">本日の体験</div><div class="trial-summary-total">${formatNumber.format(today.total)}<small>名</small></div></div>
+            <div class="trial-summary-breakdown" style="--teams:${data.teams.length}">${data.teams.map(team => team.id).map((id) => `
+              <button type="button" class="trial-team" data-pick="${id}" aria-pressed="false" style="--team:var(--team-${id.toLowerCase()})">
+                <span class="team-letter">${id}</span><strong>${formatNumber.format(today.teams[id])}<small>名</small></strong>
+              </button>`).join("")}</div>`;
         };
         const renderAdmissionNotice = (items) => {
           const target = document.getElementById("admission-notice");
@@ -2701,6 +3153,13 @@
             const target=button.dataset.compositionTeam;
             const nextMode=button.dataset.compositionMode;
             const nextLayout=button.dataset.compositionLayout;
+            if (target && button.closest('.composition-table') && document.body.dataset.view === 'composition') {
+              const picker = document.getElementById('dashboard-team');
+              picker.value = target;
+              picker.dispatchEvent(new Event('change'));
+              root.querySelector(`.composition-table [data-composition-team="${target}"]`)?.focus({preventScroll:true});
+              return;
+            }
             if (target && ids.includes(target)) selected=target;
             else if (['ratio','count'].includes(nextMode)) mode=nextMode;
             else if (['compare','detail'].includes(nextLayout)) layout=nextLayout;
@@ -2758,6 +3217,7 @@
             return;
           }
           let selected = "ALL";
+          let historyObserver;
           let selectedMonth = history.months.indexOf(data.asOf.slice(0, 7));
           const currentMonth = selectedMonth;
           const labelFor = month => `${Number(month.slice(5))}月`;
@@ -2801,6 +3261,22 @@
             const chart = document.getElementById("admission-history-chart");
             chart.classList.toggle("single-team", selected !== "ALL");
             chart.innerHTML = cards;
+            // Show the publication month on first paint, with previous months available by scrolling.
+            const alignMonth = () => {
+              const current = chart.querySelectorAll(".admission-chart-scroll");
+              for (const wrapper of current) {
+                const svg = wrapper.querySelector("svg");
+                const point = svg.querySelector(`[data-admission-month="${selectedMonth}"] > rect`);
+                if (!point || !svg.clientWidth) continue;
+                const offset = point.getBoundingClientRect().left - wrapper.getBoundingClientRect().left;
+                wrapper.scrollLeft += offset - wrapper.clientWidth / 2 + point.getBoundingClientRect().width / 2;
+              }
+            };
+            if ("ResizeObserver" in window) {
+              historyObserver ||= new ResizeObserver(alignMonth);
+              historyObserver.disconnect();
+              chart.querySelectorAll(".admission-chart-scroll").forEach(node => historyObserver.observe(node));
+            } else alignMonth();
             document.getElementById("admission-history-table").innerHTML = `<table><thead><tr><th scope="col">月</th>${visibleTeams.map(id => `<th scope="col">${id} 入会 / 累計</th>`).join('')}</tr></thead><tbody>${history.months.map((month,i) => `<tr><th scope="row">${labelFor(month)}${i === currentMonth ? '（途中）' : ''}</th>${visibleTeams.map(id => `<td>${history.teams[id][i] === null ? '未集計' : history.teams[id][i]+'人 / '+totalsFor(history.teams[id])[i]+'人'}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
             detail();
           };
@@ -3112,7 +3588,7 @@
           }
         };
 
-        document.getElementById("update-pill").textContent = `基準日 ${data.asOfLabel}`;
+        document.getElementById("update-pill").textContent = `基準日 ${data.asOf.replaceAll("-", ".")}`;
         document.getElementById("footer-date").textContent = `最終集計 ${data.asOfLabel}`;
 
         const latestEvent = eventHistory?.events?.find((event) => event.id === eventHistory.latestEventId)
@@ -3120,39 +3596,223 @@
         const headlineMemberDeltaComparable = memberDeltaComparable && Number.isFinite(data.headline.monthlyDelta)
           && (!eTeam || data.headline.members === eTeam.allMembers);
         const combinedRate = eTeam?.combinedConversion;
-        const kpis = [
-          ["運用会員数", formatNumber.format(eTeam?.allMembers ?? data.headline.members), "名", eTeam ? "A〜E合計" : ""],
-          [headlineMemberDeltaComparable ? memberDeltaLabel : "前月末比 純増減（比較対象外）", formatDelta(headlineMemberDeltaComparable ? data.headline.monthlyDelta : null), headlineMemberDeltaComparable ? "名" : "", headlineMemberDeltaComparable ? `${escapeHtml(data.memberMonthlyComparison.previousAsOfLabel)} ${formatNumber.format(data.memberMonthlyComparison.headline.members)}名 → ${escapeHtml(data.asOfLabel)}${memberDeltaEstimated ? "。前月末の日次保存値を使用（月次締め未確定）" : ""}` : ""],
-          [
-            "年度 体験→入会率",
-            (combinedRate?.current ?? data.headline.admissionRate).toFixed(1),
-            "%",
-            `前年同期間 ${(combinedRate?.previous ?? data.headline.admissionPreviousRate).toFixed(1)}% ・ ${formatPointDelta(combinedRate?.delta ?? data.headline.admissionYoYDelta)}`,
-          ],
-          [
-            "直近開催イベント実参加",
-            formatNumber.format(data.headline.latestEventParticipants),
-            "名",
-            latestEvent ? `${eventDateLabel(latestEvent)}開催済 ・ 参加率 ${latestEvent.total.rate.toFixed(1)}% ・ 開催時点 ${formatNumber.format(latestEvent.total.members)}名` : "",
-          ],
+        const teamPicker = document.getElementById("dashboard-team");
+        const kpiGrid = document.getElementById("headline-kpis");
+        const symbols = [
+          '<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0m0-15a3 3 0 0 1 0 6m2 3a6 6 0 0 1 4 6"/>',
+          '<path d="M4 7h16l-4-4M20 17H4l4 4"/>',
+          '<circle cx="10" cy="7" r="3.5"/><path d="M3 20a7 7 0 0 1 14 0m-1-10 2 2 4-5"/>',
+          '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 2 5-4"/>',
         ];
-        document.getElementById("headline-kpis").innerHTML = kpis.map(([label, value, unit, detail], index) => `
-          <article class="kpi"><div class="kpi-label">${label}</div><div class="kpi-value">${value}<span class="kpi-unit">${unit}</span></div>${detail && (index === 1 || index === 3) ? `<details class="kpi-conditions"><summary>集計期間・条件</summary><p>${detail}</p></details>` : `<div class="kpi-detail">${detail}</div>`}</article>
-        `).join("");
+        const number = value => Number.isFinite(value) ? formatNumber.format(value) : "—";
+        const percent = value => Number.isFinite(value) ? value.toFixed(1) : "—";
+        const signedCount = value => Number.isFinite(value) ? formatDelta(value) : "—";
+        const monthlyChange = team => memberDeltaComparable && Number.isFinite(team.monthlyDelta) ? team.monthlyDelta : null;
+        const annualCount = team => {
+          const a = data.admissions, count = a?.teams?.[team.id]?.cumulative;
+          return a?.asOf === data.asOf && a.definition === 'member-master-admission-date-annual-v1'
+            && Number.isSafeInteger(count) && count >= 0 ? count : null;
+        };
+        const renderKpis = () => {
+          const team = data.teams.find(t => t.id === teamPicker.value);
+          const previous = data.memberMonthlyComparison;
+          const baseline = team ? previous?.teams?.find(t => t.id === team.id) : previous?.headline;
+          const delta = team ? monthlyChange(team) : headlineMemberDeltaComparable ? data.headline.monthlyDelta : null;
+          const rate = team ? team.benchmark.admissionRate : combinedRate?.current ?? data.headline.admissionRate;
+          const prior = team ? team.benchmark.admissionPreviousRate : combinedRate?.previous ?? data.headline.admissionPreviousRate;
+          const difference = team ? team.benchmark.admissionYoYDelta : combinedRate?.delta ?? data.headline.admissionYoYDelta;
+          const eligible = !team || isEligibleEventTeam(latestEvent, team.id);
+          const event = team ? latestEvent?.teams?.[team.id] : latestEvent?.total;
+          const members = team ? team.members : eTeam?.allMembers ?? data.headline.members;
+          const attendance = team ? (eligible ? event.participants : null) : data.headline.latestEventParticipants;
+          const kpis = [
+            ["運用会員数", number(members), "名", team ? `${team.id}チーム` : `${data.teams[0].id}〜${data.teams.at(-1).id} 合計`],
+            ["前月末比", signedCount(delta), "名",
+              delta === null ? "比較対象外" : memberDeltaEstimated ? "純増減（推定）" : "純増減",
+              delta !== null && Number.isFinite(baseline?.members) ? `${previous.previousAsOfLabel} ${number(baseline.members)}名 → ${data.asOfLabel} ${number(members)}名${memberDeltaEstimated ? "。前月末の日次保存値を使用（月次締め未確定）" : ""}` : ""],
+            ["年度入会率", percent(rate), "%",
+              Number.isFinite(prior) ? `前年同期 ${percent(prior)}%` : "前年同期 対象なし",
+              `年度内に実際に体験した人のうち、入会した人の割合。${team ? annualAdmissionSample(team) : "入会日基準の実入会とは集計期間が異なります。"}`,
+              Number.isFinite(prior) && Number.isFinite(difference) ? formatPointDelta(difference) : ""],
+            ["直近イベント", number(attendance), "名",
+              !eligible ? "対象外" : Number.isFinite(event?.rate) ? `参加率 ${percent(event.rate)}%` : "実参加",
+              latestEvent && eligible ? `${latestEvent.shortName}・${eventDateLabel(latestEvent)}開催済。実参加 ${number(attendance)}名 ／ 開催時点 ${number(event.members)}名` : ""],
+          ];
+          kpiGrid.innerHTML = kpis.map(([label, value, unit, caption, detail, badge], index) => `
+            <article class="kpi">
+              <div class="kpi-label"><svg viewBox="0 0 24 24" aria-hidden="true">${symbols[index]}</svg>${label}</div>
+              <div class="kpi-value">${value}${value === "—" ? "" : `<span class="kpi-unit">${unit}</span>`}</div>
+              <div class="kpi-detail">${escapeHtml(caption)}${badge ? ` <b class="${deltaTone(difference)}">${badge}</b>` : ""}</div>
+              ${detail ? `<details class="kpi-conditions" name="kpi-info"><summary aria-label="${label}の集計期間・条件"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-4v.5"/></svg></summary><p>${escapeHtml(detail)}</p></details>` : ""}
+            </article>`).join("");
+        };
+        const closeNotes = except => kpiGrid.querySelectorAll("details[open]").forEach(note => {
+          if (note !== except) note.open = false;
+        });
+        document.addEventListener("click", event => closeNotes(event.target.closest(".kpi-conditions")));
+        kpiGrid.addEventListener("keydown", event => {
+          if (event.key === "Escape") {
+            event.target.closest("details")?.querySelector("summary")?.focus();
+            closeNotes();
+          }
+        });
+        kpiGrid.addEventListener("focusout", event => closeNotes(event.relatedTarget?.closest(".kpi-conditions")));
+
+        // The range covers the full plot for touch, mouse and arrow-key inspection.
+        const plot = document.getElementById("trend-plot");
+        const chart = document.getElementById("trend-chart");
+        const readout = document.getElementById("trend-readout");
+        const monthInput = document.getElementById("trend-month");
+        const shortMonth = month => Number(month.slice(5)) + "月";
+        const bindMode = (id, render) => {
+          const root = document.getElementById(id);
+          root.addEventListener("click", event => {
+            const button = event.target.closest("[data-mode]");
+            if (!button) return;
+            for (const option of root.children) option.setAttribute("aria-pressed", String(option === button));
+            render(button.dataset.mode);
+          });
+        };
+        let series, trendMode = "total";
+        const showMonth = () => {
+          const index = monthInput.valueAsNumber;
+          const row = series[index];
+          const period = shortMonth(row.month) + (index === series.length - 1 ? "（途中）" : "");
+          const cumulative = trendMode === "total";
+          readout.innerHTML = `<strong>${number(cumulative ? row.total : row.count)}<small>人</small></strong>
+            <span>${period} · ${cumulative ? "単月 " + number(row.count) : "累計 " + number(row.total)}人</span>`;
+          monthInput.setAttribute("aria-valuetext", `${period}、単月${row.count}人、累計${row.total}人`);
+          chart.querySelectorAll("[data-month]").forEach(el => el.classList.toggle("is-current", Number(el.dataset.month) === index));
+        };
+        const drawTrend = () => {
+          series = admissionSeries(data, teamPicker.value);
+          plot.hidden = !series;
+          document.getElementById("trend-mode").hidden = !series;
+          if (!series) {
+            readout.textContent = "月別の実入会は確認中です";
+            return;
+          }
+          const last = series.length - 1;
+          const monthly = trendMode === "month";
+          const values = series.map(row => monthly ? row.count : row.total);
+          const peak = Math.max(3, ...values);
+          const step = 10 ** Math.floor(Math.log10(peak / 3));
+          const top = Math.ceil(peak / 3 / step) * step * 3;
+          const x = i => last ? i / last * 100 : 50;
+          const y = value => (1 - value / top) * 100;
+          const ticks = [0, 1, 2, 3].map(i => `<span class="grid-line" style="bottom:${i / 3 * 100}%"><span>${number(top * i / 3)}</span></span>`).join("");
+          const points = values.map((v, i) => `${x(i)},${y(v)}`).join(" ");
+          const path = monthly || !last ? "" : `<svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            <defs><linearGradient id="trend-shade" x2="0" y2="1"><stop stop-color="#63c4ff" stop-opacity=".36"/><stop offset="1" stop-color="#63c4ff" stop-opacity=".01"/></linearGradient></defs>
+            <polygon points="0,100 ${points} 100,100" fill="url(#trend-shade)"/>
+            <polyline points="${points}" fill="none" stroke="#286fa4" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+          chart.classList.toggle("is-monthly", monthly);
+          chart.style.setProperty("--count", series.length);
+          chart.innerHTML = ticks + path + values.map((v, i) => `
+            <span class="reading" data-month="${i}" style="left:${x(i)}%;--height:${100 - y(v)}%">
+              <i></i><b${last > 8 && i % 2 && i !== last ? ' class="minor"' : ''}>${shortMonth(series[i].month)}</b>
+            </span>`).join("");
+          monthInput.max = last;
+          monthInput.disabled = last === 0;
+          monthInput.value = last;
+          showMonth();
+        };
+        bindMode("trend-mode", mode => {
+          const position = monthInput.value;
+          trendMode = mode;
+          drawTrend();
+          if (series) { monthInput.value = position; showMonth(); }
+        });
+        monthInput.addEventListener("input", showMonth);
         renderTrialSummary();
+        // A saved bundle may stay open through midnight or resume from the back/forward cache.
+        const loadedDate = tokyoDate();
+        const hideExpiredTrials = () => {
+          if (loadedDate !== tokyoDate() && document.querySelector("#trial-summary .trial-team")) renderTrialSummary();
+        };
+        if (trialData?.today?.date === loadedDate) {
+          const tomorrow = Date.parse(loadedDate + "T00:00:00+09:00") + 86400000;
+          window.setTimeout(hideExpiredTrials, Math.max(0, tomorrow - Date.now()) + 100);
+          window.addEventListener("pageshow", hideExpiredTrials);
+          document.addEventListener("visibilitychange", hideExpiredTrials);
+        }
         const newAdmissions = newAdmissionItems(data);
         const newAdmissionsByTeam = new Map(newAdmissions.map((item) => [item.id, item.count]));
         renderAdmissionNotice(newAdmissions);
 
+        // All columns use the published team readings. Sorting changes display order only.
+        const board = document.getElementById("board-table");
+        const boardNote = document.getElementById("board-note");
+        const actualColumns = [
+          ["会員数", t => t.members, "名"],
+          ["前月末比", monthlyChange, "名", signedCount],
+          ["実入会", annualCount, "人"],
+          ["入会率", t => t.benchmark.admissionRate, "%", percent],
+          ["継続率", t => t.benchmark.retention12mRate, "%", percent],
+          ["イベント参加率", t => t.benchmark.eventRate, "%", percent],
+          ["紹介率", t => t.benchmark.referralRate, "%", v => v.toFixed(2)],
+        ];
+        const boardSort = { column: -1, direction: 1 };
+        const renderBoard = () => {
+          const columns = actualColumns;
+          const { column, direction } = boardSort;
+          const teams = [...data.teams].sort((a, b) => {
+            if (column === -1) return a.id.localeCompare(b.id) * direction;
+            const get = columns[column][1];
+            return compareReading(get(a), get(b), direction) || a.id.localeCompare(b.id);
+          });
+          const heading = (title, i) => {
+            const selected = column === i;
+            const order = direction === 1 ? "ascending" : "descending";
+            const arrow = !selected ? '<path d="m5 9 4-4 4 4m-8 4 4 4 4-4"/>' : '<path d="M9 4v14m-5-5 5 5 5-5"/>';
+            return `<th scope="col"${selected ? ` aria-sort="${order}"` : ""}><button type="button" data-sort="${i}">${escapeHtml(title)}<svg viewBox="0 0 18 22" aria-hidden="true">${arrow}</svg></button></th>`;
+          };
+          const cell = (t, [label, get, unit = "", format = number], i) => {
+            const value = get(t);
+            if (!Number.isFinite(value)) return '<td><span aria-label="対象外または未集計">—</span></td>';
+            const bar = unit === "%" ? `<span class="rate-line" style="--value:${Math.min(100, Math.max(0, value))}%"></span>` : "";
+            return `<td class="${i === 1 ? deltaTone(value) : ""}">${bar}${format(value)}<small>${unit}</small></td>`;
+          };
+          board.innerHTML = `<thead><tr>${heading("チーム", -1)}${columns.map(([label], i) => heading(label, i)).join("")}</tr></thead>
+            <tbody>${teams.map(t => `<tr data-row="${t.id}" style="--team:var(--team-${t.id.toLowerCase()})">
+              <th scope="row"><button type="button" data-profile="${t.id}" aria-label="${t.id}チームのプロフィールへ">
+                <span class="team-letter">${t.id}</span><span class="team-word">TEAM</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+              </button></th>
+              ${columns.map((col, i) => cell(t, col, i)).join("")}</tr>`).join("")}</tbody>`;
+          boardNote.textContent = `${memberDeltaEstimated ? "前月末比は推定 · " : ""}実入会・入会率は年度累計 · 継続率は12か月 · イベントは平均`;
+          markTeam();
+        };
+        const markTeam = () => {
+          const id = teamPicker.value;
+          document.querySelectorAll("#score-matrix [data-column]").forEach(cell => cell.classList.toggle("picked", cell.dataset.column === id));
+          board.querySelectorAll("[data-row]").forEach(row => row.classList.toggle("picked", row.dataset.row === id));
+          document.querySelectorAll("[data-pick]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.pick === id)));
+        };
+        board.addEventListener("click", event => {
+          const button = event.target.closest("button");
+          if (!button) return;
+          if (button.dataset.profile) { activateProfileTeam(button.dataset.profile); return; }
+          const index = Number(button.dataset.sort);
+          const state = boardSort;
+          state.direction = state.column === index ? -state.direction : index === -1 ? 1 : -1;
+          state.column = index;
+          renderBoard();
+          board.querySelector(`[data-sort="${index}"]`).focus({ preventScroll: true });
+        });
+        const refreshOverview = () => { renderKpis(); drawTrend(); markTeam(); };
+        teamPicker.addEventListener("change", refreshOverview);
+        renderBoard();
+        refreshOverview();
+
         document.getElementById("score-scale").innerHTML = data.scoreGuide.map((item) => `
-          <span class="scale-tick" style="left:${item.value}%">${item.value}<br>${item.label}</span>
+          <span class="scale-tick" style="left:${item.value}%">${item.value} ${item.label}</span>
         `).join("");
 
         document.getElementById("team-e-status").hidden = Boolean(eTeam) || data.teams.some((team) => team.id === "E");
         const filters = [{ id: "ALL", label: "全チーム" }, ...data.teams.map((team) => ({ id: team.id, label: `${team.id} TEAM` }))];
         if (eTeam && !data.teams.some(team => team.id === "E")) filters.push({ id: "E", label: "E TEAM" });
         document.getElementById("team-filters").innerHTML = filters.map((filter, index) => `
-          <button type="button" class="filter-button" data-filter="${filter.id}" aria-pressed="${index === 0}">${filter.label}</button>
+          <button type="button" class="filter-button" data-filter="${filter.id}" aria-pressed="${index === 0}" aria-label="${filter.id === 'ALL' ? '全チーム' : filter.id + 'チーム'}">${filter.id === 'ALL' ? '全体' : filter.id}</button>
         `).join("");
 
         document.getElementById("team-grid").innerHTML = data.teams.map((team) => {
@@ -3187,7 +3847,6 @@
               </div>
               <div class="metric-list">${metrics}</div>
               <div class="overtake-goal" data-overtake-team="${team.id}"></div>
-              ${team.chase ? `<p class="rate-comparison-note">上位 ${escapeHtml(team.chase.targetId)} TEAMとの差 <strong>${team.chase.gap}点</strong>${team.chase.closed > 0 ? `・前回より${team.chase.closed}点接近` : ""}</p>` : ""}
               <div class="benchmark-grid">
                 <div class="benchmark"><strong>${Number.isFinite(team.benchmark.retention12mRate) ? team.benchmark.retention12mRate.toFixed(1) + "%" : "確認中"}</strong><span>12か月継続率</span>${rateChangeMarkup(team, "retention12mRate")}<div class="benchmark-detail">対象 ${formatNumber.format(team.benchmark.retention12mSample)}名</div></div>
                 <div class="benchmark"><strong>${Number.isFinite(team.benchmark.admissionRate) ? team.benchmark.admissionRate.toFixed(1) + "%" : "対象なし"}</strong><span>年度 体験→入会率</span>${rateChangeMarkup(team, "admissionRate")}<div class="benchmark-detail"><span class="benchmark-sample">${annualAdmissionSample(team)}</span><span class="benchmark-sample">${annualRealAdmissionSample(team)}</span>前年同期間 ${Number.isFinite(team.benchmark.admissionPreviousRate) ? team.benchmark.admissionPreviousRate.toFixed(1) + "%" : "対象なし"} ・ ${formatPointDelta(team.benchmark.admissionYoYDelta)}</div></div>
@@ -3220,6 +3879,12 @@
           const button = event.target.closest("button[data-filter]");
           if (!button) return;
           const filter = button.dataset.filter;
+          const picker = document.getElementById("dashboard-team");
+          if (picker.value !== filter) {
+            picker.value = filter;
+            picker.dispatchEvent(new Event("change"));
+            return;
+          }
           document.querySelectorAll("#team-filters button[data-filter]").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
           document.querySelectorAll("#team-grid [data-team]").forEach((card) => { card.hidden = filter !== "ALL" && card.dataset.team !== filter; });
         });
@@ -3230,6 +3895,27 @@
         initializeWithdrawalHistory();
         initializeRetentionCurve();
         initializeSchoolAgeChart();
+
+        // Keep every score visible, even on a narrow phone or when one team is selected.
+        const scoreMatrix = document.getElementById("score-matrix");
+        const scoreRows = ["overall", ...metricKeys];
+        const rankOf = t => Number.isFinite(t.overall) ? 1 + data.teams.filter(o => o.overall > t.overall).length : null;
+        const matrixCell = (t, key) => {
+          const value = key === "overall" ? t.overall : t.metrics[key];
+          const rank = rankOf(t);
+          const inspect = `type="button" data-inspect="${key}" data-id="${t.id}" aria-haspopup="dialog" aria-label="${t.id}チーム ${key === 'overall' ? 'OVERALL' : data.metricLabels[key]} ${Number.isFinite(value) ? value + '点' : '対象外・未集計'}の内訳"`;
+          if (!Number.isFinite(value)) return `<td data-column="${t.id}"><button ${inspect} class="na">—</button></td>`;
+          const color = value >= 60 ? "#ff897e" : "#72c4ff";
+          const intensity = Math.round(Math.min(1, Math.abs(value - 60) / 25) * 100);
+          const rankText = key === "overall" ? `<small>${rank}位</small>` : "";
+          return `<td data-column="${t.id}"><button ${inspect} class="rating" style="--shade:${color};--amount:${intensity}%">${value}${rankText}</button></td>`;
+        };
+        scoreMatrix.innerHTML = `<thead><tr><th scope="col">チーム</th>${data.teams.map(t => `
+          <th scope="col" data-column="${t.id}"><button type="button" data-pick="${t.id}" aria-label="${t.id}チームを表示"
+            style="--team:var(--team-${t.id.toLowerCase()})">${t.id}<span> TEAM</span></button></th>`).join("")}</tr></thead>
+          <tbody>${scoreRows.map(key => `<tr><th scope="row">${key === "overall" ? "OVERALL" : escapeHtml(data.metricLabels[key])}</th>
+          ${data.teams.map(t => matrixCell(t, key)).join("")}</tr>`).join("")}</tbody>`;
+        markTeam();
 
         const tableHeaders = metricKeys.map((key) => `<th scope="col">${data.metricLabels[key]}</th>`).join("");
         const tableRows = data.teams.map((team) => `<tr><td>${team.id} TEAM</td>${metricKeys.map((key) => `<td><span class="heat-pill" style="background:${heatColor(team.metrics[key])}">${displayScore(team.metrics[key])}</span></td>`).join("")}<td><span class="heat-pill" style="background:${heatColor(team.overall)}">${displayScore(team.overall)}</span></td></tr>`).join("");
@@ -3279,14 +3965,10 @@
         const byId = Object.fromEntries(teams.map(team => [team.id, team]));
         const teamName = id => `${id} TEAM`;
         const teamColor = id => `var(--team-${String(id).toLowerCase()})`;
-        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const esc = value => String(value).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[ch]);
         const num = (value, digits = 0) => Number(value).toLocaleString("ja-JP", { minimumFractionDigits: digits, maximumFractionDigits: digits });
         const signed = (value, digits = 0) => `${value > 0 ? "+" : value < 0 ? "−" : "±"}${num(Math.abs(value), digits)}`;
-        const store = {
-          get(key) { try { return JSON.parse(window.localStorage.getItem(key)); } catch { return null; } },
-          set(key, value) { try { window.localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage unavailable */ } }
-        };
+        const store = viewerPreferences;
 
         // Savant percentile scale: blue-deep (35) → neutral (60) → red-deep (85), same stops as .metric-track.
         const stops = [[35, [36, 91, 134]], [60, [217, 225, 232]], [85, [168, 47, 43]]];
@@ -3312,7 +3994,6 @@
           if (!prev || !Number.isFinite(prev.overall)) return null;
           return 1 + comparison.teams.filter(team => Number.isFinite(team.overall) && team.overall > prev.overall).length;
         };
-        const leaderOf = key => [...teams].filter(team => Number.isFinite(team.metrics?.[key])).sort((a, b) => b.metrics[key] - a.metrics[key]);
 
         const rawValue = (team, key) => {
           const bench = team.benchmark || {};
@@ -3320,7 +4001,7 @@
           if (key === "retention" && Number.isFinite(bench.retention12mRate)) return `12か月継続率 ${num(bench.retention12mRate, 1)}%`;
           if (key === "admission" && Number.isFinite(bench.admissionRate)) return `体験→入会率 ${num(bench.admissionRate, 1)}%`;
           if (key === "event" && Number.isFinite(bench.eventRate)) return `平均参加率 ${num(bench.eventRate, 1)}%`;
-          if (key === "growth" && Number.isFinite(ev.growth?.top30Children)) return `大会上位30% ${num(ev.growth.top30Children, 0)}人`;
+          if (key === "growth" && ev.growth?.status === "算出済" && Number.isFinite(ev.growth?.top30Children)) return `大会上位30% ${num(ev.growth.top30Children, 0)}人`;
           if (key === "family" && Number.isFinite(bench.referralPoints)) return `紹介 ${num(bench.referralPoints, 0)}pt・${num(bench.referralRate, 2)}%`;
           if (key === "overall") return `会員 ${num(team.members, 0)}名${team.status && team.status !== '算出済' ? `・${team.status}` : ''}`;
           return "";
@@ -3341,13 +4022,8 @@
         visit.seen = { asOf: data.asOf, scoreVersion: data.scoreVersion, overall: Object.fromEntries(teams.map(team => [team.id, team.overall])) };
         store.set("savant-visit", visit);
 
-        /* Figures show their final value immediately, including on first load. */
-        const countUp = (el, to, { digits = 0, prefix = "" } = {}) => {
-          if (!el || !Number.isFinite(to)) return;
-          el.textContent = prefix + num(to, digits);
-        };
-
-        /* ---------- Overall standings race ---------- */
+        // Display the current score and the gap to the next position without naming an opponent.
+        const { preview: standingFor } = buildStandings(data);
         const raceEl = document.getElementById("bt-race");
         const renderRace = () => {
           raceEl.innerHTML = standings.map(team => {
@@ -3361,76 +4037,39 @@
                 : prevRank < rank ? `<span class="bt-move down">▼${rank - prevRank}</span>`
                 : `<span class="bt-move">前回同順位</span>`;
             }
-            const above = standings.filter(other => other.overall > team.overall).sort((a, b) => a.overall - b.overall)[0];
-            const below = standings.filter(other => other.overall < team.overall).sort((a, b) => b.overall - a.overall)[0];
-            const tied = standings.filter(other => other.id !== team.id && other.overall === team.overall);
-            const gapText = tied.length ? `${tied.map(other => teamName(other.id)).join("・")}と<b>同点</b>`
-              : above ? `${rankOf(above.id)}位 ${teamName(above.id)}との差 <b>${num(above.overall - team.overall)}点</b>${below ? `　／　下位 ${teamName(below.id)}との差 <b>${num(team.overall - below.overall)}点</b>` : ""}`
-              : below ? `2位 ${teamName(below.id)}との差 <b>${num(team.overall - below.overall)}点</b>` : "";
+            const { gap, note } = standingFor(team);
+            const gapText = gap === "—" ? esc(note) : `直上との差 <b>${esc(gap)}</b>`;
             const mine = team.id === myTeam;
             return `<div class="bt-lane${mine ? " is-mine" : ""}" data-rank="${rank}" style="--bt-c:${teamColor(team.id)};--bt-s:${savantColor(team.overall)}">
               <div class="bt-rank">${rank}<small>${rank === 1 ? "1ST" : rank === 2 ? "2ND" : rank === 3 ? "3RD" : `${rank}TH`}</small></div>
               <div class="bt-lane-body">
                 <div class="bt-lane-name"><span class="bt-dot"></span>${esc(teamName(team.id))}${mine ? `<span class="bt-mine-tag">所属</span>` : ""}${move}${team.status && team.status !== '算出済' ? `<span class="bt-move">${esc(team.status)}</span>` : ''}</div>
-                <div class="bt-track" role="img" aria-label="${esc(teamName(team.id))} 総合${num(team.overall)}点"><div class="bt-bar" data-score="${team.overall}"><span class="bt-runner" style="color:${savantInk(team.overall)}">${num(team.overall)}</span></div></div>
-                <div class="bt-gap">${gapText}${team.chase?.closed > 0 ? `　／　前回より <b>${team.chase.closed}点接近</b>` : ""}</div>
+                <div class="bt-track" role="img" aria-label="${esc(teamName(team.id))} 総合${num(team.overall)}点"><div class="bt-bar" style="width:${team.overall}%"><span class="bt-runner" style="color:${savantInk(team.overall)}">${num(team.overall)}</span></div></div>
+                <div class="bt-gap">${gapText}</div>
               </div>
-              <div class="bt-score"><strong data-count="${team.overall}">${num(team.overall)}</strong><span>OVERALL</span>${overallDelta === null ? "" : `<small class="${overallDelta > 0 ? "up" : overallDelta < 0 ? "down" : ""}">前回比 ${overallDelta === 0 ? "±0" : signed(overallDelta)}</small>`}</div>
+              <div class="bt-score"><strong>${num(team.overall)}</strong><span>OVERALL</span>${overallDelta === null ? "" : `<small class="${overallDelta > 0 ? "up" : overallDelta < 0 ? "down" : ""}">前回比 ${overallDelta === 0 ? "±0" : signed(overallDelta)}</small>`}</div>
             </div>`;
           }).join("");
         };
-        const playRace = () => {
-          const bars = [...raceEl.querySelectorAll(".bt-bar")];
-          const scores = [...raceEl.querySelectorAll("[data-count]")];
-          bars.forEach(bar => { bar.style.transition = "none"; bar.style.width = "0%"; });
-          scores.forEach(el => countUp(el, Number(el.dataset.count)));
-          void raceEl.offsetWidth;
-          requestAnimationFrame(() => {
-            bars.forEach((bar, index) => {
-              bar.style.transition = reduceMotion ? "none" : `width 1.6s cubic-bezier(.2,.75,.15,1) ${index * 120}ms`;
-              bar.style.width = `${bar.dataset.score}%`;
-            });
-            scores.forEach(el => countUp(el, Number(el.dataset.count), { duration: 1600 }));
-          });
-        };
-
         /* ---------- My team mission ---------- */
         const missionEl = document.getElementById("bt-mission");
         const missionBody = document.getElementById("bt-mission-body");
-        const metricEdge = (mine, rival) => metricKeys
-          .filter(key => Number.isFinite(mine.metrics?.[key]) && Number.isFinite(rival.metrics?.[key]))
-          .map(key => ({ key, diff: mine.metrics[key] - rival.metrics[key], impact: (mine.metrics[key] - rival.metrics[key]) * (weights[key] || 0) / 100 }));
         const renderMission = () => {
           missionEl.style.setProperty("--bt-c", myTeam ? teamColor(myTeam) : "transparent");
           if (!myTeam) {
-            missionBody.innerHTML = `<p class="bt-mission-empty">上の <b>所属チーム</b> を選択すると、上位チームとの差と、総合点への影響が大きい指標を表示します。選択内容はこの端末にのみ保存されます。</p>`;
+            missionBody.innerHTML = '<p class="bt-mission-empty">所属チームを選ぶと、この端末で次回からそのチームの実績を開きます。</p>';
             return;
           }
           const mine = byId[myTeam];
-          const rank = rankOf(myTeam);
-          const above = standings.filter(team => team.overall > mine.overall).sort((a, b) => a.overall - b.overall)[0];
-          const below = standings.filter(team => team.overall < mine.overall).sort((a, b) => b.overall - a.overall)[0];
-          const rival = above || below;
-          let lead = "";
-          let items = [];
-          if (rival) {
-            const edges = metricEdge(mine, rival);
-            const gap = Math.abs(mine.overall - rival.overall);
-            if (above) {
-              lead = `<p>${rank - 1}位 <b>${esc(teamName(above.id))}</b> との差は <b>${num(gap)}点</b>。総合点への影響が大きい指標から順に示します。</p>`;
-              items = edges.filter(edge => edge.diff < 0).sort((a, b) => a.impact - b.impact).slice(0, 3)
-                .map(edge => ({ score: mine.metrics[edge.key], html: `<b>${esc(labels[edge.key])}</b> で ${num(-edge.diff)}点差（配点${weights[edge.key]}％ → 総合で約${num(-edge.impact)}点分）` }));
-            } else {
-              lead = `<p><b>現在首位。</b>2位 <b>${esc(teamName(below.id))}</b> との差は <b>${num(gap)}点</b>。2位が上回っている指標を示します。</p>`;
-              items = edges.filter(edge => edge.diff < 0).sort((a, b) => a.impact - b.impact).slice(0, 3)
-                .map(edge => ({ score: mine.metrics[edge.key], html: `<b>${esc(labels[edge.key])}</b> は ${esc(teamName(below.id))} が ${num(-edge.diff)}点上（総合で約${num(-edge.impact)}点分）` }));
-            }
-            const strong = edges.filter(edge => edge.diff > 0).sort((a, b) => b.impact - a.impact)[0];
-            if (strong) items.push({ score: mine.metrics[strong.key], html: `優位な指標：<b>${esc(labels[strong.key])}</b>（${esc(teamName(rival.id))}より ${num(strong.diff)}点上・総合で約${num(strong.impact)}点分）` });
-            if (above && below) items.push({ score: mine.overall, html: `下位 ${esc(teamName(below.id))} との差 <b>${num(mine.overall - below.overall)}点</b>` });
-          }
-          missionBody.innerHTML = `<div class="bt-mission-big"><strong>${rank}<small style="font-size:20px">位</small></strong><span>${esc(teamName(myTeam))}・総合 ${num(mine.overall)}点</span></div>${lead}
-            <ul class="bt-mission-list">${items.map(item => `<li style="--bt-s:${savantColor(item.score)}"><i style="color:${savantInk(item.score)}">${num(item.score)}</i><span>${item.html}</span></li>`).join("")}</ul>`;
+          const items = metricKeys.map(key => {
+            const score = mine.metrics?.[key];
+            const color = Number.isFinite(score) ? savantColor(score) : "#51677b";
+            const ink = Number.isFinite(score) ? savantInk(score) : "white";
+            return `<li style="--bt-s:${color}"><i style="color:${ink}">${Number.isFinite(score) ? num(score) : "—"}</i>
+              <span>${esc(labels[key])}　${esc(rawValue(mine, key) || "対象外・未集計")}</span></li>`;
+          });
+          missionBody.innerHTML = `<div class="bt-mission-big"><strong>${rankOf(myTeam)}<small>位</small></strong>
+            <span>${esc(teamName(myTeam))}・総合 ${num(mine.overall)}点</span></div><ul class="bt-mission-list">${items.join("")}</ul>`;
         };
 
         /* ---------- Category leaders ---------- */
@@ -3442,73 +4081,24 @@
             if (!order.length) return "";
             const top = value(order[0]);
             const champs = order.filter(team => value(team) === top);
-            const next = order.find(team => value(team) < top);
-            const gap = next ? top - value(next) : null;
-            const tag = champs.length > 1 ? `<span class="bt-hot">同点首位</span>` : gap !== null && gap <= 5 ? `<span class="bt-hot">僅差</span>` : gap !== null && gap >= 20 ? `<span class="bt-safe">大差</span>` : "";
+            const tag = champs.length > 1 ? `<span class="bt-hot">同点首位</span>` : "";
             return `<div class="bt-title" style="--bt-s:${savantColor(top)}">
               <div class="bt-bubble" style="color:${savantInk(top)}">${num(top)}</div>
               <div><div class="bt-title-label">${esc(cat.label)}</div>
                 <div class="bt-title-team">${champs.map(team => `<span class="bt-dot" style="--bt-c:${teamColor(team.id)}"></span>${esc(teamName(team.id))}`).join(" ")}</div>
                 <div class="bt-title-raw">${champs.map(team => esc(rawValue(team, cat.key))).join(" ／ ")}</div>
-                <div class="bt-title-gap">${next ? `2位 ${esc(teamName(next.id))}（${num(value(next))}）と ${num(gap)}点差` : "全チーム同点"}</div>
+                <div class="bt-title-gap">集計対象 ${order.length}チーム</div>
               </div>${tag}</div>`;
           }).join("");
         };
 
-        /* ---------- Head to head ---------- */
-        const leftSel = document.getElementById("bt-vs-left");
-        const rightSel = document.getElementById("bt-vs-right");
-        const options = teamIds.map(id => `<option value="${esc(id)}">${esc(teamName(id))}</option>`).join("");
-        leftSel.innerHTML = options;
-        rightSel.innerHTML = options;
-        const defaultPair = () => {
-          if (myTeam) {
-            const mine = byId[myTeam];
-            const rival = standings.filter(team => team.overall > mine.overall).sort((a, b) => a.overall - b.overall)[0]
-              || standings.filter(team => team.id !== myTeam)[0];
-            return [myTeam, rival.id];
-          }
-          return [standings[0].id, standings[1]?.id || standings[0].id];
-        };
-        const renderVs = () => {
-          if (leftSel.value === rightSel.value) {
-            rightSel.value = teamIds.find(id => id !== leftSel.value) || rightSel.value;
-          }
-          const L = byId[leftSel.value];
-          const R = byId[rightSel.value];
-          leftSel.style.setProperty("--bt-c", teamColor(L.id));
-          rightSel.style.setProperty("--bt-c", teamColor(R.id));
-          let lw = 0;
-          let rw = 0;
-          let compared = 0;
-          const rows = metricKeys.map(key => {
-            const a = L.metrics?.[key];
-            const b = R.metrics?.[key];
-            if (!Number.isFinite(a) || !Number.isFinite(b)) return "";
-            compared += 1;
-            if (a > b) lw += 1; else if (b > a) rw += 1;
-            const total = a + b || 1;
-            return `<div><div class="bt-vs-row-head"><span class="${a > b ? "win" : ""}">${num(a)}${a > b ? " ◀" : ""}</span><b>${esc(labels[key])}<small style="color:var(--muted);font-weight:700"> ・配点${weights[key]}％</small></b><span class="${b > a ? "win" : ""}">${b > a ? "▶ " : ""}${num(b)}</span></div>
-              <div class="bt-tug" role="img" aria-label="${esc(labels[key])} ${esc(teamName(L.id))} ${num(a)}点 対 ${esc(teamName(R.id))} ${num(b)}点"><i style="flex-grow:${a / total};background:${teamColor(L.id)}"></i><i style="flex-grow:${b / total};background:${teamColor(R.id)}"></i></div></div>`;
-          }).join("");
-          const verdict = lw > rw ? `${teamName(L.id)} が優位` : rw > lw ? `${teamName(R.id)} が優位` : "同数";
-          document.getElementById("bt-vs-score").innerHTML = `<div><strong style="color:${teamColor(L.id)}">${lw}</strong><span>${esc(teamName(L.id))}・総合${num(L.overall)}</span></div>
-            <div class="verdict">${esc(verdict)}<br><span>${num(compared - lw - rw)}指標で同点${compared < metricKeys.length ? `・${metricKeys.length - compared}指標は対象実績待ち` : ''}</span></div>
-            <div><strong style="color:${teamColor(R.id)}">${rw}</strong><span>${esc(teamName(R.id))}・総合${num(R.overall)}</span></div>`;
-          document.getElementById("bt-vs-rows").innerHTML = rows;
-        };
-        leftSel.addEventListener("change", renderVs);
-        rightSel.addEventListener("change", renderVs);
-        document.getElementById("bt-vs-swap").addEventListener("click", () => {
-          [leftSel.value, rightSel.value] = [rightSel.value, leftSel.value];
-          renderVs();
-        });
 
         /* ---------- Admission race (bar chart race over fiscal months) ---------- */
         const history = data.admissionHistory;
         const months = history?.months || [];
         const lastIndex = months.reduce((last, _, index) => (teamIds.some(id => Number.isFinite(history.teams?.[id]?.[index])) ? index : last), -1);
         const barsEl = document.getElementById("bt-bars");
+        barsEl.style.setProperty("--rows-height", `${teamIds.length * 54}px`);
         const rangeEl = document.getElementById("bt-month-range");
         const playBtn = document.getElementById("bt-play");
         let monthIndex = Math.max(0, lastIndex);
@@ -3571,15 +4161,16 @@
         /* ---------- Headline ticker ---------- */
         const renderTicker = () => {
           const items = [];
-          const leader = standings[0];
-          const second = standings.find(team => team.overall < leader.overall);
-          items.push(`<b>総合1位 ${esc(teamName(leader.id))}</b> ${num(leader.overall)}点${second ? ` <em>2位 ${esc(teamName(second.id))}と${num(leader.overall - second.overall)}点差</em>` : ""}`);
           if (comparable) {
             standings.forEach(team => {
               const prevRank = prevRankOf(team.id);
               const rank = rankOf(team.id);
               if (prevRank !== null && prevRank !== rank) items.push(`<b>${esc(teamName(team.id))}</b> <span class="${prevRank > rank ? "up" : "down"}">${prevRank}位 → ${rank}位 ${prevRank > rank ? "▲上昇" : "▼下降"}</span>`);
               const prev = prevById[team.id];
+              if (Number.isFinite(prev?.overall) && prev.overall !== team.overall) {
+                const change = team.overall - prev.overall;
+                items.push(`<b>${esc(teamName(team.id))}</b> 総合点は前回より <span class="${change > 0 ? "up" : "down"}">${signed(change)}点</span>`);
+              }
               metricKeys.forEach(key => {
                 const now = team.metrics?.[key];
                 const before = prev?.metrics?.[key];
@@ -3596,20 +4187,6 @@
           for (const { id, count } of newAdmissionItems(data)) {
             items.push(`<b>${esc(teamName(id))}</b> 新規入会 <span class="up">+${num(count)}人</span> <em>年度累計${num(data.admissions.teams[id].cumulative)}人</em>`);
           }
-          if (lastIndex >= 0) {
-            const monthly = teamIds.map(id => ({ id, value: Number(history.teams?.[id]?.[lastIndex]) || 0 })).sort((a, b) => b.value - a.value);
-            if (monthly[0].value > 0) items.push(`<b>${esc(monthLabel(lastIndex))}の入会最多 ${esc(teamName(monthly[0].id))}</b> ${num(monthly[0].value)}人${monthly[1] ? ` <em>2位 ${esc(teamName(monthly[1].id))} ${num(monthly[1].value)}人</em>` : ""}`);
-          }
-          let closest = null;
-          for (let i = 0; i < standings.length - 1; i += 1) {
-            const gap = standings[i].overall - standings[i + 1].overall;
-            if (!closest || gap < closest.gap) closest = { gap, a: standings[i], b: standings[i + 1] };
-          }
-          if (closest) items.push(`<b>最小差</b> ${esc(teamName(closest.a.id))} vs ${esc(teamName(closest.b.id))} <em>${closest.gap === 0 ? "同点" : `${num(closest.gap)}点差`}</em>`);
-          metricKeys.forEach(key => {
-            const order = leaderOf(key);
-            if (order.length > 1 && order[0].metrics[key] - order[1].metrics[key] <= 5 && order[0].metrics[key] !== order[1].metrics[key]) items.push(`<b>${esc(labels[key])}</b> 首位差5点以内 ${esc(teamName(order[0].id))} ${num(order[0].metrics[key])} vs ${esc(teamName(order[1].id))} ${num(order[1].metrics[key])}`);
-          });
           const seen = visit.previousSeen;
           if (seen && seen.asOf !== data.asOf && seen.scoreVersion === data.scoreVersion) {
             const moves = teamIds.filter(id => Number.isFinite(seen.overall?.[id]) && seen.overall[id] !== byId[id].overall)
@@ -3617,70 +4194,32 @@
             items.push(`<b>前回閲覧（${esc(seen.asOf.slice(5).replace("-", "/"))}）から</b> ${moves.length ? moves.join("　") : "<em>総合点は変化なし</em>"}`);
           }
           if (!comparable) items.push(`<em>スコア版・定義の変更により、今日は前回比較を表示していません</em>`);
+          if (!items.length) items.push('<em>前回の公開から順位と指標に変化はありません。</em>');
           const track = document.getElementById("bt-ticker-track");
           const html = items.map(item => `<span class="bt-ticker-item">${item}</span>`).join("");
-          track.innerHTML = `${html}<span aria-hidden="true" style="display:contents">${html}</span>`;
-          track.style.setProperty("--bt-dur", `${Math.max(24, items.length * 6)}s`);
+          track.innerHTML = html;
         };
 
         /* ---------- Wiring ---------- */
         const setMyTeam = id => {
           myTeam = teamIds.includes(id) ? id : null;
-          store.set("savant-my-team", myTeam);
+          myTeamBox.dataset.saved = String(store.set("savant-my-team", myTeam));
           myTeamBox.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String((button.dataset.team || null) === myTeam)));
           renderRace();
-          raceEl.querySelectorAll(".bt-bar").forEach(bar => { bar.style.width = `${bar.dataset.score}%`; });
-          raceEl.querySelectorAll("[data-count]").forEach(el => { el.textContent = num(Number(el.dataset.count)); });
           renderMission();
-          [leftSel.value, rightSel.value] = defaultPair();
-          renderVs();
         };
         myTeamBox.addEventListener("click", event => {
           const button = event.target.closest("button[data-team]");
           if (button) setMyTeam(button.dataset.team);
         });
-        document.getElementById("bt-replay").addEventListener("click", playRace);
 
         renderRace();
         renderMission();
         renderTitles();
-        [leftSel.value, rightSel.value] = defaultPair();
-        renderVs();
         renderAdmit();
         renderTicker();
         myTeamBox.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String((button.dataset.team || null) === myTeam)));
 
-        // Animate when the board actually becomes visible (view switch or scroll).
-        let played = false;
-        const onVisible = () => {
-          if (played) return;
-          played = true;
-          playRace();
-        };
-        const playAdmit = () => { if (lastIndex > 0) startPlay(); };
-        const whenVisible = (el, callback) => {
-          if (!("IntersectionObserver" in window)) { callback(); return; }
-          const observer = new IntersectionObserver(entries => {
-            if (entries.some(entry => entry.isIntersecting)) { observer.disconnect(); callback(); }
-          }, { threshold: 0.35 });
-          observer.observe(el);
-        };
-        whenVisible(raceEl, onVisible);
-        whenVisible(barsEl, playAdmit);
-
-        // Hero KPI count-up (numbers already rendered by the main dashboard script).
-        document.querySelectorAll("#headline-kpis .kpi-value").forEach(el => {
-          const node = [...el.childNodes].find(child => child.nodeType === Node.TEXT_NODE && /\d/.test(child.textContent));
-          if (!node) return;
-          const text = node.textContent.trim();
-          const match = text.match(/^([+−-]?)([\d,]+(?:\.(\d+))?)$/);
-          if (!match) return;
-          const target = Number(match[2].replace(/,/g, ""));
-          const digits = match[3] ? match[3].length : 0;
-          const span = document.createElement("span");
-          node.replaceWith(span);
-          countUp(span, target, { digits, prefix: match[1], duration: 1200 });
-        });
       })();
     </script>
 
@@ -3835,7 +4374,10 @@
             const rate = team.admissions / team.trials * 100;
             const previousRate = team.previousTrials > 0 ? team.previousAdmissions / team.previousTrials * 100 : null;
             // Prefer the published rates and year-over-year delta so this table matches the team profiles exactly.
-            const published = id === 'ALL' ? data.headline : (data.teams || []).find(item => item.id === id)?.benchmark;
+            const combined = data.eTeam?.combinedConversion;
+            const published = id === 'ALL' ? (combined ? {
+              admissionRate: combined.current, admissionPreviousRate: combined.previous, admissionYoYDelta: combined.delta
+            } : data.headline) : (data.teams || []).find(item => item.id === id)?.benchmark;
             const publishedRate = published?.admissionRate;
             const publishedPrevious = published?.admissionPreviousRate;
             const publishedDelta = published?.admissionYoYDelta;
@@ -4043,6 +4585,250 @@
       })();
     </script>
     <script>
+      // Research uses only aggregate fields from the validated staff snapshot.
+      const buildResearch = (data, curve, school, events) => {
+        const catalog = [];
+        const year = data.admissions?.fiscalYear;
+        const datesMatch = source => source?.asOf === data.asOf;
+        const current = source => datesMatch(source) && source.status === 'ok';
+        const sameYear = source => datesMatch(source) && source.fiscalYear === year;
+        const validCount = n => Number.isSafeInteger(n) && n >= 0;
+        const metric = (id, group, title, unit, note, get, digits = 0) => {
+          const rows = data.teams.map(t => {
+            const cell = get(t);
+            const { value, detail = '' } = typeof cell === 'object' && cell ? cell : { value: cell };
+            return { id: t.id, value: Number.isFinite(value) ? value : null, detail };
+          });
+          catalog.push({ id, group, title, unit, note, rows, digits });
+        };
+        const share = (n, total) => validCount(n) && validCount(total) && total > 0 && n <= total
+          ? {value: n / total * 100, detail: `${n} / ${total}人`} : null;
+        const roster = t => {
+          const source = data.memberComposition;
+          const row = source?.teams?.[t.id];
+          return current(source) && row?.members === t.members ? row : null;
+        };
+        const evidence = (t, key) => datesMatch(t.metricEvidence) ? t.metricEvidence[key] : null;
+        const rosterRatio = (id, title, field, keys) => {
+          metric(id, '会員', title, '%', '基準日の運用会員に占める割合', t => {
+            const row = roster(t);
+            const counts = keys.map(k => row?.[field]?.[k]);
+            if (!counts.every(validCount)) return null;
+            return share(counts.reduce((a,b) => a + b, 0), row.members);
+          }, 1);
+        };
+        rosterRatio('newcomers', '入会3か月未満の割合', 'tenure', ['lt3']);
+        rosterRatio('firstYear', '入会1年未満の割合', 'tenure', ['lt3','m3to6','m6to12']);
+        rosterRatio('veterans', '在籍3年以上の割合', 'tenure', ['y3to5','y5plus']);
+        rosterRatio('fiveYears', '在籍5年以上の割合', 'tenure', ['y5plus']);
+        rosterRatio('preschool', '未就学の割合', 'grade', ['preschool','k1','k2','k3']);
+        rosterRatio('lowerGrades', '小学1〜3年相当の割合', 'grade', ['p1','p2','p3']);
+        rosterRatio('upperGrades', '小学4〜6年相当の割合', 'grade', ['p4','p5','p6']);
+        rosterRatio('older', '中学生以上の割合', 'grade', ['j1','j2','j3','h1','h2','h3','adult']);
+        rosterRatio('sixth', '小学6年相当の割合', 'grade', ['p6']);
+        rosterRatio('girls', '女子の割合', 'gender', ['female']);
+        rosterRatio('boys', '男子の割合', 'gender', ['male']);
+        for (const [key, title] of [['meanTenureMonths','平均在籍期間'],['medianTenureMonths','在籍期間の中央値']]) {
+          metric(key, '会員', title, 'か月', '入会日が判明した現会員。休会期間を含む', t => {
+            const row = roster(t)?.summary;
+            return row?.knownTenure > 0 ? {value:row[key], detail:`対象 ${row.knownTenure}人`} : null;
+          }, 1);
+        }
+        metric('memberYears', '会員', '現会員の延べ在籍年数', '年', '在籍月数の合計を年に換算。入会日が判明した会員が対象で、休会期間を含む', t => {
+          const summary = roster(t)?.summary;
+          const months = summary?.tenureMonthsTotal;
+          return summary?.knownTenure > 0 && validCount(months)
+            ? {value:months / 12, detail:`${months.toLocaleString('ja-JP')}か月 / ${summary.knownTenure}人`} : null;
+        }, 1);
+        for (const [key, label] of [['active','在籍中'],['paused','休会中'],['scheduled','当月の退会予定']]) {
+          metric(key, '会員', label, '人', '基準日時点の在籍状態', t => roster(t)?.status?.[key]);
+        }
+
+        const series = Object.fromEntries(data.teams.map(t => [t.id, admissionSeries(data,t.id)]));
+        const conversion = t => sameYear(data.admissionConversion) ? data.admissionConversion.teams?.[t.id] : null;
+        metric('actual', '体験・入会', '年度実入会', '人', '入会日基準。再入会を含む', t => series[t.id]?.at(-1)?.total);
+        metric('thisMonth', '体験・入会', '今月の実入会', '人', '今月初日から基準日までの途中集計', t => series[t.id]?.at(-1)?.count);
+        metric('lastThree', '体験・入会', '直近3か月の実入会', '人', '当年度のうち前月までの3か月間', t => {
+          const months = series[t.id]?.slice(0,-1).slice(-3);
+          return months?.length === 3 ? months.reduce((n, m) => n + m.count, 0) : null;
+        });
+        metric('peak', '体験・入会', '実入会が最も多かった月', '人', '年度内の終了月のみ。同数の場合は最初の月を表示', t => {
+          const months = series[t.id]?.slice(0,-1);
+          if (!months?.length) return null;
+          const peak = months.reduce((a,b) => a.count >= b.count ? a : b);
+          return {value:peak.count, detail:peak.count ? Number(peak.month.slice(-2)) + '月' : ''};
+        });
+        metric('trials', '体験・入会', '年度の体験人数', '人', '今年度に実際に体験した人数', t => conversion(t)?.trials);
+        metric('converted', '体験・入会', '年度の体験からの入会', '人', '今年度に体験し、入会した人数', t => conversion(t)?.admissions);
+        metric('pending', '体験・入会', '体験後、未入会の人数', '人', '今年度の体験者のうち基準日時点で入会に至っていない人数', t => {
+          const c = conversion(t);
+          return validCount(c?.trials) && validCount(c.admissions) && c.trials >= c.admissions ? c.trials - c.admissions : null;
+        });
+        metric('conversion', '体験・入会', '年度の体験→入会率', '%', '入会人数 / 体験人数。体験日を基準に集計', t => {
+          const c = conversion(t), ratio = share(c?.admissions, c?.trials);
+          const rate = t.benchmark?.admissionRate;
+          return ratio && Number.isFinite(rate) && ratio.value.toFixed(1) === rate.toFixed(1) ? {...ratio, value:rate} : null;
+        }, 1);
+        metric('priorRate', '体験・入会', '前年同期の入会率', '%', '前年度の同じ期間に体験した人が対象', t => {
+          const c = conversion(t);
+          const ratio = share(c?.previousAdmissions, c?.previousTrials);
+          const rate = t.benchmark?.admissionPreviousRate;
+          return ratio && Number.isFinite(rate) && ratio.value.toFixed(1) === rate.toFixed(1) ? {...ratio, value:rate} : null;
+        }, 1);
+        metric('trialDiff', '体験・入会', '体験人数の前年同期差', '人', '今年度の体験人数 − 前年同期の体験人数', t => {
+          const c = conversion(t);
+          return c?.previousTrials > 0 && validCount(c.trials) ? {value:c.trials - c.previousTrials, detail:`前年 ${c.previousTrials}人`} : null;
+        });
+
+        // Restrict recent periods to closed months in this fiscal year. Aggregate the
+        // trial and admission counts before dividing to avoid averaging monthly rates.
+        const closedWindow = (source, length) => {
+          if (!sameYear(source) || !Array.isArray(source.months)) return null;
+          const end = source.months.indexOf(data.asOf.slice(0,7));
+          if (end < length) return null;
+          const keys = source.months.slice(end - length, end);
+          return {start:end - length, end, label:keys.map(m => Number(m.slice(5)) + '月').join('・')};
+        };
+        const history = data.admissionConversionHistory;
+        const period = current(history) && history.definition === 'trial-attendance-fiscal-monthly-v1'
+          ? closedWindow(history,3) : null;
+        const recent = t => {
+          if (!period) return null;
+          const row = history.teams?.[t.id];
+          let trials = 0, admissions = 0;
+          for (let i = period.start; i < period.end; i++) {
+            const n = row?.trials?.[i], converted = row?.admissions?.[i];
+            if (!validCount(n) || !validCount(converted) || converted > n) return null;
+            trials += n;
+            admissions += converted;
+          }
+          return {trials, admissions};
+        };
+        const description = period ? `${period.label}に体験した人が対象。今月は含まない` : '当年度の終了月が3か月揃うと表示';
+        metric('recentTrials', '体験・入会', '直近3か月の体験人数', '人', description, t => recent(t)?.trials);
+        metric('recentAdmissions', '体験・入会', '直近3か月の体験からの入会', '人', description, t => recent(t)?.admissions);
+        metric('recentConversion', '体験・入会', '直近3か月の体験→入会率', '%', description, t => {
+          const row = recent(t);
+          return share(row?.admissions,row?.trials);
+        }, 1);
+
+        const family = t => {
+          const f = evidence(t,'family');
+          return sameYear(f) && f.definition === 'referral-volume-rate-v2' ? f : null;
+        };
+        metric('referrals', '紹介・流入', '紹介ポイント', 'pt', '年度内の紹介体験と兄弟姉妹入会の合計', t => family(t)?.points);
+        metric('invited', '紹介・流入', '紹介による体験', '人', '紹介ポイントのうち、紹介体験による加点人数', t => family(t)?.trialPoints);
+        metric('siblings', '紹介・流入', '兄弟姉妹の入会', '人', '紹介ポイントのうち、兄弟姉妹入会による加点人数', t => family(t)?.siblingPoints);
+        metric('siblingMix', '紹介・流入', '紹介に占める兄弟姉妹入会', '%', '兄弟姉妹入会ポイント / 紹介ポイント', t => {
+          const f = family(t);
+          const part = share(f?.siblingPoints, f?.points);
+          return part && {value:part.value, detail:`${f.siblingPoints} / ${f.points}pt`};
+        }, 1);
+        metric('referralRate', '紹介・流入', '紹介率', '%', '年度紹介ポイント / 基準日の会員数', t => {
+          const f = family(t);
+          return f?.members > 0 ? {value:f.rate, detail:`${f.points}pt / ${f.members}人`} : null;
+        }, 2);
+        const source = data.acquisitionHistory;
+        for (const [key, label] of [['flyer','チラシ'],['referral','紹介'],['other','その他']]) {
+          metric('source-' + key, '紹介・流入', '申込のきっかけ・' + label, '%', `${source?.since || ''}以降の回答者が対象。未回答を除く`, t => {
+            const row = current(source) && source.teams?.[t.id];
+            if (![row?.flyer, row?.referral, row?.other].every(validCount)) return null;
+            return share(row[key], row.flyer + row.referral + row.other);
+          }, 1);
+        }
+
+        const addCurve = (prefix, dataset, labels) => {
+          if (!datesMatch(dataset) || !Array.isArray(labels)) return;
+          labels.forEach((label,i) => {
+            const schoolYear = prefix === 'school';
+            const title = (schoolYear ? label : '入会' + label + 'か月後') + 'の継続率';
+            const overall = dataset.overall?.rates?.[i];
+            const min = dataset.minimumSample;
+            const reference = Number.isFinite(overall) && dataset.overall.samples?.[i] >= min ? `全体 ${overall.toFixed(1)}% · ` : '';
+            metric(prefix + label, '定着・進学', title, '%', `${reference}対象${min}人未満の率は非表示`, t => {
+              const team = dataset.teams?.[t.id];
+              const n = team?.samples?.[i];
+              if (!validCount(n)) return null;
+              return {value:n >= min ? team.rates?.[i] : null, detail:`対象 ${n}人`};
+            }, 1);
+          });
+        };
+        addCurve('month', curve, curve?.months);
+        addCurve('school', school, school?.milestones);
+        const exits = data.withdrawalHistory;
+        for (const [length,label] of [[1,'前月'],[3,'直近3か月']]) {
+          const range = exits?.definition === 'member-retirement-explicit-stop-detected-v1' ? closedWindow(exits,length) : null;
+          const note = range ? `${range.label}に集計された退会。退会月不明と今月の予定を除く` : `当年度の終了月が${length}か月揃うと表示`;
+          metric('exits' + length, '定着・進学', label + 'の退会人数', '人', note, t => {
+            if (!range) return null;
+            const months = exits.teams?.[t.id]?.months;
+            let count = 0;
+            for (let i = range.start; i < range.end; i++) {
+              const row = months?.[i];
+              if (row?.month !== exits.months[i] || !validCount(row.count)) return null;
+              count += row.count;
+            }
+            return count;
+          });
+        }
+        const growth = t => {
+          const row = evidence(t,'growth');
+          return row?.status === '算出済' ? row : null;
+        };
+        metric('topChildren', '大会', '上位30%に入った子ども', '人', '対象大会の上位30%に入った実人数', t => growth(t)?.top30Children);
+        for (const [field, title] of [['top10','上位10%'],['top10to20','上位10〜20%'],['top20to30','上位20〜30%']]) {
+          metric(field, '大会', title + 'の件数', '件', '集計済み大会の順位データ。複数種目の実績を含む', t => growth(t)?.[field]);
+        }
+        const placements = t => {
+          const g = growth(t);
+          return [g?.top10,g?.top10to20,g?.top20to30].every(validCount) ? g.top10 + g.top10to20 + g.top20to30 : null;
+        };
+        metric('placements','大会','上位30%の延べ件数','件','上位3区分の件数を合計',placements);
+        metric('perChild','大会','上位30%の子ども1人あたりの件数','件','上位30%の延べ件数 / その実人数', t => {
+          const count = placements(t), n = growth(t)?.top30Children;
+          return n > 0 && validCount(count) ? {value:count / n, detail:`${count}件 / ${n}人`} : null;
+        }, 2);
+        metric('topShare','大会','上位30%のうち上位10%の割合','%','上位10%の件数 / 上位30%の延べ件数', t => {
+          const count = placements(t), n = growth(t)?.top10;
+          return count > 0 && validCount(n) ? {value:n / count * 100, detail:`${n} / ${count}件`} : null;
+        }, 1);
+        metric('weightedPoints','大会','大会の加重点','点','上位10%は3点、次の10%は2点、次の10%は1点',t => growth(t)?.weightedPoints);
+
+        const held = datesMatch(events) && Array.isArray(events.events)
+          ? events.events.filter(e => e.startDate <= data.asOf && (e.endDate || e.startDate) <= data.asOf) : [];
+        const eligible = (e,t) => e.teams?.[t.id]?.eligible !== false && Number.isFinite(e.teams?.[t.id]?.rate)
+          && (t.id !== 'D' || e.startDate >= (data.quality?.dEvaluationStart || '2025-04-01'));
+        const completed = t => held.filter(e => eligible(e,t));
+        metric('eventAvg','イベント','平均参加率','%','開催済みの評価対象イベントのみ',t => {
+          const n = completed(t).length;
+          return n ? {value:t.benchmark?.eventRate,detail:`対象 ${n}回`} : null;
+        },1);
+        metric('repeat','イベント','継続参加率','%','イベント参加者のうち2回以上参加した人の割合',
+          t => completed(t).length ? t.benchmark?.repeatRate : null, 1);
+        metric('eventTotal','イベント','イベントの延べ参加人数','人','開催済みの評価対象回の合計。複数回の参加を含む', t => {
+          const counts = completed(t).map(e => e.teams[t.id].participants);
+          return counts.length && counts.every(validCount)
+            ? {value:counts.reduce((a,b) => a + b,0), detail:`対象 ${counts.length}回`} : null;
+        });
+        metric('eventPeak','イベント','参加率が最も高かった回','%','開催済みの評価対象イベント。最高参加率の回を表示',t => {
+          const rows = completed(t).sort((a,b) => b.teams[t.id].rate - a.teams[t.id].rate);
+          const e = rows[0];
+          return e ? {value:e.teams[t.id].rate, detail:e.shortName} : null;
+        },1);
+        metric('aboveTotal','イベント','全体参加率を上回った回数','回','各開催回の全体参加率と比較。同率を除く', t => {
+          const list = completed(t).filter(e => Number.isFinite(e.total?.rate));
+          return list.length ? {value:list.filter(e => e.teams[t.id].rate > e.total.rate).length, detail:`対象 ${list.length}回`} : null;
+        });
+        for (const e of held) {
+          metric('event-' + e.startDate, 'イベント', e.shortName + 'の参加率', '%', `${e.startDate} 開催 · 参加人数 / 開催時会員数`, t => {
+            const row = e.teams?.[t.id];
+            return eligible(e,t) && row.members > 0 ? {value:row.rate, detail:`${row.participants} / ${row.members}人`} : null;
+          }, 1);
+        }
+        return catalog;
+      };
+    </script>
+    <script>
       (() => {
         const data = window.PROSPECT_SAVANT_DATA || {};
         const main = document.getElementById('dashboard-main');
@@ -4053,6 +4839,7 @@
         const groups = {
           overview: [guide, document.getElementById('movement-section'), profiles, comparison],
           standings: [document.getElementById('standings-section')],
+          research: [document.getElementById('research-section')],
           composition: [document.getElementById('composition-section')],
           admissions: [document.getElementById('admission-history-section'), document.getElementById('acquisition-section')],
           retention: [document.getElementById('withdrawal-section'), document.getElementById('retention-section'), document.getElementById('school-age-section')],
@@ -4063,6 +4850,7 @@
         const icons = {
           overview: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
           standings: '<path d="M4 20V11M10 20V5M16 20v-7M22 20H2"/>',
+          research: '<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 12v-2m3 2V6m3 6V9"/>',
           composition: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/>',
           admissions: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
           retention: '<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/>',
@@ -4071,18 +4859,136 @@
           all: '<path d="M4 6h16M4 12h16M4 18h16"/>'
         };
         const icon = key => `<span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${icons[key] || ''}</svg></span>`;
+        const researchItems = buildResearch(data, window.PROSPECT_RETENTION_CURVE,
+          window.PROSPECT_SCHOOL_AGE_RETENTION, window.PROSPECT_EVENT_HISTORY);
+        const itemById = new Map(researchItems.map(item => [item.id, item]));
+        const researchGrid = document.getElementById('research-grid');
+        const researchSearch = document.getElementById('research-search');
+        const researchGroups = document.getElementById('research-groups');
+        const researchStatus = document.getElementById('research-status');
+        const selectedTeam = document.getElementById('dashboard-team');
+        const byGroup = ['注目', ...new Set(researchItems.map(item => item.group)), '保存済み', 'すべて'];
+        const favoritesKey = 'savant-metrics-v1';
+        const saved = viewerPreferences.get(favoritesKey);
+        const favorites = new Set(Array.isArray(saved) ? saved.filter(id => itemById.has(id)) : []);
+        const featured = ['topChildren','medianTenureMonths','school小6→中1','invited','source-flyer','repeat',
+          'perChild','siblingMix','memberYears','recentConversion','month24','eventTotal'];
+        const highlights = document.getElementById('highlights-list');
+        let group = '注目';
+        let inspected = null;
+        const safe = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+        const displayValue = (item, row) => row.value === null ? '—' :
+          row.value.toLocaleString('ja-JP', {minimumFractionDigits:item.digits, maximumFractionDigits:item.digits}) + item.unit;
+        const color = id => `var(--team-${id.toLowerCase()})`;
+        const showHighlights = () => {
+          const id = selectedTeam.value;
+          const list = [...new Set([...(id === 'ALL' ? [] : favorites), ...featured])].map(key => itemById.get(key)).filter(Boolean);
+          const rowFor = (item, team) => item.rows.find(r => r.id === team && r.value !== null);
+          const cards = id === 'ALL' ? data.teams.map((t,i) => {
+            const item = list[i] && rowFor(list[i],t.id) ? list[i] : list.find(entry => rowFor(entry,t.id));
+            return item && [item, rowFor(item,t.id)];
+          }).filter(Boolean) : list.filter(item => rowFor(item,id)).slice(0,4).map(item => [item,rowFor(item,id)]);
+          highlights.closest('section').hidden = !cards.length;
+          highlights.style.setProperty('--cards', cards.length);
+          highlights.innerHTML = cards.map(([item,row]) => `<button type="button" data-study="${safe(item.id)}" style="--team:${color(row.id)}">
+            <span><i></i>${row.id}チーム <b aria-hidden="true">↗</b></span>
+            <strong>${displayValue(item,row)}</strong>
+            <span>${safe(item.title)}</span>
+            ${row.detail ? `<small>${safe(row.detail)}</small>` : ''}
+          </button>`).join('');
+        };
+        document.getElementById('all-research').textContent = `${researchItems.length}項目を見る →`;
+        const saveIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></svg>';
+        const researchCard = item => {
+          const min = Math.min(0, ...item.rows.map(row => row.value ?? 0));
+          const max = Math.max(item.unit === '%' ? 100 : 0, ...item.rows.map(row => row.value ?? 0));
+          const span = max - min || 1;
+          const marker = -min / span * 100;
+          const chosen = favorites.has(item.id);
+          const rows = item.rows.map(row => {
+            const x = row.value === null ? marker : (row.value - min) / span * 100;
+            return `<div class="research-row${row.id === selectedTeam.value ? ' picked' : ''}" style="--team:${color(row.id)}">
+              <span class="team-letter">${row.id}</span>
+              <span class="stat-rail" aria-hidden="true" style="--zero:${marker}%">
+                ${row.value !== null ? `<i style="left:${Math.min(x,marker)}%;width:${Math.abs(x-marker)}%"></i>` : ''}
+              </span>
+              <span class="stat-reading"><b>${displayValue(item,row)}</b>${row.detail ? `<small>${safe(row.detail)}</small>` : ''}</span>
+            </div>`;
+          }).join('');
+          return `<article class="research-card" data-metric="${safe(item.id)}">
+            <div class="research-head">
+              <h3>${safe(item.title)}</h3>
+              <button type="button" data-bookmark="${safe(item.id)}" aria-label="${safe(item.title)}を保存" aria-pressed="${chosen}" title="この端末に保存">${saveIcon}</button>
+            </div>
+            <p>${safe(item.note)}</p>
+            ${rows}
+          </article>`;
+        };
+        researchGroups.innerHTML = byGroup.map(g => `<button type="button" data-group="${g}">${g}</button>`).join('');
+        const showResearch = () => {
+          const terms = researchSearch.value.trim().split(/\s+/).map(normalize);
+          const querying = Boolean(terms[0]);
+          const list = inspected ? [itemById.get(inspected)] : querying ?
+            researchItems.filter(item => terms.every(t => normalize([item.group,item.title,item.note].join(' ')).includes(t)))
+            : group === '注目' ? featured.map(id => itemById.get(id)).filter(Boolean)
+            : researchItems.filter(item => group === 'すべて' || item.group === group || (group === '保存済み' && favorites.has(item.id)));
+          for (const button of researchGroups.children) {
+            button.setAttribute('aria-pressed', String(!inspected && !querying && group === button.dataset.group));
+          }
+          document.getElementById('research-count').textContent = `${list.length} / ${researchItems.length} 項目${inspected ? ' · ' + list[0].group : ''}`;
+          const empty = !querying && group === '保存済み' ? '各項目の右上にあるしおりを押すと、ここから開けます。' : '該当する項目がありません。別の言葉で検索してください。';
+          researchGrid.innerHTML = list.map(researchCard).join('') || `<p class="research-empty">${empty}</p>`;
+        };
+        const inspectMetric = id => {
+          if (!itemById.has(id)) return;
+          researchSearch.value = '';
+          inspected = id;
+          showResearch();
+        };
+        researchGroups.addEventListener('click', event => {
+          const button = event.target.closest('[data-group]');
+          if (!button) return;
+          group = button.dataset.group;
+          researchSearch.value = '';
+          inspected = null;
+          showResearch();
+        });
+        researchSearch.addEventListener('input', () => { inspected = null; showResearch(); });
+        highlights.addEventListener('click', event => {
+          const button = event.target.closest('[data-study]');
+          if (button) { goTo('research'); inspectMetric(button.dataset.study); }
+        });
+        document.getElementById('all-research').addEventListener('click', () => {
+          researchGroups.querySelector('[data-group="すべて"]').click();
+        });
+        researchGrid.addEventListener('click', event => {
+          const button = event.target.closest('[data-bookmark]');
+          if (!button) return;
+          const id = button.dataset.bookmark;
+          if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
+          const persisted = viewerPreferences.set(favoritesKey, [...favorites]);
+          button.setAttribute('aria-pressed', String(favorites.has(id)));
+          researchStatus.textContent = persisted ? '' : 'この環境では端末に保存できないため、開いている間だけ反映します。';
+          if (!inspected && !researchSearch.value && group === '保存済み') {
+            const n = [...researchGrid.children].indexOf(button.closest('article'));
+            showResearch();
+            const next = researchGrid.children[Math.min(n,researchGrid.children.length-1)]?.querySelector('button');
+            (next || researchGroups.querySelector('[aria-pressed="true"]')).focus({preventScroll:true});
+          }
+          showHighlights();
+        });
+        selectedTeam.addEventListener('change', () => { showHighlights(); showResearch(); });
         // What staff want to know, in their words; the order matches the tab order.
         const views = [
-          { key: 'overview', label: 'チーム概要', question: '各チームの強みと課題は？', description: 'A〜Eの5指標と総合点、強み・課題を一覧で確認できます。' },
-          { key: 'standings', label: 'チーム順位', question: 'いま何位？ 上位との差は？', description: '総合順位、部門別首位、チーム間比較、年度入会推移を確認できます。所属チームを選択すると、上位との差と重点指標を表示します。' },
-          { key: 'composition', label: '会員構成', question: '学年・在籍期間・男女比は？', description: '会員の学年・在籍期間・男女比などを全体と各チームで確認し、構成の違いを比較できます。' },
-          { key: 'admissions', label: '実入会の推移', question: '毎月何人が入会している？', description: '月ごとの実入会人数と累計、チラシ・紹介などクラブを知ったきっかけを確認できます。' },
-          { key: 'retention', label: '定着・継続', question: '入会後どれくらい続いている？', description: '退会の推移、入会後の定着、進級・進学の節目の継続率を確認できます。' },
-          { key: 'events', label: 'イベント', question: 'イベントへの参加率は？', description: '開催回を選んで参加状況を比較。推移の点からも詳細に切り替えられます。' },
-          { key: 'reference', label: '指標・データ', question: 'スコアはどう計算している？', description: 'スコアの定義・配点と、集計できているデータの範囲を確認できます。' }
+          { key: 'overview', label: 'チーム概要', question: '各チームの強みと課題は？' },
+          { key: 'standings', label: 'チーム順位', question: 'いま何位？ 上位との差は？' },
+          { key: 'research', label: 'チーム研究', question: '数字で見るチームの特徴は？' },
+          { key: 'composition', label: '会員構成', question: '学年・在籍期間・男女比は？' },
+          { key: 'admissions', label: '実入会の推移', question: '毎月何人が入会している？' },
+          { key: 'retention', label: '定着・継続', question: '入会後どれくらい続いている？' },
+          { key: 'events', label: 'イベント', question: 'イベントへの参加率は？' },
+          { key: 'reference', label: '指標・データ', question: 'スコアはどう計算している？' }
         ];
-        const descriptions = Object.fromEntries(views.map(view => [view.key, view.description]));
-        descriptions.all = 'すべての分析を続けて表示しています。上のメニューで目的別に絞り込めます。';
         const labelOf = key => (views.find(view => view.key === key) || { label: 'すべて' }).label;
 
         // One key number per analysis so the menu also works as a daily summary.
@@ -4103,6 +5009,7 @@
             if (rates.length) out.retention = `12か月継続率 ${Math.min(...rates).toFixed(1)}〜${Math.max(...rates).toFixed(1)}%`;
             if (Number.isFinite(data.headline?.latestEventParticipants)) out.events = `直近イベント 実参加${n(data.headline.latestEventParticipants)}名`;
             const weights = (data.weights || []).length;
+            out.research = `${researchItems.length}項目を調べる`;
             if (weights) out.reference = `${weights}指標の配点と集計範囲`;
           } catch { /* facts are optional */ }
           return out;
@@ -4117,15 +5024,62 @@
           </button>`).join('');
 
         // Reorder existing nodes, preserving their data, listeners, and unavailable-data states.
-        [...groups.overview, ...groups.standings, ...groups.composition, ...groups.admissions, ...groups.retention, ...groups.events, ...groups.reference].forEach(section => main.append(section));
+        [...groups.overview, ...groups.standings, ...groups.research, ...groups.composition, ...groups.admissions, ...groups.retention, ...groups.events, ...groups.reference].forEach(section => main.append(section));
         const pager = document.getElementById('view-pager');
         main.append(pager);
 
         const controls = document.querySelector('.view-controls');
         const analysisPicker = document.getElementById('nav-more');
+        const picker = document.getElementById('dashboard-team');
+        const switcher = document.getElementById('team-switch');
+        const title = document.getElementById('workspace-title');
+        const pin = document.getElementById('pin-team');
+        const message = document.getElementById('pin-message');
+        const storedKey = 'savant-my-team';
+        const ids = (data.teams || []).map(team => team.id);
+        let pinned = viewerPreferences.get(storedKey);
+        let activeView = 'overview';
         for (const button of controls.querySelectorAll('[data-view]')) {
           analysisPicker.add(new Option(button.textContent, button.dataset.view));
+          button.insertAdjacentHTML('afterbegin', icon(button.dataset.view));
         }
+        for (const id of ids) picker.add(new Option(`${id}チーム`, id));
+        switcher.innerHTML = ['ALL', ...ids].map(id => `<button type="button" data-pick="${id}" aria-label="${id === 'ALL' ? '全チーム' : id + 'チーム'}">${id === 'ALL' ? '全体' : id}</button>`).join('');
+
+        switcher.querySelector('[data-pick="ALL"]').setAttribute('aria-pressed','true');
+        const updateHeading = () => {
+          const team = picker.value;
+          const overview = activeView === 'overview' || activeView === 'all';
+          const showPicker = !['reference','standings'].includes(activeView);
+          document.body.dataset.view = activeView;
+          title.textContent = overview && team !== 'ALL' ? team + 'チーム' : labelOf(activeView);
+          document.getElementById('results-title').textContent = (team === 'ALL' ? '全チーム' : team + 'チーム') + 'の実績';
+          document.title = title.textContent + '｜Prospect Savant';
+          document.querySelector('.team-picker').hidden = switcher.hidden = !showPicker;
+          document.getElementById('chosen-icon').innerHTML = icon(activeView);
+          pin.hidden = !overview || team === 'ALL';
+          pin.setAttribute('aria-pressed', String(pinned === team));
+          pin.querySelector('span').textContent = pinned === team ? '自チームを解除' : '自チームに設定';
+          message.textContent = '';
+        };
+        let fromPin = false;
+        document.getElementById('bt-myteam').addEventListener('click', event => {
+          if (fromPin || !event.target.closest('button')) return;
+          pinned = viewerPreferences.get(storedKey);
+          if (activeView === 'standings' || activeView === 'all') chooseTeam(pinned || 'ALL');
+        });
+        pin.addEventListener('click', () => {
+          const next = pinned === picker.value ? null : picker.value;
+          const option = document.querySelector(`#bt-myteam [data-team="${next || ''}"]`);
+          fromPin = true;
+          if (option) option.click();
+          fromPin = false;
+          const saved = option ? option.parentElement.dataset.saved === 'true' : viewerPreferences.set(storedKey, next);
+          if (saved) pinned = next;
+          updateHeading();
+          message.textContent = !saved ? 'この環境では保存できません。今回の表示だけ切り替えます。'
+            : next ? `この端末では次回から${next}チームを表示します。` : '次回から全チームを表示します。';
+        });
 
         const renderPager = view => {
           const index = views.findIndex(item => item.key === view);
@@ -4145,13 +5099,11 @@
           sections.forEach(section => section.classList.toggle('view-hidden', !groups[view].includes(section)));
           controls.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
           analysisPicker.value = view;
-          document.getElementById('workspace-title').textContent = labelOf(view);
-          document.getElementById('workspace-description').textContent = descriptions[view];
-          document.querySelector('.team-picker').hidden = view === 'reference' || view === 'standings';
+          activeView = view;
+          updateHeading();
           renderPager(view);
           if (focus) {
-            const heading = view === 'overview' || view === 'all' ? document.querySelector('.hero h1') : document.getElementById('workspace-title');
-            heading.focus({preventScroll: true});
+            title.focus({preventScroll: true});
           }
           window.dispatchEvent(new Event('resize'));
         };
@@ -4182,16 +5134,199 @@
             target?.scrollIntoView({block: 'start'});
           }
         };
-        document.getElementById('dashboard-team').addEventListener('change', event => {
-          const team = event.target.value;
-          [['team-filters','data-filter'],['composition-filters','data-composition-team'],['admission-history-filters','data-admission-team'],['withdrawal-filters','data-withdrawal-team'],['retention-filters','data-curve-filter'],['school-age-filters','data-school-filter'],['event-filters','data-event-filter']].forEach(([id, attr]) => {
+        const chooseTeam = id => {
+          if (id !== 'ALL' && !ids.includes(id)) return;
+          picker.value = id;
+          picker.dispatchEvent(new Event('change'));
+        };
+        document.addEventListener('click', event => {
+          const button = event.target.closest('[data-pick]');
+          if (button) chooseTeam(button.dataset.pick);
+        });
+        picker.addEventListener('change', () => {
+          const focused = document.activeElement;
+          const team = picker.value;
+          updateHeading();
+          // Apply a single selection to every analysis. Local chart controls stay independent.
+          for (const [id, attr] of [
+            ['team-filters','data-filter'], ['composition-filters','data-composition-team'],
+            ['admission-history-filters','data-admission-team'], ['withdrawal-filters','data-withdrawal-team'],
+            ['retention-filters','data-curve-filter'], ['school-age-filters','data-school-filter'],
+            ['event-filters','data-event-filter']
+          ]) {
             document.querySelector(`#${id} [${attr}="${team}"]`)?.click();
+          }
+          const source = document.getElementById('acquisition-team');
+          source.value = team === 'ALL' ? 'all' : team;
+          source.dispatchEvent(new Event('change'));
+          if (focused === document.body) document.activeElement?.blur();
+          else if (focused?.isConnected) focused.focus({preventScroll: true});
+        });
+
+        // Search is local to this bundle. Results are stable navigation targets, never raw input.
+        const detail = document.getElementById('score-detail');
+        const detailLink = document.getElementById('detail-link');
+        const breakdowns = {
+          retention: ['定着・進学', ['month3','month6','month12','month24','month36','month48']],
+          admission: ['体験・入会', ['trials','converted','conversion','pending','priorRate','actual']],
+          event: ['イベント', ['eventAvg','repeat','eventPeak','aboveTotal','eventTotal']],
+          growth: ['大会', ['topChildren','top10','top10to20','top20to30','weightedPoints','perChild']],
+          family: ['紹介・流入', ['referrals','invited','siblings','referralRate','siblingMix']],
+        };
+        const detailNotes = {
+          overall: '実績のある指標を配点に応じて集計。— は対象外・未集計です。',
+          retention: '各期間を観察できる会員が対象です。期間ごとに母数が異なり、対象人数が少ない場合は率を表示しません。',
+          admission: '体験日基準の入会率を使います。年度実入会は入会日を基準にした別の集計です。',
+          event: '開催済みの対象イベントの参加率と、2回以上の継続参加率を使います。',
+          growth: '上位30%の子どもは実人数、各順位帯は種目ごとの延べ件数です。',
+          family: '紹介体験と兄弟姉妹入会のポイント、基準日の会員数に対する紹介率を使います。',
+        };
+        const evidenceRow = (label, reading, sample) => `<div><dt>${safe(label)}</dt>
+          <dd><strong>${safe(reading)}</strong>${sample ? `<small>${safe(sample)}</small>` : ''}</dd></div>`;
+        document.getElementById('score-matrix').addEventListener('click', event => {
+          const cell = event.target.closest('[data-inspect]');
+          if (!cell) return;
+          const {inspect:key,id} = cell.dataset;
+          const team = data.teams.find(t => t.id === id);
+          const overall = key === 'overall';
+          const value = overall ? team.overall : team.metrics[key];
+          const weight = data.weights.find(w => w.key === key);
+          const score = Number.isFinite(value) ? `${value}<small>点</small>` : "—";
+          const context = overall ? team.status : `配点 ${weight.value}%`;
+          const rows = overall ? Object.keys(breakdowns).map(key => {
+            const w = data.weights.find(entry => entry.key === key);
+            const v = team.metrics[w.key];
+            return evidenceRow(data.metricLabels[w.key], Number.isFinite(v) ? v + '点' : '—', `配点 ${w.value}%`);
+          }) : breakdowns[key][1].map(metricId => {
+            const item = itemById.get(metricId);
+            if (!item) return '';
+            const row = item.rows.find(t => t.id === id);
+            return evidenceRow(item.title, displayValue(item,row), row.detail);
           });
+          const waiting = key === 'growth' && team.metricEvidence?.growth?.status === '履歴待ち';
+          const standing = overall && buildStandings(data).preview(team);
+          const estimate = overall && standing.above !== undefined
+            ? `<section class="detail-estimate"><h3>逆転までの目安</h3>
+                <p>直上は現在${standing.above}点（${standing.gap}差）。超えるには${standing.above + 1}点です。</p>
+                <strong>${safe(standing.note)}</strong>
+                ${standing.projection ? `<p>${safe(standing.projection)}全体の指数を再計算した結果です。</p>` : ''}
+              </section>` : '';
+          const note = waiting ? '大会の履歴待ちです。集計済みの成長力のみを表示しています。' : detailNotes[key];
+          document.getElementById('detail-title').textContent = `${id}チーム　${overall ? 'OVERALL' : data.metricLabels[key]}`;
+          document.getElementById('score-evidence').innerHTML = `<div class="detail-score" style="--team:${color(id)}">
+            <strong>${score}</strong><span>比較指数・基準60<br>${safe(context)}</span></div>
+            ${estimate}<dl>${rows.join('')}</dl><p>${note}</p>`;
+          document.getElementById('score-evidence').scrollTop = 0;
+          detailLink.textContent = overall ? '配点と集計方法を見る' : `${id}チームの${breakdowns[key][0]}を詳しく見る`;
+          detailLink.onclick = () => {
+            detail.close();
+            if (overall) { goTo('reference'); return; }
+            chooseTeam(id);
+            researchGroups.querySelector(`[data-group="${breakdowns[key][0]}"]`).click();
+            goTo('research');
+          };
+          detail.showModal();
+          detail.scrollTop = 0;
+        });
+        const finder = document.getElementById('finder');
+        const input = document.getElementById('find-input');
+        const results = document.getElementById('find-results');
+        const findButton = document.getElementById('find-button');
+        const shortcuts = [
+          ...ids.map(id => ['overview', id + 'チーム', '実績 プロフィール 担当 ' + id + ' team', '.hero', id]),
+          ['overview','チーム指標','総合順位 現在地 ランキング 点差 OVERALL 比較指数 逆転 目安', '#race-overview'],
+          ['overview','実数・率の一覧',' 紹介率 会員数 前月末比 実入会 継続率', '#team-board'],
+          ['overview','本日の体験','体験予約 今日 きょう 人数', '#trial-summary'],
+          ['overview','チーム別プロフィール','強み 課題 得点 紹介ポイント 定着力', '#team-grid'],
+          ['standings','上位との差・逆転の目安','目標 紹介 入会', '#overtake-targets'],
+          ['research','チーム研究','データ 項目'],
+          ...researchItems.map(item => ['research', item.title, item.group, null, null, item.id]),
+          ['composition','会員構成','在籍期間 男女比 人数 学年 年齢 休会 退会予定 会員数'],
+          ['admissions','月ごとの実入会者数','入会日 累計 年度 入会推移 月別'],
+          ['admissions','体験と入会率','体験人数 入会率 入会数 月別 前年同期', '#admission-history-section .cx-compare > :nth-child(2)'],
+          ['admissions','クラブを知ったきっかけ','チラシ 紹介 流入経路 申込', '#acquisition-section'],
+          ['retention','退会の推移','退会率 退会予定 退会人数', '#withdrawal-section'],
+          ['retention','入会後の定着曲線','継続率 12か月 在籍', '#retention-section'],
+          ['retention','学齢節目別の継続率','進級 進学 卒業 学年', '#school-age-section'],
+          ['events','イベント参加率','リピート 参加者数 大会 開催回 参加人数'],
+          ['reference','スコアの考え方','指標 配点 定義 定着力 年度入会力 イベント力 成長力 紹介力'],
+          ['reference','データ品質','集計対象 大会 記録', '#quality-title'],
+        ];
+        const normalize = text => text.normalize('NFKC').toLowerCase().replace(/\s/g, '');
+        showHighlights();
+        showResearch();
+        if (ids.includes(pinned)) chooseTeam(pinned);
+        let matches = [];
+        const find = () => {
+          const terms = input.value.trim().split(/\s+/).map(normalize);
+          matches = shortcuts.filter(([key, label, aliases, selector]) =>
+            (!selector || document.querySelector(selector)) &&
+            terms.every(term => normalize([label, labelOf(key), aliases].join(' ')).includes(term)));
+          results.innerHTML = matches.map(([key, label], i) =>
+            `<button type="button" data-result="${i}">${icon(key)}<span>${safe(label)}</span><small>${labelOf(key)}</small></button>`
+          ).join('') || '<p role="status">一致する分析がありません。別の言葉で検索してください。</p>';
+          results.scrollTop = 0;
+        };
+        const openFinder = () => {
+          input.value = '';
+          find();
+          finder.showModal();
+          input.focus();
+        };
+        const jump = index => {
+          if (!matches[index]) return;
+          const [key, , , selector, team, itemId] = matches[index];
+          finder.close();
+          if (team) chooseTeam(team);
+          goTo(key);
+          if (itemId) inspectMetric(itemId);
+          else if (key === 'research') researchGroups.querySelector('[data-group="注目"]').click();
+          if (!selector || team) return;
+          const node = document.querySelector(selector);
+          if (!node) return;
+          const target = node.closest('.bt-card') || node;
+          target.tabIndex = -1;
+          target.focus({preventScroll:true});
+          target.scrollIntoView({block:'start', behavior:'instant'});
+        };
+        findButton.addEventListener('click', openFinder);
+        input.addEventListener('input', find);
+        results.addEventListener('click', event => {
+          const item = event.target.closest('[data-result]');
+          if (item) jump(Number(item.dataset.result));
+        });
+        for (const dialog of [finder,detail]) dialog.addEventListener('click', event => {
+          if (event.target !== dialog) return;
+          const r = dialog.getBoundingClientRect();
+          if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+        });
+        document.addEventListener('keydown', event => {
+          if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+          if (detail.open) return;
+          if (finder.open && event.key === 'Escape') {
+            event.preventDefault();
+            finder.close();
+          } else if (!finder.open) {
+            if (event.key !== '/' || event.target.closest('input,select,textarea,[contenteditable]')) return;
+            event.preventDefault();
+            openFinder();
+          } else if (event.target === input && event.key === 'Enter') {
+            event.preventDefault();
+            jump(0);
+          } else if (['ArrowDown','ArrowUp'].includes(event.key)) {
+            event.preventDefault();
+            const i = Number(event.target.dataset.result ?? -1);
+            const next = results.children[i + (event.key === 'ArrowDown' ? 1 : -1)];
+            (next?.matches('button') ? next : input).focus();
+          }
         });
 
         const toTop = document.getElementById('to-top');
-        const onScroll = () => toTop.classList.toggle('is-visible', window.scrollY > 900);
-        toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        const onScroll = () => toTop.classList.toggle('is-visible', window.scrollY > 760);
+        toTop.addEventListener('click', () => {
+          title.focus({preventScroll:true});
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        });
         window.addEventListener('scroll', onScroll, { passive: true });
         window.addEventListener('hashchange', readHash);
         document.querySelector('.dashboard-nav').hidden = false;
@@ -4215,25 +5350,34 @@
     <script>
       (() => {
         const data = window.PROSPECT_SAVANT_DATA;
-        if (!data?.overtakeTargets) return;
+        if (!data) return;
         const esc = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[ch]));
-        const assumptions = '<details class="overtake-assumptions"><summary>目標の試算条件</summary><p>他チームの実績と、継続率・大会・イベントの過去実績は固定。入会が増えた分の会員数と紹介率を再計算します。紹介入会は入会人数に含み、二重には数えません。紹介は新たな体験参加から入会する想定です。それ以外の入会は、今いる未入会の体験者を優先し、不足分は新たな体験から全員入会する想定です。将来の予測ではなく、毎回更新する条件付きの目安です。代表的な組み合わせで逆転条件が出ない場合は、人数を表示しません。</p></details>';
-        const render = id => {
-          const goal = data.overtakeTargets[id];
-          const heading = `<h4>${esc(id)} TEAM · 逆転までの目安</h4>`;
-          if (!goal || goal.status === 'unavailable') return `${heading}<p>比較データ確認中</p>`;
-          if (goal.status === 'leader') return `${heading}<p><b>現在首位</b>${goal.lead !== null ? `・次のチームと${goal.lead}点差` : ''}</p>`;
-          if (goal.status === 'no-plan') return `${heading}<p><b>入会・紹介だけの逆転目安なし</b></p><small>今回の試算では${esc(goal.targetId)} TEAMを上回る条件が出ません</small>`;
-          const plan = goal.scenarios[0];
-          const target = plan.admissions > 0
-            ? `入会あと${plan.admissions}人${plan.referredAdmissions ? `（うち紹介入会${plan.referredAdmissions}人）` : ''}`
-            : `紹介体験あと${plan.referralTrials}人`;
-          return `${heading}<p><b>${target}</b></p><small>${esc(goal.targetId)} TEAMを上回る目安</small>`;
+        const { ordered, preview, assumptions } = buildStandings(data);
+        const goalNote = note => esc(note).replace(/（.*）|目安なし/g, '<span>$&</span>');
+        const render = t => {
+          const {rank, gap, note, projection} = preview(t);
+          const diff = gap !== "—" ? `・直上との差 ${gap}` : "";
+          return `<h4>${esc(t.id)} TEAM · 逆転までの目安</h4><p><b>${goalNote(note)}</b></p><small>${rank}位${diff}</small>${projection ? `<small>${esc(projection)}</small>` : ''}`;
         };
-        document.querySelectorAll('[data-overtake-team]').forEach(el => { el.innerHTML = render(el.dataset.overtakeTeam); });
+        document.querySelectorAll('[data-overtake-team]').forEach(el => {
+          const team = data.teams.find(t => t.id === el.dataset.overtakeTeam);
+          if (team) el.innerHTML = render(team);
+        });
         const grid = document.getElementById('overtake-targets');
-        if (grid) grid.innerHTML = data.teams.map(team => `<article class="overtake-goal" data-team="${esc(team.id)}">${render(team.id)}</article>`).join('') + assumptions;
+        if (grid) grid.innerHTML = data.teams.map(team => `<article class="overtake-goal" data-team="${esc(team.id)}">${render(team)}</article>`).join('') + assumptions;
         document.getElementById('team-grid')?.insertAdjacentHTML('afterend',assumptions);
+        const picker = document.getElementById("dashboard-team");
+        document.getElementById("leaders-list").innerHTML = `<div class="leader-legend">
+          <span>順位</span><span>チーム</span><span>総合</span><span>上との差</span><span>逆転までの目安</span></div>` +
+          ordered.map(t => {
+            const {rank, gap, note} = preview(t);
+            return `<button type="button" class="leader" data-pick="${esc(t.id)}" aria-pressed="${t.id === picker.value}" style="--team:var(--team-${t.id.toLowerCase()})">
+              <span class="position">${rank}</span>
+              <span class="leader-name"><span class="team-letter">${esc(t.id)}</span><span>${t.status && t.status !== "算出済" ? esc(t.status.replace("指標で集計","指標")) : "TEAM"}</span></span>
+              <strong>${t.overall ?? "—"}</strong><span class="to-next">${gap}</span><span class="goal-note">${goalNote(note)}</span>
+            </button>`;
+          }).join("");
+        document.getElementById("estimate-notes").innerHTML = assumptions;
       })();
     </script>
     <style>
@@ -4256,6 +5400,7 @@
           const selected=select.value,c=counts(history.teams,selected),answered=known(c);
           content.innerHTML='<p class="acquisition-summary">回答 '+answered+'人 ／ 申込 '+c.total+'人</p><p class="acquisition-note">'+history.since.replaceAll('-','/')+'〜'+history.asOf.replaceAll('-','/')+'受付分・子ども単位。割合の分母は3択の回答済み人数です。旧フォームなどの未取得 '+c.unknown+'人は分母に含めません。'+(answered<20?'回答が少ないため、割合は参考としてご覧ください。':'')+'</p><div class="acquisition-grid"><div><h3>'+(selected==='all'?'全体':selected+' TEAM')+'の流入割合</h3>'+stack(c)+'<div class="acquisition-legend">'+categories.map(([,label,color])=>'<span><i style="background:'+color+'"></i>'+label+'</span>').join('')+'</div><table class="acquisition-table"><thead><tr><th>きっかけ</th><th>人数</th><th>割合</th></tr></thead><tbody>'+categories.map(([key,label])=>'<tr><td>'+label+'</td><td>'+c[key]+'人</td><td>'+pct(c[key],answered)+'</td></tr>').join('')+'</tbody></table><p class="acquisition-unknown">未取得：'+c.unknown+'人 ／ 回答率：'+pct(answered,c.total)+'</p></div><div><h3>チーム別の流入割合</h3>'+ids.filter(id=>selected==='all'||selected===id).map(id=>{const t=history.teams[id];return '<div class="acquisition-row"><strong>'+id+' TEAM</strong>'+stack(t)+'<span>回答 '+known(t)+'人</span></div>'}).join('')+'<p class="acquisition-note">紹介者名の有無ではなく、選択したきっかけで集計します。Eは流入分析のみ含み、既存のA〜Eの成績比較とは分けて表示します。</p></div></div><div class="acquisition-months"><h3>月別の流入割合</h3>'+history.months.map(month=>{const t=counts(month.teams,selected);return '<div class="acquisition-row"><strong>'+month.month.replace('-','/')+'</strong>'+stack(t)+'<span>回答 '+known(t)+'人・未取得 '+t.unknown+'人</span></div>'}).join('')+'</div>';
         }
+        select.value = document.getElementById('dashboard-team')?.value === 'ALL' ? 'all' : document.getElementById('dashboard-team')?.value || 'all';
         select.addEventListener('change',render);render();
       })();
     </script>
