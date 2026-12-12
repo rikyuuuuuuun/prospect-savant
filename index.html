@@ -241,11 +241,13 @@
       #estimate-notes details { margin: 0; color: var(--muted); font-size: 13px; }
       #estimate-notes summary { min-height: 44px; padding: 10px 0; }
       .trial-summary { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: center; padding: 10px 24px; }
-      .trial-summary > div:first-child, .trial-team { display: flex; align-items: center; gap: 16px; }
+      .trial-summary > div:first-child { display: grid; grid-template-columns: max-content max-content; align-items: center; gap: 2px 16px; }
+      .trial-summary > div:first-child > small { grid-column: 1 / -1; margin: 0; font-size: 12px; }
+      .trial-team { display: flex; align-items: center; gap: 16px; white-space: nowrap; }
       .trial-summary-label { font-size: 15px; font-weight: 600; }
       .trial-summary-total { font: 700 26px Arial,sans-serif; }
       .trial-summary small, .kpi-unit, #trend-readout small { margin-left: 3px; color: var(--muted); font-size: 14px; font-weight: 500; }
-      .trial-summary-breakdown { display: grid; grid-template-columns: repeat(var(--teams), minmax(0,1fr)); gap: 8px; }
+      .trial-summary-breakdown { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: 8px; }
       .trial-team { justify-content: center; min-height: 44px; background: none; border: 0; border-radius: 8px; padding: 0; }
       .trial-team strong { font: 600 20px Arial,sans-serif; }
       .trial-team[aria-pressed="true"] { background: var(--selection); }
@@ -332,6 +334,8 @@
         .leader-legend span:nth-child(2) { text-align: center; }
       }
       @media (max-width:900px) {
+        .trial-team { gap: 5px; }
+        .trial-summary { gap: 16px; padding-inline: 16px; }
         .race-overview, .summary-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
         #leaderboard { padding: 8px 12px; }
         .leader, .leader-legend { grid-template-columns: 32px 50px 32px 54px minmax(0,1fr); gap: 6px; }
@@ -359,6 +363,7 @@
         .leader strong { font-size: 19px; }
         .leader .team-letter { width: 24px; height: 24px; font-size: 14px; }
         .leader-name { font-size: 12px; }
+        .trial-summary { grid-template-columns: 1fr; gap: 10px; }
         .trial-team { gap: 4px; }
         .kpi-value { font-size: 30px; }
         .kpi-detail b { display: inline-block; }
@@ -2051,6 +2056,20 @@
         if (!Number.isFinite(a) || !Number.isFinite(b)) return Number.isFinite(b) - Number.isFinite(a);
         return (a - b) * direction;
       };
+      // The portal refreshes the banner separately from the daily bundle. Keep its
+      // own numbers and order. Unknown or partial markup stays with the portal.
+      const portalTrialRows = (labels, ids) => {
+        if (!ids.length || labels.length !== ids.length) return null;
+        const seen = new Set(), rows = [];
+        for (const label of labels) {
+          const match = label.trim().match(/^([A-Z])\s*TEAM\s*(\d+(?:,\d{3})*)\s*名$/);
+          if (!match || !ids.includes(match[1]) || seen.has(match[1])) return null;
+          seen.add(match[1]);
+          rows.push({ id:match[1], count:match[2] });
+        }
+        return rows;
+      };
+
       // The next strictly higher score can change when the publisher recomputes the index.
       const buildStandings = data => {
         const assumptions = '<details class="overtake-assumptions"><summary>逆転の試算条件</summary><p>点差は現在の総合点の差です。人数は、入会・紹介を増やした場合に直上を上回る組み合わせの一例です。比較指数は全チームで再計算するため、他チームの実績を固定しても点数は変わります。試算できた場合は、トップのOVERALLから試算後の順位と点数を確認できます。</p><p>継続率・大会・イベントの過去実績は固定。紹介入会は入会人数の内数で、新たな紹介体験から入会する想定です。それ以外は体験済みの未入会者から優先し、不足分は新たな体験からの入会とします。試した組み合わせで逆転できない場合は、人数の目安を出しません。</p></details>';
@@ -2348,6 +2367,18 @@
             || !Number.isSafeInteger(count) || count < 0) return '年度実入会：未集計';
           return `年度実入会 ${formatNumber.format(count)}人（入会日基準）`;
         };
+        const trialButton = (id, count) => {
+          const selected = document.getElementById('dashboard-team').value === id;
+          return `<button type="button" class="trial-team" data-pick="${id}" aria-pressed="${selected}" style="--team:var(--team-${id.toLowerCase()})">
+            <span class="team-letter">${id}</span><strong>${count}<small>名</small></strong>
+          </button>`;
+        };
+        const adaptPortalTrials = () => {
+          const list = document.querySelector('#trial-summary .trial-summary-breakdown');
+          if (!list?.querySelector(':scope > div.trial-team')) return;
+          const rows = portalTrialRows(Array.from(list.children, cell => cell.textContent), data.teams.map(team => team.id));
+          if (rows) list.innerHTML = rows.map(({id,count}) => trialButton(id,count)).join('');
+        };
         const renderTrialSummary = () => {
           const target = document.getElementById("trial-summary");
           const today = trialData?.today;
@@ -2360,10 +2391,8 @@
             return;
           }
           target.innerHTML = `<div class="today-total"><div class="trial-summary-label">本日の体験</div><div class="trial-summary-total">${formatNumber.format(today.total)}<small>名</small></div></div>
-            <div class="trial-summary-breakdown" style="--teams:${data.teams.length}">${data.teams.map(team => team.id).map((id) => `
-              <button type="button" class="trial-team" data-pick="${id}" aria-pressed="false" style="--team:var(--team-${id.toLowerCase()})">
-                <span class="team-letter">${id}</span><strong>${formatNumber.format(today.teams[id])}<small>名</small></strong>
-              </button>`).join("")}</div>`;
+            <div class="trial-summary-breakdown">${data.teams.map(team => team.id).map(id =>
+              trialButton(id,formatNumber.format(today.teams[id]))).join("")}</div>`;
         };
         const renderAdmissionNotice = (items) => {
           const target = document.getElementById("admission-notice");
@@ -3725,17 +3754,19 @@
         });
         monthInput.addEventListener("input", showMonth);
         renderTrialSummary();
+        const trialRoot = document.getElementById('trial-summary');
+        const portalTrialWatcher = new MutationObserver(adaptPortalTrials);
+        portalTrialWatcher.observe(trialRoot,{ childList:true, subtree:true });
+        adaptPortalTrials();
         // A saved bundle may stay open through midnight or resume from the back/forward cache.
         const loadedDate = tokyoDate();
         const hideExpiredTrials = () => {
           if (loadedDate !== tokyoDate() && document.querySelector("#trial-summary .trial-team")) renderTrialSummary();
         };
-        if (trialData?.today?.date === loadedDate) {
-          const tomorrow = Date.parse(loadedDate + "T00:00:00+09:00") + 86400000;
-          window.setTimeout(hideExpiredTrials, Math.max(0, tomorrow - Date.now()) + 100);
-          window.addEventListener("pageshow", hideExpiredTrials);
-          document.addEventListener("visibilitychange", hideExpiredTrials);
-        }
+        const tomorrow = Date.parse(loadedDate + "T00:00:00+09:00") + 86400000;
+        window.setTimeout(hideExpiredTrials, Math.max(0, tomorrow - Date.now()) + 100);
+        window.addEventListener("pageshow", hideExpiredTrials);
+        document.addEventListener("visibilitychange", hideExpiredTrials);
         const newAdmissions = newAdmissionItems(data);
         const newAdmissionsByTeam = new Map(newAdmissions.map((item) => [item.id, item.count]));
         renderAdmissionNotice(newAdmissions);

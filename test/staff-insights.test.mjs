@@ -7,8 +7,8 @@ const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 // Exercise the same display helpers that run inside the standalone staff bundle, without a browser or network.
 const helpers = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
   .map(m => m[1]).filter(script => /const (admissionSeries|buildResearch) = /.test(script));
-const { admissionSeries, compareReading, buildResearch, buildStandings } = runInNewContext(
-  helpers.join('\n') + '\n({ admissionSeries, compareReading, buildResearch, buildStandings })'
+const { admissionSeries, compareReading, buildResearch, buildStandings, portalTrialRows } = runInNewContext(
+  helpers.join('\n') + '\n({ admissionSeries, compareReading, buildResearch, buildStandings, portalTrialRows })'
 );
 
 const asOf = '2026-07-12', fiscalYear = 2026;
@@ -35,6 +35,19 @@ const snapshot = () => ({
 });
 
 const read = (catalog, id, team = 'A') => catalog.find(metric => metric.id === id).rows.find(r => r.id === team);
+
+test('logged-in portal trial refresh keeps its own counts, row order and one column per team', () => {
+  const ids = ['A','B','C','D','E'];
+  const labels = ['D TEAM 11名','B TEAM0名',' C TEAM\n1名 ','A TEAM0名','E TEAM24名'];
+  assert.deepEqual(Array.from(portalTrialRows(labels,ids), x => [x.id,x.count]),
+    [['D','11'],['B','0'],['C','1'],['A','0'],['E','24']]);
+  for (const last of ['C TEAM5名','F TEAM4名','E TEAM確認中','E TEAM-1名','E TEAM1名<script>']) {
+    assert.equal(portalTrialRows([...labels.slice(0,4),last],ids), null);
+  }
+  assert.equal(portalTrialRows(labels.slice(0,4),ids), null);
+  assert.match(html, /\.trial-summary-breakdown \{[^}]*grid-auto-flow: column;[^}]*grid-auto-columns: minmax\(0,1fr\)/);
+  assert.match(html, /new MutationObserver\(adaptPortalTrials\)/);
+});
 
 test('top-level matrix includes every team and score without an accordion or a designated opponent', () => {
   const top = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<main class="container main"'));
