@@ -1,16 +1,16 @@
 window.PROSPECT_TRIAL_DATA = Object.freeze({
   "schemaVersion": 1,
-  "snapshotId": "2026-12-12-trial-001",
+  "snapshotId": "2026-12-13-trial-001",
   "timezone": "Asia/Tokyo",
   "sourceKind": "private-sheets-readonly-anonymous-aggregate-v2",
   "today": {
     "status": "ok",
-    "date": "2026-12-12",
-    "total": 1,
+    "date": "2026-12-13",
+    "total": 0,
     "teams": {
       "A": 0,
       "B": 0,
-      "C": 1,
+      "C": 0,
       "D": 0
     }
   },
@@ -27,8 +27,8 @@ window.PROSPECT_TRIAL_DATA = Object.freeze({
         "trials": 149
       },
       "C": {
-        "admissions": 76,
-        "trials": 116
+        "admissions": 77,
+        "trials": 117
       },
       "D": {
         "admissions": 79,
