@@ -7,8 +7,8 @@ const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 // Exercise the same display helpers that run inside the standalone staff bundle, without a browser or network.
 const helpers = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
   .map(m => m[1]).filter(script => /const (admissionSeries|buildResearch) = /.test(script));
-const { admissionSeries, compareReading, buildResearch, buildStandings, portalTrialRows } = runInNewContext(
-  helpers.join('\n') + '\n({ admissionSeries, compareReading, buildResearch, buildStandings, portalTrialRows })'
+const { admissionSeries, compareReading, buildResearch, buildStandings, portalTrialRows, previousScoreLookup, scoreDistribution, admissionLedger } = runInNewContext(
+  helpers.join('\n') + '\n({ admissionSeries, compareReading, buildResearch, buildStandings, portalTrialRows, previousScoreLookup, scoreDistribution, admissionLedger })'
 );
 
 const asOf = '2026-07-12', fiscalYear = 2026;
@@ -89,6 +89,7 @@ test('an incomplete, stale or mismatched publication cannot form a cumulative cu
     const data = snapshot();
     mutate(data);
     assert.equal(admissionSeries(data, 'ALL'), null);
+    assert.equal(admissionLedger(data), null);
   }
   const data = snapshot();
   data.admissionConversion.fiscalYear--;
@@ -215,4 +216,76 @@ test('estimates use only the next higher score and a verified strict overtake af
   assert.equal(buildStandings({ teams }).preview(teams[0]).note, '同率首位');
   teams[1].overall = null;
   assert.equal(inspect().rank, '—');
+});
+
+const withComparison = () => {
+  const data = snapshot();
+  data.scoreVersion = 'current';
+  data.memberDefinition = {id:'members-v2'};
+  data.metricDefinitions = {retention:'retention-v2', family:'family-v2'};
+  data.comparison = {
+    scoreVersion:data.scoreVersion,
+    memberDefinition:{...data.memberDefinition},
+    metricDefinitions:{...data.metricDefinitions},
+    previousAsOf:'2026-07-11',
+    admissions:{...data.admissions, asOf:'2026-07-11'},
+    teams:[
+      {id:'D',overall:55,metrics:{event:60,retention:45}},
+      {id:'A',overall:77,metrics:{event:80,retention:70}},
+      {id:'E',overall:null,metrics:{event:null,retention:0}}
+    ]
+  };
+  return data;
+};
+
+test('score changes use team identity and distinguish no change, zero and unavailable scores', () => {
+  const previous = previousScoreLookup(withComparison());
+  assert.equal(previous('A','overall',76), -1);
+  assert.equal(previous('D','event',62), 2);
+  assert.equal(previous('D','retention',45), 0);
+  assert.equal(previous('E','event',62), null);
+  assert.equal(previous('E','retention',4), 4);
+  assert.equal(previous('E','overall',52), null);
+  assert.equal(previous('D','event',null), null);
+  assert.equal(previous('C','overall',60), null);
+});
+
+test('cross-period, ambiguous and incompatible snapshots cannot supply score changes', () => {
+  for (const mutate of [
+    d => { delete d.comparison; },
+    d => { d.comparison.scoreVersion = 'old'; },
+    d => { d.comparison.metricDefinitions.family = 'old'; },
+    d => { d.comparison.memberDefinition.id = 'old'; },
+    d => { d.comparison.admissions.fiscalYear--; },
+    d => { d.comparison.admissions.definition = 'old'; },
+    d => { d.comparison.admissions.asOf = '2026-07-10'; },
+    d => { d.admissions.asOf = '2026-07-10'; },
+    d => { d.comparison.teams.push(d.comparison.teams[0]); },
+    ...['2026-02-29',asOf,'2026-07-13'].map(day => d => {
+      d.comparison.previousAsOf = d.comparison.admissions.asOf = day;
+    })
+  ]) {
+    const data = withComparison();
+    mutate(data);
+    assert.equal(previousScoreLookup(data), null);
+  }
+});
+
+test('distributions use the observed teams for each index and keep the exact median', () => {
+  const teams = [71,null,0,54,67].map(event => ({metrics:{event}}));
+  const summary = scoreDistribution(teams,'event');
+  assert.deepEqual({...summary}, {low:0,high:71,count:4,median:60.5});
+  assert.equal(scoreDistribution(teams.slice(1),'event').median,54);
+  assert.equal(scoreDistribution(teams.slice(0,1),'event').median,71);
+  assert.equal(scoreDistribution(teams,'retention'),null);
+});
+
+test('the admissions matrix reconciles every month and shares one verified date axis', () => {
+  const matrix = admissionLedger(snapshot());
+  assert.deepEqual(Array.from(matrix,r=>r.month), ['2026-04','2026-05','2026-06','2026-07']);
+  assert.deepEqual(Array.from(matrix.at(-1).cells,c=>[c.id,c.count,c.total]), [['A',7,16],['D',0,3],['E',0,0]]);
+  for (const row of matrix) {
+    assert.equal(row.cells.reduce((n,x)=>n+x.count,0), row.all.count);
+    assert.equal(row.cells.reduce((n,x)=>n+x.total,0), row.all.total);
+  }
 });

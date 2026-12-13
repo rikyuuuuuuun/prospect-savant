@@ -13,9 +13,11 @@
         --navy-950: #081827;
         --navy-900: #0d2238;
         --navy-800: #173957;
-        --ink: #142235;
-        --ink: #11253b;
-        --muted: #50667b;
+        --ink: #10243a;
+        --muted: #52677e;
+        --electric: #145f9d;
+        --line: #dce4ed;
+        --number-font: "Bahnschrift", "Arial", sans-serif;
         --panel: #ffffff;
         --page: #f3f6f9;
         --red: #c8403b;
@@ -43,7 +45,7 @@
         margin: 0;
         background: var(--page);
         color: var(--ink);
-        font-family: Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        font-family: Arial, "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
         line-height: 1.6;
         font-variant-numeric: tabular-nums;
       }
@@ -58,10 +60,10 @@
       }
 
       :root {
-        --header-h: 60px;
-        --screen-gap: 16px;
-        --surface: 0 1px 2px rgb(12 37 61 / .05), 0 4px 8px -6px rgb(12 37 61 / .09);
-        --selection: #e9f3fb;
+        --header-h: 62px;
+        --screen-gap: 20px;
+        --surface: 0 1px 2px rgb(13 34 56 / .035), 0 5px 13px -8px rgb(13 34 56 / .12);
+        --selection: #e9f3ff;
       }
       html { scroll-padding-top: calc(var(--header-h) + 64px); }
       body { -webkit-text-size-adjust: 100%; }
@@ -70,7 +72,7 @@
       button:focus-visible, summary:focus-visible, select:focus-visible, input:focus-visible,
       [tabindex="0"]:focus-visible { outline: 3px solid #3475a7; outline-offset: 2px; }
       .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
-      .topbar-inner, .container { width: min(1180px, 100% - 64px); margin-inline: auto; }
+      .topbar-inner, .container { width: min(1280px, 100% - 72px); margin-inline: auto; }
       .topbar { position: sticky; top: 0; z-index: 20; background: var(--navy-950); color: white; }
       .topbar-inner { display: flex; align-items: center; gap: 24px; height: var(--header-h); }
       .brand, .find-button, .as-of, .page-name, #pin-team { display: flex; align-items: center; gap: 8px; }
@@ -88,8 +90,8 @@
         margin-left: calc(var(--logo-width) * -.08); object-fit: cover; object-position: center 48.5%;
       }
       .brand:focus-visible { outline-offset: -3px; }
-      .brand b { color: #84c9fa; }
-      .as-of { font-size: 13px; color: #d0deec; }
+      .brand b { color: white; font-weight: 900; letter-spacing: .045em; transform: skewX(-10deg); }
+      .as-of { font-size: 13px; color: #d8e5f1; }
       :is(.as-of, .find-button, #pin-team, .finder-head, .kpi, .trend-heading, #board-table) svg {
         flex: none; width: 18px; height: 18px; stroke: currentColor; stroke-linecap: round;
         stroke-linejoin: round; stroke-width: 1.7; fill: none;
@@ -98,18 +100,21 @@
       .find-button kbd { min-width: 19px; margin-left: 32px; font: 13px/18px Arial; border-radius: 4px; background: #2c445b; color: #dde9f4; }
       .topbar button:focus-visible, .trend :focus-visible { outline-color: #85cdff; }
       .dashboard-nav { position: sticky; top: var(--header-h); z-index: 19; background: #fff; border-bottom: 1px solid var(--line); }
-      .view-controls { display: flex; align-items: stretch; gap: clamp(4px,.65vw,10px); }
+      .view-controls { display: flex; align-items: stretch; gap: clamp(4px,1.2vw,18px); }
       .view-controls button {
         display: inline-flex; align-items: center; gap: 8px; padding: 0 8px; min-height: 48px;
-        background: transparent; border: 0; color: #4a6075; font-size: 14px; font-weight: 600;
+        background: transparent; border: 0; color: #465d76; font-size: 14px; font-weight: 600;
       }
       .view-controls .nav-icon { color: inherit; }
-      .view-controls button[aria-pressed="true"] { color: var(--blue-deep); box-shadow: inset 0 -3px var(--blue); }
+      .view-controls button[aria-pressed="true"] { color: var(--electric); box-shadow: inset 0 -3px var(--electric); }
       .view-controls button:last-child { margin-inline-start: auto; }
       .view-controls button:focus-visible { outline-offset: -3px; }
       .team-picker, .analysis-picker { display: none; }
-      .workspace-heading { padding: 24px 0 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-      .page-name { gap: 16px; }
+      .workspace-heading { padding: 22px 0 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+      .page-name { gap: 16px; flex-wrap: wrap; }
+      #scope-context { display: inline-flex; align-items: baseline; gap: 14px; padding-left: 16px; border-left: 1px solid #cbd6e0; color: var(--muted); font-size: 14px; }
+      #scope-context b { font-weight: 700; color: var(--ink); }
+      #scope-context span { white-space: nowrap; }
       #pin-message { margin: 0; width: 100%; font-size: 14px; color: var(--blue-deep); }
       #pin-message:empty { display: none; }
       #pin-team { padding: 0 8px; min-height: 36px; gap: 4px; background: none; border: 0; border-radius: 6px; font-weight: 600; font-size: 13px; color: var(--blue-deep); }
@@ -117,8 +122,11 @@
       .switch, .team-switch { display: flex; align-items: center; padding: 4px; border-radius: 10px; background: #e4ebf1; gap: 2px; }
       .switch button, .team-switch button { min-height: 32px; padding: 0 14px; border: 0; border-radius: 7px; background: transparent; font-size: 14px; font-weight: 600; color: #425970; }
       .switch button[aria-pressed="true"], .team-switch button[aria-pressed="true"] { color: var(--navy-900); background: white; box-shadow: 0 1px 3px rgb(8 24 39 / .16); }
-      .team-switch button { min-width: 48px; }
-      .team-switch button[aria-pressed="true"] { background: var(--navy-800); color: white; }
+      .team-switch { background: #fff; box-shadow: var(--surface); border: 1px solid var(--line); padding: 3px; }
+      .team-switch button { min-width: 50px; min-height: 34px; display: inline-flex; gap: 7px; align-items: center; justify-content: center; font-weight: 700; }
+      .team-switch button:not([data-pick="ALL"])::before { content: ""; width: 6px; height: 13px; border-radius: 1px; background: var(--team); transform: skewX(-12deg); }
+      .team-switch button[aria-pressed="true"] { background: var(--navy-900); color: white; }
+      .team-switch button[aria-pressed="true"]::before { background: color-mix(in srgb,var(--team) 76%, white); }
 
       /* A single search surface, contained in the offline bundle. */
       body:has(:is(#finder,#score-detail)[open]) { overflow: hidden; }
@@ -138,19 +146,34 @@
         .view-controls .nav-icon { display: none; }
         .view-controls button { gap: 4px; padding: 0 4px; font-size: 13px; }
       }
+      .quick-views { display: none; }
       @media (max-width: 900px) {
         :root { --header-h: 52px; --screen-gap: 12px; }
         .topbar-inner, .container { width: calc(100% - 32px); }
         .view-controls, .team-switch { display: none; }
-        .dashboard-nav-inner { display: flex; align-items: center; min-height: 48px; gap: 12px; }
-        .analysis-picker, .team-picker { display: flex; align-items: center; gap: 6px; min-width: 0; }
-        .analysis-picker { flex: 1; }
-        .team-picker { border-left: 1px solid var(--line); padding-left: 12px; }
-        .dashboard-nav select { min-height: 44px; width: 100%; min-width: 0; border: none; border-radius: 0; background: white; font-size: 16px; font-weight: 600; color: var(--ink); }
+        .dashboard-nav-inner { display: flex; align-items: stretch; min-height: 48px; gap: 12px; }
+        .quick-views { display: flex; flex: 3 0 132px; max-width: 330px; }
+        .quick-views button, .analysis-picker { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0; background: none; border: 0; font-size: 14px; font-weight: 650; color: #465d76; }
+        .quick-views button { flex: 1; }
+        .quick-views button:focus-visible { outline-offset: -3px; }
+        .quick-views [aria-pressed="true"], .analysis-picker.other-view { color: var(--electric); box-shadow: inset 0 -3px var(--electric); }
+        .analysis-picker { position: relative; flex: 1 0 60px; max-width: 120px; }
+        .analysis-picker::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+        .analysis-picker:focus-within { outline: 2px solid var(--blue); outline-offset: -2px; }
+        #chosen-icon { display: none; }
+        #nav-more { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; font-size: 16px; }
+        .team-picker { display: flex; align-items: center; min-width: 0; margin-left: auto; padding-left: 12px; }
+        .team-picker select { min-height: 44px; width: 100%; min-width: 0; border: none; border-radius: 0; background: white; font-size: 15px; font-weight: 650; color: var(--navy-900); }
         .workspace-heading { padding: 16px 0 12px; }
         .page-name { width: 100%; justify-content: space-between; gap: 4px; }
         #pin-team { min-height: 44px; margin: -6px 0; }
         .find-button { min-height: 44px; }
+      }
+      @media (min-width:641px) and (max-width:760px) {
+        .topbar-inner { gap: 14px; }
+        .brand { gap: 1.6em; }
+        .find-button kbd { margin-left: 6px; }
+        .find-button, .as-of { white-space: nowrap; }
       }
       @media (max-width: 640px) {
         /* 100vw includes the scrollbar on desktop. Size the logo to the space the header actually has. */
@@ -172,8 +195,10 @@
         .topbar-inner { gap: 4px; }
         .as-of { white-space: nowrap; }
         .as-of { font-size: 11px; }
-        .dashboard-nav-inner { gap: 6px; }
-        .team-picker { padding-left: 6px; }
+        .dashboard-nav-inner { gap: 2px; }
+        .team-picker { padding-left: 0; min-width: 84px; }
+        .dashboard-nav .team-picker select { font-size: 15px; }
+        .quick-views button, .analysis-picker { font-size: 13px; }
         .topbar-inner, .container { width: calc(100% - 24px); }
       }
 
@@ -186,51 +211,98 @@
         text-transform: uppercase;
       }
 
-      h1, .hero h2 { margin: 0; font-size: 26px; line-height: 1.35; letter-spacing: -.02em; }
-      .hero h2 { font-size: 18px; }
+      h1, .hero h2 { margin: 0; line-height: 1.4; letter-spacing: .005em; font-size: 27px; font-weight: 750; }
+      .hero h2 { font-size: 19px; }
       .hero-inner { display: grid; gap: var(--screen-gap); grid-template-columns: minmax(0,1fr); }
-      .race-overview, .summary-grid { display: grid; grid-template-columns: minmax(0,1.06fr) minmax(0,1fr); gap: var(--screen-gap); align-items: start; }
-      .race-overview { align-items: stretch; }
-      .race-overview > section, .summary-grid > *, .trial-summary, .team-board {
+      .race-overview, .daily-panel, .team-board {
         min-width: 0; background: var(--panel); box-shadow: var(--surface); border: 1px solid var(--line); border-radius: 16px;
       }
       .scores-heading, .score-key, .leaders-heading, .trend-heading, .board-heading, .board-footer {
         display: flex; align-items: center; justify-content: space-between; gap: 8px;
       }
-      #scores { padding: 16px 20px 4px; display: flex; flex-direction: column; color: #fff; border-color: var(--navy-900); background: var(--navy-900); }
-      .scores-heading { min-height: 36px; }
-      .index-scale { display: inline-flex; align-items: center; gap: 6px; color: #d0dfee; font-size: 12px; }
-      .index-scale i { display: inline-block; width: 68px; height: 6px; border-radius: 2px; background: linear-gradient(to right,#72c4ff,#284861,#ff897e); }
-      .index-scale span:last-child { color: white; padding-left: 6px; }
-      #score-matrix { width: 100%; flex: 1; border-spacing: 0; table-layout: fixed; font: 500 14px/1.3 Arial,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif; color: #e6f0fa; }
-      #score-matrix th { font-weight: 500; }
-      #score-matrix th:first-child { width: 108px; text-align: left; }
-      #score-matrix thead th:first-child { color: #b9cee0; font-size: 13px; }
-      #score-matrix th button { font-size: 14px; font-weight: 600; border: 0; background: none; width: 100%; min-height: 44px; padding: 0; white-space: nowrap; }
-      #score-matrix th button::before { content: ""; display: inline-block; width: 5px; height: 13px; margin-right: 6px; transform: skew(-14deg); background: var(--team); vertical-align: -1px; }
-      #score-matrix td { font-weight: 600; font-size: 17px; padding: 3px; text-align: center; }
-      #score-matrix .rating, #score-matrix .na {
-        display: flex; justify-content: center; align-items: center; min-height: 32px; gap: 6px; padding: 4px;
-        border-radius: 5px; line-height: 1.2; color: #fff;
-        background: color-mix(in srgb, var(--shade) calc(var(--amount) * .42), #213b54);
+      .race-overview { position: relative; --gutter: clamp(16px, 1.85vw, 28px); }
+      .scores-heading { min-height: 68px; padding: 8px var(--gutter); gap: 22px; }
+      .scores-heading h2 { margin-inline-end: auto; }
+      .mobile-estimate { display: none; }
+      #workspace-title:focus-visible { outline: 2px solid #3a78b5; border-radius: 3px; outline-offset: 3px; }
+      @media (max-width:900px) {
+        #scope-context { flex-wrap: wrap; gap: 2px 12px; }
+        #scope-context .mobile-estimate { display: block; color: #1c527e; font-weight: 600; white-space: normal; }
       }
-      #score-matrix .na { color: #bbcede; background: #152e45; }
-      #score-matrix tbody tr:first-child th { letter-spacing: .02em; font-weight: 700; }
-      #score-matrix tbody tr:first-child td { padding-bottom: 9px; }
-      #score-matrix tbody tr:first-child .rating { min-height: 48px; font: bold 24px Arial; color: #102638; background: color-mix(in srgb, var(--shade) var(--amount), #e0ebf6); }
-      #score-matrix small { font: 600 12px/1.3 Arial,sans-serif; }
-      #score-matrix .picked { background: #29475f; }
-      #score-matrix thead .picked { border-radius: 8px 8px 0 0; }
-      #score-matrix tr:last-child .picked { border-radius: 0 0 8px 8px; }
-      #score-matrix .picked .rating { box-shadow: inset 0 0 0 1px #cde4f7; }
-      #scores :focus-visible { outline-color: #9ed8ff; outline-offset: -2px; }
-      .score-key { font-size: 13px; color: #bfd0df; }
+      .index-scale { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
+      .index-scale b { font-weight: 600; }
+      .index-scale i { width: 52px; height: 8px; border-radius: 3px; background: linear-gradient(90deg,#2067b8,#7cbdf8,#eff3f7); }
+      .index-scale i:last-of-type { background: linear-gradient(90deg,#eff3f7,#ffa391,#c93335); }
+      #score-changes { min-height: 36px; padding: 0 12px; display: inline-flex; align-items: center; gap: 8px; color: #364f69; font-weight: 600; font-size: 13px; background: #fff; border: 1px solid #cfdae5; border-radius: 8px; }
+      #score-changes::before { content: ""; width: 25px; height: 14px; border-radius: 10px; background: radial-gradient(circle at 7px center, white 4px, transparent 5px) #8798ab; }
+      #score-changes[aria-pressed="true"] { background: var(--selection); color: var(--electric); border-color: #93b7da; }
+      #score-changes[aria-pressed="true"]::before { background: radial-gradient(circle at 18px center, white 4px, transparent 5px) #1066b6; }
+      #score-matrix { width: 100%; table-layout: fixed; border-spacing: 0; line-height: 1.3; font-size: 14px; text-align: center; }
+      #score-matrix :is(th,td) { padding: 0; }
+      #score-matrix thead th { background: #f5f8fb; border-block: 1px solid var(--line); height: 42px; color: #445b74; font-size: 13px; font-weight: 650; }
+      #score-matrix button { display: flex; align-items: center; justify-content: center; min-height: 44px; width: 100%; padding: 0; border: 0; border-radius: 7px; background: transparent; }
+      #score-matrix :is(.rating,.na) { background: var(--heat,#f2f5f8); color: var(--heat-ink,#6a7a8e); font: 700 20px/1 var(--number-font); gap: 6px; }
+      #score-matrix button.na { font-size: 17px; font-weight: 500; }
+      #score-matrix .cell-change { display: none; font: 600 12px/1.1 var(--number-font); }
+      .show-changes #score-matrix .cell-change { display: inline-block; }
+      #score-matrix .changed { padding: 2px 5px; border-radius: 5px; color: white; background: var(--navy-900); }
+      #score-matrix .total-score .rating { background: transparent; color: var(--navy-900); font-size: 30px; letter-spacing: -.025em; }
+      .team-flag {
+        display: inline-grid; place-items: center; flex-shrink: 0; isolation: isolate; position: relative;
+        width: 36px; height: 36px; color: white; font: italic 900 20px/1 Arial, sans-serif; padding-right: 2px;
+      }
+      .team-flag::before {
+        content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 8px 7px 10px 7px;
+        background: linear-gradient(140deg, transparent 65%, rgb(0 0 0 / .08) 65%), color-mix(in srgb, var(--team) 88%, #061e35);
+        transform: skewX(-7deg);
+      }
+      .team-flag[style*="--team-b"]::before { background-color: #aa5c0a; }
+      #scores button:focus-visible { outline-color: #176da9; outline-offset: 1px; }
+      #scores .rating:focus-visible { box-shadow: inset 0 0 0 2px white; }
+      .score-key { padding: 4px var(--gutter); border-top: 1px solid var(--line); justify-content: flex-end; gap: 24px; color: var(--muted); font-size: 13px; }
+      #score-hint { margin-right: auto; text-wrap: pretty; }
+      #score-hint > span { margin-left: 1em; white-space: nowrap; }
+      .step-plan button span span { display: inline-block; }
+      #estimate-notes { padding-inline: var(--gutter); }
+      #estimate-notes details { margin: 0; color: var(--muted); font-size: 13px; }
+      #estimate-notes summary { min-height: 44px; padding-block: 11px; width: fit-content; }
+      #estimate-notes p { max-width: 90ch; margin: 0; padding-bottom: 18px; }
+      @media (min-width:901px) {
+        #leaderboard { display: none; }
+        #score-matrix .order { width: 6.5%; }
+        #score-matrix th:nth-child(2) { width: 13%; text-align: left; }
+        #score-matrix .total-score { width: 10%; }
+        #score-matrix .step-gap { width: 8%; }
+        #score-matrix .step-plan { width: 19%; text-align: left; padding: 0 var(--gutter) 0 4px; }
+        #score-matrix tbody tr + tr > * { border-top: 1px solid #e9edf2; }
+        #score-matrix tbody tr.picked > * { background: var(--selection); }
+        #score-matrix tbody tr.picked .order { box-shadow: inset 4px 0 var(--team); }
+        #score-matrix td.order { font: italic 700 21px/1 var(--number-font); color: #435972; }
+        #score-matrix th button { justify-content: flex-start; padding-left: 2px; gap: 12px; font-size: 16px; text-align: left; }
+        .row-team small { display: block; color: var(--muted); font-weight: 500; font-size: 12px; }
+        #score-matrix td.item-score { padding: 9px 4px; }
+        #score-matrix td.total-score { padding-inline: 5px; }
+        #score-matrix td.step-gap { font-weight: 650; font-size: 15px; color: #384e66; }
+        #score-matrix .step-plan button { justify-content: space-between; text-align: left; font-size: 14px; line-height: 1.5; gap: 2px; }
+        .step-plan small { display: block; margin-left: -.45em; font-size: 12px; color: var(--muted); }
+        .step-plan svg { flex-shrink: 0; width: 16px; height: 16px; stroke: #74889e; stroke-width: 2; fill: none; }
+        .step-plan .has-plan { font-weight: 650; }
+        .step-plan .has-plan small { font-weight: 500; }
+        #estimate-notes summary { position: absolute; right: calc(var(--gutter) + 270px); bottom: 4px; }
+        #estimate-notes:has(details[open]) { position: relative; }
+        #estimate-notes details[open] summary { bottom: calc(100% + 4px); }
+      }
+      @media (hover:hover) and (pointer:fine) {
+        #score-matrix tbody tr:not(.picked):hover { background: #f8fafc; }
+        #score-matrix [data-inspect]:hover { box-shadow: inset 0 0 0 2px rgb(9 39 70 / .38); }
+        #score-matrix button:is([data-pick],[data-estimate]):hover { color: var(--electric); }
+        #score-changes:hover { border-color: var(--blue); }
+      }
       .score-key button, .research-link, .leaders-heading button, .board-footer button {
         display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; color: var(--blue-deep);
         background: transparent; border: 0; font-weight: 600; font-size: 14px;
       }
-      .score-key button { color: #e4f3ff; font-size: 13px; }
-      #leaderboard { padding: 12px 20px 4px; display: flex; flex-direction: column; }
+      .score-key button { font-size: 13px; color: var(--electric); }
       .leaders-heading { min-height: 44px; }
       #leaders-list { display: grid; grid-template-rows: auto; grid-auto-rows: 1fr; flex: 1; }
       .leader, .leader-legend {
@@ -245,7 +317,6 @@
       }
       .leader[aria-pressed="true"] { background: var(--selection); box-shadow: 8px 0 var(--selection), -8px 0 var(--selection); }
       .position { font: 700 19px Arial; color: var(--muted); }
-      .leader:first-of-type .position { color: #94610c; }
       .leader-name, .team-letter { display: inline-flex; align-items: center; }
       .leader-name { gap: 6px; font-size: 13px; font-weight: 600; }
       .team-letter { justify-content: center; width: 28px; height: 28px; border-radius: 7px; font: 700 16px/1 Arial; background: color-mix(in srgb,var(--team) 12%,white); color: color-mix(in srgb,var(--team) 72%, #071421); }
@@ -253,60 +324,76 @@
       .to-next { color: var(--muted); }
       .goal-note { line-height: 1.45; overflow-wrap: anywhere; }
       .goal-note span, .overtake-goal b span { display: inline-block; }
-      #estimate-notes { border-top: 1px solid var(--line); }
-      #estimate-notes details { margin: 0; color: var(--muted); font-size: 13px; }
-      #estimate-notes summary { min-height: 44px; padding: 10px 0; }
-      .trial-summary { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: center; padding: 10px 24px; }
+      .daily-panel { display: flex; align-items: stretch; padding: 12px 16px 12px var(--gutter,24px); gap: 20px; }
+      .trial-summary { display: grid; grid-template-columns: auto minmax(0, 1fr); flex: 1; min-width: 0; gap: 16px; align-items: center; }
       .trial-summary > div:first-child { display: grid; grid-template-columns: max-content max-content; align-items: center; gap: 2px 16px; }
       .trial-summary > div:first-child > small { grid-column: 1 / -1; margin: 0; font-size: 12px; }
-      .trial-team { display: flex; align-items: center; gap: 16px; white-space: nowrap; }
+      .trial-team { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
       .trial-summary-label { font-size: 15px; font-weight: 600; }
-      .trial-summary-total { font: 700 26px Arial,sans-serif; }
-      .trial-summary small, .kpi-unit, #trend-readout small { margin-left: 3px; color: var(--muted); font-size: 14px; font-weight: 500; }
+      .trial-summary-total { font: 700 27px var(--number-font); }
+      .trial-summary small { margin-left: 3px; color: var(--muted); font-size: 14px; font-weight: 500; }
       .trial-summary-breakdown { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: 8px; }
       .trial-team { justify-content: center; min-height: 44px; background: none; border: 0; border-radius: 8px; padding: 0; }
       .trial-team strong { font: 600 20px Arial,sans-serif; }
       .trial-team[aria-pressed="true"] { background: var(--selection); }
       .trial-summary-unavailable { color: var(--muted); font-size: 14px; }
-      .admission-notice { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; color: #6b4600; background: #fff5db; border: 1px solid #ecce86; border-radius: 12px; padding: 12px 20px; font-weight: 600; }
-      .admission-notice-asof { margin-left: auto; font-size: 13px; font-weight: 400; }
-      #results-title { margin: 12px 0 -4px; font-size: 20px; }
-      .summary-grid { align-items: stretch; }
-      .kpi-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
-      .kpi { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; padding: 16px 24px; }
-      .kpi:nth-child(even) { border-left: 1px solid var(--line); }
-      .kpi:nth-child(n+3) { border-top: 1px solid var(--line); }
-      .kpi-label { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #344f68; }
-      .kpi-label svg { color: var(--blue); }
-      .kpi-value, #trend-readout strong { margin: 4px 0; font: 700 34px/1.2 Arial,sans-serif; letter-spacing: -.025em; }
-      .kpi-detail { font-size: 13px; color: var(--muted); }
-      .kpi-detail b { padding-left: 2px; font-weight: 600; }
-      .kpi-conditions summary { position: absolute; top: 4px; right: 4px; min-height: 44px; width: 44px; display: grid; place-items: center; color: #61798d; list-style: none; }
+      .admission-notice { display: grid; align-items: center; grid-template-columns: auto 1fr; column-gap: 16px; color: #0e5949; background: #e7f6f1; border-radius: 9px; padding: 8px 20px; font-size: 14px; font-weight: 650; }
+      .admission-notice-title { display: flex; align-items: center; gap: 8px; grid-row: 1/3; }
+      .admission-notice-title::before { content: "+"; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font: 500 18px/1 Arial; background: #20795e; color: #fff; }
+      .admission-notice-asof { color: #39655e; font-size: 12px; font-weight: 400; }
+      /* A single statistical strip. Monthly readings use the original admission date series. */
+      .summary-grid {
+        --tint: #bcd1e6; --chart: #69e0f7; --edge: rgb(188 214 238 / .2);
+        display: grid; align-items: center; grid-template-columns: minmax(0,1.24fr) minmax(0,1fr);
+        position: relative; background: linear-gradient(107deg,#0a2039,#0f2c4b 41%,#123c62 65%,#123354); color: white;
+        border-radius: 16px; padding: 16px 4px 18px; box-shadow: var(--surface);
+      }
+      .track-lines { position: absolute; top: 0; width: 55.3%; left: 0; height: 100%; overflow: hidden; opacity: .14; pointer-events: none; }
+      .kpi-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+      .kpi { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; padding-inline: clamp(16px, 1.85vw, 28px) 8px; }
+      .kpi:not(:first-child) { border-left: 1px solid var(--edge); }
+      .kpi-label { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #e2edf8; }
+      .kpi-label svg { color: #84ccff; }
+      .kpi-value, #trend-readout strong { font: 700 clamp(36px,3.4vw,50px)/1.08 var(--number-font); letter-spacing: -.03em; margin: 9px 0 5px; }
+      .kpi-unit, #trend-readout small { margin-left: 5px; color: #e2effb; font: 600 17px/1 Arial, sans-serif; }
+      .kpi-detail { color: var(--tint); font-size: 13px; line-height: 1.55; }
+      .kpi-detail span, .kpi-detail b { display: inline-block; }
+      .kpi-detail b { margin-left: 3px; font-size: 14px; }
+      .kpi-detail .up { color: #77eed4; }
+      .kpi-detail .down { color: #ffbda9; }
+      #board-table .up { color: #216e51; }
+      #board-table .down { color: var(--red-deep); }
+      .kpi-conditions summary { position: absolute; top: -10px; right: 0; min-height: 44px; width: 44px; display: grid; place-items: center; color: var(--tint); list-style: none; border-radius: 6px; }
       .kpi-conditions summary::-webkit-details-marker { display: none; }
-      .kpi-conditions p { position: absolute; z-index: 4; left: 8px; right: 8px; top: 44px; padding: 14px; margin: 0; font-size: 14px; border-radius: 10px; background: var(--navy-800); color: white; box-shadow: var(--shadow); }
-      .kpi-detail .up, #board-table .up { color: #216e51; }
-      .kpi-detail .down, #board-table .down { color: var(--red-deep); }
-
-      .trend { display: flex; flex-direction: column; padding: 16px 24px; }
-      .trend-heading button[data-goto] { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0; background: none; border: 0; font-size: 16px; }
-      .trend-heading svg { color: var(--muted); }
-      #trend-readout { display: flex; gap: 12px; align-items: baseline; font-size: 14px; color: var(--muted); }
-      #trend-readout strong { color: var(--ink); }
-      #trend-plot { position: relative; min-height: 112px; flex: 1; margin: 14px 20px 28px 36px; }
+      .kpi-conditions summary svg { width: 16px; height: 16px; }
+      .kpi-conditions[open] summary, .kpi-conditions summary:hover { color: #fff; }
+      .kpi-conditions p { position: absolute; z-index: 4; left: 6px; top: 36px; width: min(274px, 100vw - 48px); padding: 16px; margin: 0; font-size: 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); box-shadow: 0 10px 30px rgb(5 23 40 / .22); }
+      .summary-grid :focus-visible { outline-color: #96d6ff; }
+      .trend { display: grid; grid-template-columns: 116px minmax(0,1fr); align-items: center; column-gap: 18px; padding-inline: clamp(16px,1.85vw,28px); position: relative; }
+      .trend::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; border-left: 1px solid var(--edge); }
+      .trend-heading { grid-column: 1/-1; }
+      .trend-heading button[data-goto] { display: flex; align-items: center; gap: 3px; min-height: 36px; padding: 0; color: #e2edf8; background: none; border: 0; font-size: 14px; font-weight: 600; }
+      .trend-heading svg { width: 15px; color: var(--tint); }
+      #trend-mode { background: rgb(0 8 25 / .32); border-radius: 8px; padding: 3px; }
+      #trend-mode button { min-height: 28px; padding: 0 13px; font-size: 13px; color: var(--tint); border-radius: 5px; }
+      #trend-mode button[aria-pressed="true"] { color: #16334f; background: #edf6ff; }
+      #trend-readout { display: flex; flex-direction: column; align-items: flex-start; font-size: 13px; color: var(--tint); line-height: 1.45; }
+      #trend-readout strong { margin: 0 0 3px; color: white; }
+      #trend-readout span span { display: inline-block; }
+      #trend-plot { position: relative; min-height: 66px; margin: 14px 14px 24px 28px; }
       #trend-chart, #trend-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
       #trend-month { position: absolute; width: calc(100% + 16px); height: calc(100% + 32px); left: -8px; top: -4px; margin: 0; cursor: crosshair; opacity: 0; touch-action: pan-y; }
-      #trend-plot:has(input:focus-visible) { outline: 2px solid var(--blue); outline-offset: 6px; }
-      .grid-line { position: absolute; width: 100%; border-bottom: 1px dashed var(--line); }
-      .grid-line span { position: absolute; right: calc(100% + 10px); transform: translateY(-50%); color: var(--muted); font-size: 12px; }
+      #trend-plot:has(input:focus-visible) { outline: 2px solid var(--chart); outline-offset: 6px; }
+      .grid-line { position: absolute; width: 100%; border-bottom: 1px dashed var(--edge); }
+      .grid-line span { position: absolute; right: calc(100% + 10px); transform: translateY(-50%); color: var(--tint); font-size: 12px; }
       .reading { position: absolute; inset-block: 0; width: 0; }
-      .reading b { position: absolute; top: calc(100% + 8px); transform: translateX(-50%); white-space: nowrap; font-size: 12px; font-weight: 500; color: var(--muted); }
-      .reading i { position: absolute; left: 0; bottom: var(--height); transform: translate(-50%,50%); width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--blue); background: white; }
-      .reading.is-current b { font-weight: 700; color: var(--blue-deep); }
-      .reading.is-current i { background: var(--blue-deep); border-color: white; box-shadow: 0 0 0 4px #3475a72b; width: 13px; height: 13px; }
+      .reading b { position: absolute; top: calc(100% + 8px); transform: translateX(-50%); white-space: nowrap; font-size: 12px; font-weight: 500; color: var(--tint); }
+      .reading i { position: absolute; left: 0; bottom: var(--height); transform: translate(-50%,50%); width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--chart); background: #113357; }
+      .reading.is-current b { font-weight: 700; color: #fff; }
+      .reading.is-current i { background: var(--chart); border-color: white; box-shadow: 0 0 0 5px rgb(105 224 247 / .2); width: 13px; height: 13px; }
       .is-monthly .reading { width: min(28px, 52% / var(--count)); transform: translateX(-50%); text-align: center; }
-      .is-monthly .reading i { bottom: 0; transform: none; height: var(--height); width: 100%; border-radius: 4px 4px 0 0; background: #88bade; border: 0; box-shadow: none; }
-      .is-monthly .is-current i { background: var(--blue-deep); }
-
+      .is-monthly .reading i { bottom: 0; transform: none; height: var(--height); width: 100%; border-radius: 4px 4px 0 0; background: #5993c5; border: 0; box-shadow: none; }
+      .is-monthly .is-current i { background: var(--chart); }
       .board-heading { padding: 16px 20px; }
       .board-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
       #board-table { border-collapse: separate; border-spacing: 0; width: 100%; text-align: right; white-space: nowrap; font-size: 16px; }
@@ -333,100 +420,229 @@
         .leaders-heading button:hover, .board-footer button:hover, .trend-heading button[data-goto]:hover { text-decoration: underline; }
         .find-button:hover { background: #2b455e; }
       }
+      @media (min-width:901px) and (max-width:1199px) {
+        .topbar-inner, .container { width: calc(100% - 48px); }
+        .view-controls { gap: 4px; justify-content: space-between; }
+        .view-controls button { padding-inline: 6px; }
+        .view-controls button:last-child { margin-inline-start: 0; }
+        .kpi-label > svg { display: none; }
+        .kpi-detail { font-size: 12px; }
+        .kpi-detail b { margin: 0; font-size: 12px; }
+        #score-matrix th button { font-size: 14px; gap: 8px; }
+        #score-matrix .step-plan { padding-right: 12px; width: 20%; }
+        #score-matrix .step-plan button { font-size: 13px; text-wrap: pretty; }
+        #score-matrix .team-flag { width: 30px; height: 32px; font-size: 17px; }
+        #score-matrix td.item-score { padding-inline: 3px; }
+        #score-matrix thead th { font-size: 12px; }
+        .show-changes #score-matrix .rating { flex-direction: column; font-size: 18px; gap: 2px; }
+        .show-changes #score-matrix .total-score .rating { font-size: 23px; }
+        .trend { column-gap: 4px; grid-template-columns: 100px minmax(0,1fr); }
+        .trial-team { gap: 4px; }
+        .trial-summary, .daily-panel { gap: 12px; }
+        .daily-panel { padding-left: 16px; }
+        .admission-notice { padding: 8px 12px; gap: 0 8px; }
+      }
       @media (max-width:1100px) {
-        #scores { padding-inline: 12px; }
-        #score-matrix th:first-child { width: 90px; }
-        #score-matrix th button span { display: none; }
-        #score-matrix tbody tr:first-child .rating { flex-direction: column; gap: 1px; font-size: 21px; }
         #board-table :is(th,td) { padding-inline: 10px; }
         .rate-line { display: none; }
-        .kpi { padding: 16px; }
-        .leader, .leader-legend { grid-template-columns: 32px 84px 32px 56px minmax(0,1fr); gap: 5px; }
+        .reading b.minor { display: none; }
+        .trial-team strong small { display: none; }
+        .trend .reading:nth-of-type(even):not(:last-of-type) b { display: none; }
       }
-      @media (min-width:901px) and (max-width:1000px) {
-        .leader, .leader-legend { grid-template-columns: 30px 42px 32px 52px minmax(0,1fr); gap: 5px; }
-        .leader-name { justify-content: center; }
-        .leader-name span:last-child { display: none; }
-        .leader-legend span:nth-child(2) { text-align: center; }
+      @media (min-width:901px) and (max-width:1020px) {
+        .page-name { gap: 8px; }
+        #scope-context { padding-left: 9px; font-size: 13px; gap: 9px; }
+        .team-switch button { padding-inline: 12px; min-width: 44px; }
+        .kpi { padding-left: 12px; }
+        .kpi-detail span { white-space: normal; text-wrap: pretty; }
+        .kpi-conditions summary { width: 32px; }
+        .kpi-label { font-size: 13px; }
+        .admission-notice { grid-template-columns: 1fr; }
+        .admission-notice-title { grid-row: auto; }
+        #score-matrix th:nth-child(2) { width: 12.5%; }
+        #score-matrix .team-flag { width: 29px; height: 30px; font-size: 16px; }
+        #score-matrix th button { font-size: 13px; gap: 6px; }
+        #score-matrix .step-plan small { font-size: 11px; }
       }
       @media (max-width:900px) {
-        .trial-team { gap: 5px; }
-        .trial-summary { gap: 16px; padding-inline: 16px; }
-        .race-overview, .summary-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-        #leaderboard { padding: 8px 12px; }
-        .leader, .leader-legend { grid-template-columns: 32px 50px 32px 54px minmax(0,1fr); gap: 6px; }
+        h1 { font-size: 23px; }
+        .hero h2 { font-size: 17px; }
+        .page-name { justify-content: flex-start; gap: 8px 12px; }
+        #pin-team { margin-left: auto; padding-inline: 0; }
+        #scope-context { font-size: 13px; padding-left: 12px; }
+        .dashboard-nav select { font-size: 16px; }
+        .summary-grid { display: contents; }
+        .kpi-strip, .trend { background: linear-gradient(112deg,#0b2039,#12395e); border-radius: 13px; padding: 18px 6px; }
+        .kpi-strip { position: relative; }
+        .track-lines { width: 100%; opacity: .12; border-radius: inherit; }
+        .kpi { padding-inline: 16px 6px; }
+        .kpi-value { font-size: clamp(28px,5.25vw,42px); }
+        .kpi:last-child .kpi-conditions p { left: auto; right: 6px; }
+        .kpi:nth-child(2) .kpi-conditions p { left: 50%; transform: translateX(-50%); }
+        .race-overview, .daily-panel, .team-board { border-radius: 14px; }
+        .race-overview { --gutter: 14px; order: 1; }
+        .daily-panel { order: 2; flex-direction: column; gap: 12px; padding: 12px 14px; }
+        .trend { order: 3; padding: 12px 20px 16px; }
+        .trend::before { display: none; }
+        .highlights { order: 4; }
+        .team-board { order: 5; }
+        .scores-heading { min-height: 56px; gap: 12px; }
+        #scores-title span, .score-key [data-goto="standings"] { display: none; }
+        #score-changes { min-height: 40px; padding: 0 8px; }
+        #score-matrix { width: calc(100% - var(--gutter) * 2 + 4px); margin: 0 auto; }
+        #score-matrix th:first-child { width: 16%; min-width: 80px; font-size: 14px; text-align: left; padding-left: 2px; }
+        #score-matrix thead th { border: none; height: 48px; background: none; font-size: 13px; color: var(--muted); }
+        #score-matrix .team-flag { width: 30px; height: 30px; font-size: 17px; }
+        #score-matrix td { padding: 3px; }
+        #score-matrix .picked { background: var(--selection); }
+        #score-matrix thead .picked { border-radius: 9px 9px 0 0; box-shadow: inset 0 3px var(--electric); }
+        #score-matrix tr:last-child .picked { border-radius: 0 0 9px 9px; }
+        #score-matrix :is(.rating,.na) { min-height: 42px; gap: 4px; }
+        #score-matrix .total-score .rating { font-size: 25px; min-height: 48px; }
+        #score-matrix .rank-label { color: var(--muted); font: 500 12px/1.2 Arial, sans-serif; }
+        #score-matrix [data-inspect] { position: relative; }
+        #score-matrix [data-inspect]::after { content: ""; position: absolute; inset: -2px; }
+        #score-matrix tbody tr:first-child th { font: 750 14px/1 Arial, sans-serif; }
+        .show-changes #score-matrix .total-score .rating:has(.cell-change) { display: grid; grid-template-columns: auto auto; align-content: center; gap: 2px; }
+        .show-changes #score-matrix .total-score .rating > span { grid-column: 1/-1; }
+        .show-changes #score-matrix .total-score .changed { padding: 1px 3px; }
+        .score-key { border-top: 0; padding-block: 4px; font-size: 12px; gap: 12px; }
+        .score-key button { font-size: 12px; gap: 4px; flex: none; }
+        #leaderboard { padding: 6px var(--gutter) 0; border-top: 1px solid var(--line); }
+        .leaders-heading button { font-size: 13px; gap: 4px; }
+        .leader, .leader-legend { grid-template-columns: 8% 13% 10% 16% minmax(0,1fr); gap: 6px; }
+        .leader-legend { min-height: 32px; }
+        .leader-legend span:nth-child(2) { text-align: center; }
         .leader-name { justify-content: center; }
         .leader-name span:last-child { display:none; }
-        .leader-legend span:nth-child(2) { text-align:center; }
-        .goal-note { font-size: 13px; }
-        .kpi-label > svg { display: none; }
-        .kpi-conditions summary { right: 0; }
-        .trend { padding: 12px 16px; }
-        .reading b.minor { display: none; }
-        .switch button { min-height: 44px; }
+        .leader strong { font: 700 21px var(--number-font); }
+        .leader .position { font-size: 17px; font-style: italic; }
+        .goal-note { font-size: 13px; text-wrap: pretty; }
+        #estimate-notes summary { font-size: 12px; }
+        #estimate-notes { border-top: 1px solid var(--line); }
+        .trial-team { gap: 6px; }
+        .trial-summary { gap: 14px; }
+        .admission-notice { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 10px 12px; }
+        .admission-notice-asof { margin-left: auto; }
+        .switch button { min-height: 44px; padding-inline: 12px; }
+        #trend-mode button { min-height: 38px; padding-inline: 18px; }
+        #trend-title button { min-height: 44px; font-size: 15px; }
+        #trend-readout strong { font-size: 40px; }
+        #trend-plot { min-height: 96px; }
       }
       @media (max-width:780px) {
-        .race-overview, .summary-grid { grid-template-columns: minmax(0,1fr); }
-        h1 { font-size: 22px; }
-        #scores { padding: 8px 12px 0; }
-        #score-matrix th:first-child { width: 82px; font-size: 13px; }
-        #score-matrix th button { font-size: 16px; }
-        #score-matrix td { padding: 2px; font-size: 16px; }
-        #score-matrix .rating, #score-matrix .na { min-height: 30px; }
-        #leaderboard { padding: 4px 12px; }
-        .leader { min-height: 44px; }
-        .leader-legend { min-height: 24px; }
-        .leader strong { font-size: 19px; }
-        .leader .team-letter { width: 24px; height: 24px; font-size: 14px; }
-        .leader-name { font-size: 12px; }
-        .trial-summary { grid-template-columns: 1fr; gap: 10px; }
-        .trial-team { gap: 4px; }
-        .kpi-value { font-size: 30px; }
-        .kpi-detail b { display: inline-block; }
         .board-heading { padding: 12px; }
         .switch button { padding: 0 12px; }
         #board-table th:first-child { padding-inline: 12px 8px; box-shadow: 1px 0 var(--line); }
         #board-table .team-word { display: none; }
         #board-table :is(th,td) { padding-inline: 8px; }
         .board-footer { padding: 10px 12px; }
+        .kpi-label > svg { display: none; }
+        #score-matrix .total-score .rating, .show-changes #score-matrix .rating { flex-direction: column; gap: 1px; }
+        .kpi-conditions summary { right: 0; }
       }
-      @media (max-width:520px) {
-        .trial-team { flex-direction: column; }
-        .trial-team strong { font-size: 18px; }
-        .trial-summary .team-letter { width: 100%; height: 24px; font-size: 14px; }
-        .trial-summary-total { font-size: 22px; }
+      @media (max-width:640px) {
+        .workspace-heading { padding: 14px 0 12px; }
+        .page-name { gap: 8px; }
+        #scope-context { font-size: 13px; }
+        .page-name:has(#pin-team:not([hidden])) #scope-context { order: 1; flex-basis: 100%; padding: 0; border: 0; }
+        #scope-context b { font-size: 15px; }
+        #pin-team { font-size: 13px; }
+        #score-matrix th:first-child { width: 84px; font-size: 13px; }
+        #score-matrix td { padding: 2px; }
+        #score-matrix :is(.rating,.na) { min-height: 40px; font-size: 17px; }
+        #score-matrix .total-score .rating { font-size: 23px; }
+        #score-matrix tbody tr:first-child th { font-size: 13px; }
+        .kpi-strip { padding: 16px 0; }
+        .kpi { padding-inline: 12px 4px; }
+        .kpi-value { font-size: clamp(27px,6.8vw,34px); margin-block: 8px 5px; }
+        .kpi-label { font-size: 13px; }
+        .kpi-unit { margin-left: 3px; font-size: 13px; }
+        .kpi-conditions summary { width: 30px; top: -12px; }
+        .kpi-detail { font-size: 12px; line-height: 1.45; }
+        .kpi-detail b { font-size: 12px; margin-left: 0; display: block; }
+        .index-scale { font-size: 11px; gap: 3px; }
+        .index-scale i { width: 25px; height: 7px; }
+        .trial-summary { grid-template-columns: 1fr; gap: 8px; }
         .trial-summary > div:first-child { justify-content: space-between; }
-        .kpi-grid { position: relative; }
-        .kpi { padding: 14px 12px; }
-        .kpi-conditions summary { top: 2px; }
-        .kpi-conditions p { inset-inline: 4px auto; width: calc(200% - 8px); }
-        .kpi:nth-child(even) .kpi-conditions p { inset-inline: auto 4px; }
-        .kpi-value { font-size: 28px; }
-        .trend-heading button[data-goto] { font-size: 15px; }
+        .trial-team { gap: 4px; }
+        .trial-team strong { font-size: 18px; }
+        .trial-summary-total { font-size: 22px; }
+        .trend { grid-template-columns: 1fr; padding: 10px 16px 16px; gap: 4px; }
+        #trend-readout { flex-direction: row; align-items: baseline; gap: 14px; }
+        #trend-plot { margin-left: 36px; min-height: 106px; }
         .board-heading h2 { font-size: 16px; }
         .switch button { font-size: 14px; padding: 0 8px; }
         .reading b { font-size: 11px; }
       }
+      @media (max-width:480px) {
+        .race-overview { --gutter: 12px; }
+        #scope-context { display: flex; flex-wrap: wrap; gap: 3px 14px; }
+        #scope-context .mobile-estimate { flex: 1 0 100%; }
+        .kpi { padding-inline: 10px 2px; }
+        .kpi-detail { font-size: 11px; }
+        .kpi-detail span { max-width: 100%; white-space: nowrap; }
+        .kpi-label { font-size: 12px; }
+        .kpi-conditions summary { width: 26px; right: 2px; }
+        .kpi-conditions summary::before { content: ""; position: absolute; inset: 0 0 0 -18px; }
+        .kpi-conditions summary svg { width: 14px; height: 14px; }
+        .scores-heading { gap: 9px; min-height: 52px; padding-block: 6px; }
+        #score-changes { font-size: 12px; gap: 5px; border-color: transparent; padding-inline: 4px 0; }
+        .score-key { gap: 7px; }
+        #score-hint { line-height: 1.5; }
+        #score-hint > span { display: block; margin-left: 0; }
+        .score-key button { gap: 2px; }
+        .leader, .leader-legend { grid-template-columns: 27px 40px 34px 57px minmax(0,1fr); gap: 4px; }
+        .leader strong { font-size: 19px; }
+        .leader .team-letter { width: 26px; height: 26px; font-size: 14px; }
+        .goal-note, .to-next { font-size: 12px; }
+        .admission-notice { padding: 8px 12px; font-size: 13px; gap: 2px 10px; }
+        .admission-notice-asof { font-size: 11px; }
+      }
       @media (max-width:389px) {
-        .leader, .leader-legend { grid-template-columns: 24px 40px 32px 50px minmax(0,1fr); gap: 4px; }
+        .index-scale { gap: 2px; }
+        .index-scale i { width: 18px; }
+        .race-overview { --gutter: 10px; }
+        #score-matrix th:first-child { width: 76px; font-size: 12px; }
+        #score-matrix tbody tr:first-child th { font-size: 12px; }
+        .leader, .leader-legend { grid-template-columns: 24px 37px 30px 50px minmax(0,1fr); gap: 4px; }
+        .leader-legend { font-size: 11px; }
+        .kpi { padding-left: 8px; }
+        .kpi-value { font-size: 26px; }
+        .kpi-conditions summary { right: 0; }
       }
       @media (max-width:365px) {
         .hero h2 { font-size: 16px; }
-        #scores { padding-inline: 8px; }
-        #score-matrix th:first-child { width: 70px; font-size: 12px; }
-        #score-matrix td { font-size: 15px; }
-        .index-scale i { width: 48px; }
-        .leader, .leader-legend { grid-template-columns: 22px 37px 27px 47px minmax(0,1fr); gap: 3px; }
-        .leader-legend { font-size: 11px; }
-        .goal-note { font-size: 12px; }
-        .kpi-label { font-size: 13px; }
-        .kpi-detail, #trend-readout span { font-size: 12px; }
+        .index-scale span { display: none; }
+        .index-scale i { width: 16px; }
+        .scores-heading { gap: 6px; }
+        .race-overview { --gutter: 8px; }
+        #score-matrix th:first-child { width: 69px; font-size: 12px; }
+        #score-matrix tbody tr:first-child th { font-size: 11px; }
+        .kpi-value { font-size: 23px; }
+        .kpi-detail { font-size: 11px; }
+        .kpi-label { font-size: 11px; letter-spacing: -.025em; }
+        .kpi-conditions summary { width: 24px; top: -13px; }
+        .trial-team { flex-direction: column; }
+        .trial-summary .team-letter { width: 100%; height: 24px; font-size: 14px; }
+        .leader, .leader-legend { grid-template-columns: 22px 34px 26px 45px minmax(0,1fr); gap: 3px; }
         .trend { padding-inline: 12px; }
-        .trend-heading button[data-goto] { font-size: 14px; }
         .switch button { font-size: 13px; padding-inline: 6px; }
       }
       #team-filters { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); max-width: 480px; gap: 4px; }
       #team-filters button { padding-inline: 0; }
+      @media (min-width:901px) and (max-height:845px) {
+        :root { --screen-gap: 14px; --header-h: 56px; }
+        .view-controls button { min-height: 44px; }
+        .workspace-heading { padding: 12px 0; }
+        .summary-grid { padding-block: 10px 13px; }
+        .kpi-value, #trend-readout strong { font-size: 38px; }
+        #trend-readout { font-size: 12px; }
+        #trend-plot { min-height: 54px; margin-block: 10px 22px; }
+        .scores-heading { min-height: 54px; }
+        #score-matrix thead th { height: 36px; }
+        #score-matrix td.item-score { padding-block: 6px; }
+      }
 
       .main { padding: 0 0 56px; }
 
@@ -499,8 +715,8 @@
       }
 
       .team-card[hidden] { display: none; }
-      .team-card-new { border-color: rgba(217, 119, 6, 0.82); box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.18), var(--shadow); }
-      .admission-badge { display: inline-flex; align-items: center; margin: 0 0 7px; padding: 4px 7px; color: #78350f; border-radius: 999px; background: #fef3c7; font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; }
+      .team-card-new { border-color: #c3ded7; }
+      .admission-badge { display: inline-flex; align-items: center; margin-bottom: 7px; padding: 4px 8px; color: #145c4c; border-radius: 6px; background: #e7f6f1; font-size: 12px; font-weight: 650; }
 
       .team-card-head {
         display: grid;
@@ -543,11 +759,12 @@
       .focus-badge { padding: 4px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
       .focus-badge.strong { color: #8e2926; background: #fae7e5; }
       .focus-badge.watch { color: #245b86; background: #e4eff7; }
-
-      .metric-list { padding: 24px; }
-      .metric-row { display: grid; grid-template-columns: 100px minmax(64px, 1fr) 44px; gap: 12px; align-items: center; min-height: 28px; margin-bottom: 12px; }
-      .metric-row:last-child { margin-bottom: 0; }
-      .metric-label { color: #34485a; font-size: 13px; font-weight: 600; white-space: nowrap; }
+      button.score-ring { padding: 0; border: 0; }
+      .score-ring:focus-visible { outline-offset: 4px; }
+      .metric-list { padding: 14px 24px; }
+      .metric-row { width: 100%; display: grid; grid-template-columns: 100px minmax(64px,1fr) 44px; gap: 12px; align-items: center; padding: 0; min-height: 44px; background: none; border: none; border-radius: 6px; }
+      .metric-row:hover { background: #f5f9fd; box-shadow: 8px 0 #f5f9fd, -8px 0 #f5f9fd; }
+      .metric-label { color: #34485a; font-size: 14px; font-weight: 600; white-space: nowrap; text-align: left; }
       .metric-label small { display: block; margin-top: 3px; font-size: 9px; line-height: 1.3; white-space: normal; font-variant-numeric: tabular-nums; }
       .metric-track { position: relative; height: 10px; border-radius: 999px; background: linear-gradient(90deg, var(--blue-deep) 35%, #d9e1e8 60%, var(--red-deep) 85%); }
       .metric-track::after { content: ""; position: absolute; top: -3px; bottom: -3px; left: 60%; width: 1px; background: rgba(20,34,53,0.28); }
@@ -571,11 +788,22 @@
       .benchmark .referral-rate { color: var(--ink); font-size: 15px; font-weight: 800; }
       .rate-comparison-note { margin: 0; padding: 8px 22px; color: var(--muted); background: #f8fafc; font-size: 10px; }
       .benchmark:last-child { border-right: 0; }
-      .benchmark strong { display: block; font-size: 15px; font-variant-numeric: tabular-nums; }
-      .benchmark span { display: block; margin-top: 2px; color: var(--muted); font-size: 9px; }
-      .benchmark-detail { min-height: 14px; margin-top: 4px; color: #526678; font-size: 9px; line-height: 1.35; font-variant-numeric: tabular-nums; }
-      .benchmark-sample { display: block; color: #294a62; font-size: 10px; font-weight: 700; }
+      .benchmark strong { display: block; font: 700 19px/1.35 var(--number-font); font-variant-numeric: tabular-nums; }
+      .benchmark span { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+      .benchmark-detail { min-height: 14px; margin-top: 4px; color: #526678; font-size: 12px; line-height: 1.5; text-wrap: pretty; font-variant-numeric: tabular-nums; }
+      .benchmark-sample { display: block; color: #294a62; font-size: 12px; font-weight: 700; }
       .team-note { margin: 0; padding: 10px 22px 14px; color: var(--muted); background: #f8fafc; font-size: 11px; }
+      .benchmark .rate-change { font-size: 12px; font-weight: 600; }
+      .benchmark .referral-rate { font-family: var(--number-font); font-size: 17px; }
+      .team-title h3 { font-size: 24px; letter-spacing: 0; }
+      .team-title span { font-size: 14px; }
+      :is(.score-change,.focus-badge) { font-size: 12px; }
+      .focus-badge { border-radius: 6px; }
+      .metric-row .metric-score { font: 700 18px/1.2 var(--number-font); }
+      @media (max-width:780px) {
+        .team-card .metric-row { min-height: 44px; }
+        .team-card .metric-list { padding-block: 10px; }
+      }
 
       .section { margin-top: 42px; }
 
@@ -902,9 +1130,49 @@
 
       .admission-history-panel { overflow: hidden; background: white; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
       .admission-history-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 0 20px; }
-      #admission-history-summary { font-variant-numeric: tabular-nums; }
-      #admission-history-summary strong, #admission-history-summary span { display: block; }
-      #admission-history-summary span { color: var(--muted); font-size: 12px; }
+      #admission-history-summary { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; color: #395574; }
+      #admission-history-summary span { white-space: nowrap; }
+      #admission-history-summary b { font: 700 27px/1 var(--number-font); margin-right: 2px; color: var(--ink); }
+      #admission-history-filters { flex-basis: 100%; }
+      #admission-history-content + .cx-compare { margin-top: var(--screen-gap); }
+      body[data-view="admissions"] #admission-history-section .section-heading > div { display: none; }
+      body[data-view="admissions"] #admission-history-section .section-heading { margin-bottom: 14px; }
+      #admission-history-section .section-heading p { max-width: none; text-align: left; }
+      #admission-ledger { padding-inline: 16px; }
+      #admission-ledger table { width: 100%; table-layout: fixed; border-spacing: 0; text-align: center; font-size: 14px; }
+      #admission-ledger th { font-weight: 600; color: var(--muted); }
+      #admission-ledger button { padding: 0; min-height: 44px; width: 100%; border: 0; background: transparent; border-radius: 6px; }
+      #admission-ledger button:hover { background: var(--selection); }
+      #admission-ledger th button .team-flag { width: 28px; height: 28px; font-size: 16px; }
+      #admission-ledger th button .team-flag::before { border-radius: 6px; }
+      #admission-ledger .picked { background: var(--selection); }
+      #admission-ledger thead .picked { border-radius: 7px 7px 0 0; box-shadow: inset 0 3px var(--blue); }
+      #admission-ledger td { padding: 3px 4px; font: 600 18px/1.4 var(--number-font); }
+      #admission-ledger tbody td span { display: grid; place-items: center; border-radius: 5px; background: color-mix(in srgb,#105697 var(--density), #edf5fc); min-height: 34px; color: var(--tone); }
+      #admission-ledger tbody th small { color: var(--electric); padding-left: 3px; font-size: 12px; }
+      #admission-ledger tfoot :is(td,th) { height: 48px; border-top: 1px solid var(--line); color: var(--navy-900); font-weight: 700; }
+      .ledger-note { display: flex; gap: 6px; justify-content: space-between; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding: 14px 5px 6px; }
+      .ledger-note i { display: inline-block; width: 88px; height: 8px; background: linear-gradient(to right,#edf5fc,#105697); border-radius: 2px; margin-inline: 6px; }
+      @media (max-width:780px) {
+        #admission-history-summary { flex-basis: 100%; padding-block: 4px; justify-content: space-between; gap: 8px; font-size: 13px; }
+        #admission-history-summary b { font-size: 23px; }
+        #admission-view { width: 100%; }
+        #admission-view button { flex: 1; }
+        #admission-ledger { padding-inline: 10px; }
+        #admission-ledger td { padding: 2px; font-size: 16px; }
+        #admission-ledger th { font-size: 13px; }
+        #admission-ledger tbody th small { display: block; padding-left: 0; font-size: 10px; }
+        #admission-history-content .admission-history-tools { padding-inline: 14px; }
+        .ledger-note { padding-inline: 0; font-size: 12px; }
+        .ledger-note i { width: 48px; }
+      }
+      @media (max-width:365px) {
+        #admission-history-summary { font-size: 12px; gap: 3px; }
+        #admission-history-summary b { font-size: 19px; }
+        #admission-ledger { padding-inline: 6px; }
+        #admission-ledger td { font-size: 15px; }
+        #admission-ledger th button .team-flag { width: 24px; height: 24px; font-size: 14px; }
+      }
       .admission-history-legend { display: flex; flex-wrap: wrap; gap: 12px; padding: 0 20px 12px; color: var(--muted); font-size: 12px; }
       .admission-history-legend i { display: inline-block; width: 20px; margin-right: 6px; vertical-align: middle; }
       .admission-bar-key { height: 12px; background: var(--blue); }
@@ -1123,27 +1391,30 @@
       .bt-btn:hover { background: #eef3f7; }
 
       .bt-race { display: grid; }
-      .bt-lane { position: relative; display: grid; grid-template-columns: 38px minmax(0, 1fr) 84px; align-items: center; gap: 14px; padding: 13px 8px; border-bottom: 1px solid #e6ecf1; transition: background .3s; }
-      .bt-lane:last-child { border-bottom: 0; }
-      .bt-lane.is-mine { background: #f4f8fb; box-shadow: inset 3px 0 0 var(--bt-c); }
-      .bt-rank { color: var(--navy-800); font-size: 24px; line-height: 1; font-weight: 900; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: -0.04em; }
-      .bt-rank small { display: block; margin-top: 3px; color: var(--muted); font-size: 8px; font-weight: 800; letter-spacing: .14em; }
+      .bt-lane { position: relative; display: grid; width: 100%; grid-template-columns: 40px minmax(0,1fr) 86px; gap: 16px; align-items: center; background: transparent; border: none; border-bottom: 1px solid var(--line); padding: 14px 10px; color: var(--ink); text-align: left; }
+      .bt-lane:last-child { border-bottom: none; }
+      .bt-lane.is-mine { background: var(--selection); box-shadow: inset 3px 0 0 var(--bt-c); }
+      .bt-lane:hover { background: #f5f9fd; }
+      .bt-lane:focus-visible { outline-offset: -2px; border-radius: 5px; }
+      .bt-rank { font: italic 700 25px/1 var(--number-font); text-align: center; color: var(--navy-800); }
+      .bt-rank small { font: 500 13px Arial,sans-serif; margin-left: 2px; }
       .bt-lane-body { min-width: 0; }
-      .bt-lane-name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 9px; margin-bottom: 9px; font-weight: 900; letter-spacing: -0.02em; }
+      .bt-lane-name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 16px; font-weight: 700; }
+      .bt-lane-name .team-flag { width: 27px; height: 27px; font-size: 15px; }
+      .bt-lane-name .team-flag::before { border-radius: 6px; }
       .bt-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--bt-c); }
-      .bt-move { padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; background: #eef2f5; color: var(--muted); letter-spacing: 0; }
+      .bt-move { padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 500; background: #eef2f5; color: var(--muted); letter-spacing: 0; }
       .bt-move.up { background: #e2f3eb; color: var(--green); } .bt-move.down { background: #fae7e5; color: var(--red-deep); }
       .bt-mine-tag { padding: 2px 8px; border-radius: 999px; background: var(--navy-800); color: #fff; font-size: 9px; font-weight: 900; letter-spacing: .12em; }
-      .bt-track { position: relative; height: 12px; margin-right: 18px; border-radius: 999px; background: #e5ebf0; }
-      .bt-track::after { content: ""; position: absolute; top: -3px; bottom: -3px; left: 60%; width: 1px; background: rgba(20,34,53,0.28); }
-      .bt-bar { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 999px; background: var(--bt-s); transition: width 1.6s cubic-bezier(.2,.75,.15,1); }
-      .bt-runner { position: absolute; z-index: 1; top: 50%; right: 0; display: grid; place-items: center; width: 34px; height: 34px; border: 3px solid #fff; border-radius: 50%; background: var(--bt-s); color: #fff; font-size: 12px; font-weight: 900; font-variant-numeric: tabular-nums; box-shadow: 0 1px 4px rgba(8,24,39,0.42); transform: translate(50%, -50%); }
-      .bt-gap { margin-top: 10px; color: var(--muted); font-size: 11px; }
-      .bt-gap b { color: var(--ink); font-variant-numeric: tabular-nums; }
+      .bt-track { display: block; position: relative; height: 9px; margin-block: 12px 8px; border-radius: 3px; background: #e9eff5; }
+      .bt-track::after { content: ""; position: absolute; top: -3px; bottom: -3px; left: 60%; width: 1px; background: #162e4988; }
+      .bt-bar { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--bt-c); }
+      .bt-gap { display: block; color: var(--muted); }
+      .bt-gap b { color: var(--ink); font-weight: 600; }
       .bt-score { text-align: right; }
-      .bt-score strong { display: block; font-size: 32px; line-height: 1; font-weight: 900; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
-      .bt-score span { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .14em; }
-      .bt-score small { display: block; margin-top: 2px; font-size: 10px; font-weight: 800; color: var(--muted); }
+      .bt-score strong { display: block; font: 700 34px/1 var(--number-font); letter-spacing: -.025em; }
+      .bt-score > span { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .06em; }
+      .bt-score small { display: block; margin-top: 3px; font-size: 12px; font-weight: 600; color: var(--muted); }
       .bt-score small.up { color: var(--green); } .bt-score small.down { color: var(--red-deep); }
 
       .bt-mission { position: relative; overflow: hidden; color: #fff; border: 0; background: linear-gradient(160deg, var(--navy-800), var(--navy-950)); }
@@ -1156,10 +1427,38 @@
       .bt-mission p { margin: 10px 0 0; color: #d5e0e8; font-size: 13px; }
       .bt-mission p b { color: #fff; }
       .bt-mission-list { display: grid; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
-      .bt-mission-list li { display: grid; grid-template-columns: 36px 1fr; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.07); font-size: 12px; line-height: 1.5; }
-      .bt-mission-list li > i { display: grid; place-items: center; width: 36px; height: 36px; border: 2px solid rgba(255,255,255,.85); border-radius: 50%; background: var(--bt-s, var(--navy-800)); font-style: normal; font-size: 12px; font-weight: 900; font-variant-numeric: tabular-nums; }
-      .bt-mission-list b { color: #fff; }
-      .bt-mission-empty { color: #d5e0e8; font-size: 13px; }
+      .bt-mission-list button { display: grid; grid-template-columns: 36px 1fr; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 9px; background: rgb(255 255 255 / .085); text-align: left; font-size: 14px; line-height: 1.5; }
+      .bt-mission-list button:hover { background: rgb(255 255 255 / .15); }
+      .bt-mission-list button:focus-visible { outline-color: #96d6ff; }
+      .bt-mission-list button > i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; background: var(--bt-s); font: 700 18px var(--number-font); }
+      #bt-saved { font-size: 13px; color: var(--muted); }
+      .bt-mission { align-self: stretch; background: linear-gradient(135deg,#0b2039,#12395e); }
+      .distribution { display: grid; margin: 0 2px; }
+      @media (min-width:901px) {
+        #bt-mission { display: flex; flex-direction: column; }
+        #bt-mission-body { display: flex; flex-direction: column; flex: 1; }
+        .distribution { flex: 1; grid-template-rows: auto repeat(5,1fr); }
+        .distribution-row { align-content: center; }
+        #bt-mission .bt-mission-list { flex: 1; grid-template-rows: repeat(5,1fr); }
+        #bt-mission .bt-mission-list li { display: flex; }
+      }
+      .distribution-axis { display: flex; justify-content: space-between; position: relative; color: #c6d7e9; font-size: 12px; }
+      .distribution-axis b { position: absolute; left: 60%; transform: translateX(-50%); font-weight: 500; }
+      .distribution-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 8px; padding: 18px 0; font-size: 14px; }
+      .distribution-row small { font-size: 12px; color: #bfdbf2; }
+      .distribution-row > span { margin-left: auto; color: #d3e6f8; white-space: nowrap; }
+      .distribution-row strong { margin-left: 8px; color: white; font-weight: 650; }
+      .distribution-row > div { width: 100%; height: 7px; background: linear-gradient(to right,transparent var(--start),#61cce3 var(--start) var(--end),transparent var(--end)),#365571; border-radius: 3px; position: relative; }
+      .distribution-row > div::before { content: ""; position: absolute; top: -4px; left: 60%; width: 1px; height: 15px; background: #bcd8f0; }
+      .distribution-row > div::after { content: ""; position: absolute; top: 50%; left: var(--middle); transform: translate(-50%,-50%); width: 12px; height: 12px; background: white; border: 2px solid #113555; border-radius: 50%; }
+      @media (max-width:1020px) {
+        .distribution-row { font-size: 13px; padding-block: 14px; }
+        .distribution-row strong { margin-left: 3px; }
+      }
+      @media (max-width:365px) {
+        .distribution-row { font-size: 12px; column-gap: 5px; }
+        .distribution-row small { font-size: 11px; }
+      }
 
       .bt-titles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
       .bt-title { position: relative; display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 12px; align-items: center; padding: 14px; border: 1px solid #e6ecf1; border-radius: 14px; background: #fff; }
@@ -1298,7 +1597,7 @@
       .cmp-mval small { margin-left: 2px; color: var(--muted); font-size: 10px; font-weight: 600; }
       .cmp-mrow.is-top .cmp-mval { color: var(--navy-950); text-decoration: underline 2px var(--cmp-c); text-underline-offset: 3px; }
       .cmp-mrow.is-overall { color: var(--muted); }
-      .cmp-dim .cmp-mrow:not(.is-focus):not(.is-overall), .cmp-dim .cmp-srow:not(.is-focus):not(.is-overall), .cmp-dim .cmp-insight:not(.is-focus) { opacity: .32; }
+      .cmp-dim .cmp-mrow:not(.is-focus):not(.is-overall), .cmp-dim .cmp-srow:not(.is-focus):not(.is-overall), .cmp-dim .cmp-insight:not(.is-focus) { opacity: .78; }
 
       .cmp-stacks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; }
       .cmp-stack { min-width: 0; }
@@ -1387,9 +1686,9 @@
       .cx-stack-bar { position: relative; display: flex; height: 30px; overflow: hidden; border-radius: 6px; background: #edf2f6; }
       .cx-stack-bar span { display: grid; place-items: center; min-width: 0; overflow: hidden; background: var(--cx-c); color: var(--cx-ink, #fff); font-size: 10px; font-weight: 800; white-space: nowrap; box-shadow: inset -1px 0 0 rgba(255,255,255,.7); }
 
-      .cx-dim { opacity: .3; }
+      .cx-dim { opacity: .75; }
       .cx-table tr.cx-dim { opacity: 1; }
-      .cx-table tr.cx-dim > * { opacity: .3; }
+      .cx-table tr.cx-dim > * { opacity: .75; }
 
       @media (max-width: 980px) { .cx-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
       @media (max-width: 560px) {
@@ -1499,34 +1798,57 @@
         select, input { font-size: 16px; min-height: 44px; }
         button, summary { min-height: 44px; }
       }
-      #score-matrix td button { width: 100%; border: 0; font: inherit; color: inherit; }
-      #score-detail { padding-bottom: max(16px,env(safe-area-inset-bottom)); }
-      #score-evidence { overflow-y: auto; overscroll-behavior: contain; }
-      #score-evidence .detail-score { display:flex; align-items:center; gap:16px; margin: 8px 0 4px; padding: 12px 16px; border-radius: 10px; background: color-mix(in srgb,var(--team) 9%,white); color: var(--muted); font-size: 14px; }
-      .detail-score strong { color: var(--ink); font: bold 38px Arial; }
-      .detail-score small { font-size: 15px; padding-left: 4px; }
-      .detail-estimate { padding: 12px 2px 10px; border-bottom: 1px solid var(--line); font-size: 15px; }
+      #score-matrix button:active { transform: scale(.97); }
+      #score-detail { padding: 18px 22px max(18px,env(safe-area-inset-bottom)); }
+      #score-detail[open] { max-height: min(90dvh,880px); }
+      #score-detail .finder-head { flex: none; }
+      #detail-title { display: flex; align-items: center; gap: 12px; font-size: 20px; }
+      #detail-title .team-flag { width: 33px; height: 33px; font-size: 18px; }
+      .finder-head button { border-radius: 50%; color: var(--muted); }
+      .finder-head button:hover { color: var(--ink); background: #eff4fa; }
+      #detail-tabs { flex: none; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); padding: 4px; gap: 2px; background: #edf2f7; border-radius: 10px; margin: 14px 0; }
+      #detail-tabs button { min-height: 40px; padding: 0; font-size: 13px; border: none; background: transparent; color: #445d76; font-weight: 650; border-radius: 7px; }
+      #detail-tabs button[aria-pressed="true"] { color: #102d49; box-shadow: 0 1px 4px rgb(7 35 65 / .16); background: white; }
+      #score-evidence { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #bccad6 transparent; }
+      #score-evidence .detail-score { display: flex; align-items: center; gap: 16px; padding: 14px 18px; color: #fff; border-radius: 12px; background: linear-gradient(118deg,#0b1e35,#12395e); font-size: 14px; font-weight: 600; }
+      .detail-score strong { font: 700 44px/1.2 var(--number-font); white-space: nowrap; }
+      .detail-score strong small { font: 600 16px Arial, sans-serif; padding-left: 3px; }
+      .detail-score span small { display: block; color: #c2d9ec; font-weight: 400; font-size: 13px; }
+      .detail-score > small { margin-left: auto; font-size: 13px; font-weight: 500; white-space: nowrap; }
+      .detail-estimate { margin: 14px 0; padding: 0 4px; font-size: 15px; }
       .detail-estimate h3 { font-size: 16px; margin: 0; }
-      #score-evidence .detail-estimate p { margin: 4px 0 8px; line-height: 1.55; text-wrap: pretty; }
-      #score-evidence dl { margin: 8px 0; }
-      #score-evidence dl div { display: flex; align-items: center; gap: 12px; min-height: 48px; justify-content: space-between; border-bottom: 1px solid var(--line); font-size: 15px; padding: 6px 2px; }
-      #score-evidence dd { text-align: right; margin: 0; white-space: nowrap; }
+      .detail-estimate strong { display: block; margin: 8px 0; padding: 9px 12px; background: #eff6fc; color: #164e7a; border-radius: 8px; }
+      #score-evidence .detail-estimate p { margin: 4px 0; line-height: 1.6; text-wrap: pretty; }
+      #score-evidence dl { margin: 6px 0; }
+      #score-evidence dl div { display: flex; align-items: center; gap: 12px; min-height: 48px; justify-content: space-between; border-bottom: 1px solid var(--line); font-size: 14px; padding: 7px 4px; }
+      #score-evidence dd { text-align: right; margin: 0; flex-shrink: 0; max-width: 50%; }
+      #score-evidence dd strong { font-size: 17px; white-space: nowrap; }
+      #score-evidence dd small { white-space: nowrap; }
       #score-evidence dd small { display: block; color: var(--muted); font-size: 13px; }
-      #score-evidence p { font-size: 14px; color: var(--muted); margin: 12px 0 8px; }
-      #detail-link { border: none; border-radius: 10px; background: var(--navy-800); color: white; font-size: 15px; min-height: 48px; margin-top: 12px; }
-      @media (hover:hover) and (pointer:fine) {
-        #score-matrix :is(button.rating,button.na):hover { outline: 2px solid #bcdffa; outline-offset: -2px; }
+      #score-evidence p { font-size: 14px; color: var(--muted); margin: 12px 4px 8px; }
+      #detail-link { flex: none; border: none; border-radius: 10px; background: #145a95; color: white; font-size: 15px; min-height: 48px; margin-top: 14px; font-weight: 600; }
+      #detail-link::after { content: " →"; }
+      #detail-link:hover { background: #12487c; }
+      @media (min-width:641px) {
+        #score-detail { width: min(600px, 100% - 48px); margin: auto; }
       }
-      @media (max-width:900px), (pointer:coarse) {
-        #score-matrix .rating, #score-matrix .na { min-height: 40px; }
-        #score-matrix button { position: relative; }
-        #score-matrix button::after { content: ""; position: absolute; inset: -2px; }
-        .score-key { font-size: 12px; }
-        .score-key button { font-size: 12px; }
+      @media (max-width:640px) {
+        #score-detail { padding: 12px 14px max(14px,env(safe-area-inset-bottom)); }
+        #score-detail[open] { max-height: 94dvh; }
+        #detail-tabs { grid-template-columns: repeat(3,minmax(0,1fr)); margin: 10px 0; }
+        #detail-tabs button { min-height: 42px; }
+        #detail-title { font-size: 18px; }
+        #score-evidence .detail-score { padding: 10px 14px; gap: 12px; }
+        #detail-link { margin-top: 10px; }
       }
       @media (max-width:365px) {
-        .score-key { font-size: 11px; }
-        .score-key button { gap: 2px; }
+        #detail-title { font-size: 16px; gap: 8px; }
+        #score-evidence .detail-score { padding: 10px; gap: 9px; font-size: 12px; }
+        .detail-score strong { font-size: 34px; }
+        .detail-score span small, .detail-score > small { font-size: 11px; }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        #score-matrix button, .team-switch button, #score-changes { transition: transform .14s var(--ease-control), box-shadow .16s, background-color .16s; }
       }
 
       /* Research and the linked readings on the overview */
@@ -1546,20 +1868,43 @@
       #highlights-list b { color: var(--blue-deep); font-size: 16px; margin-left: auto; }
       #highlights-list strong { font-size: 26px; line-height: 1.35; }
       #highlights-list small { color: var(--muted); font-size: 13px; }
-      .research-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-      #research-search { flex: 1 1 250px; min-width: 0; width: 100%; padding: 0 14px; border-radius: 10px; border: 1px solid #c5d2dd; font-size: 16px; background: white; min-height: 44px; }
-      #research-groups { display: flex; flex-wrap: wrap; gap: 6px; }
-      #research-groups button { font-size: 14px; padding: 0 12px; min-height: 40px; background: #fff; color: #264661; border-radius: 8px; border: 1px solid var(--line); }
-      #research-groups button[aria-pressed="true"] { background: var(--navy-800); border-color: var(--navy-800); color: white; }
-      .research-meta { margin: 16px 0 10px; color: var(--muted); font-size: 14px; }
-      #research-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr)); gap: 16px; }
+      /* Team research. The same readings can be scanned by row or explored as graphs. */
+      .research-layout {
+        --study-cols: minmax(215px,2.3fr) repeat(5,minmax(0,1fr));
+        --study-top: calc(var(--header-h) + 49px);
+        display: grid; grid-template-columns: clamp(175px,16vw,215px) minmax(0,1fr); gap: var(--screen-gap); align-items: start;
+      }
+      .research-categories { position: sticky; top: calc(var(--study-top) + 16px); padding: 8px; border: 1px solid var(--line); background: white; border-radius: 14px; box-shadow: var(--surface); }
+      #research-category { display: none; }
+      #research-groups { display: grid; gap: 4px; }
+      #research-groups button, #research-layout button { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 38px; }
+      #research-groups button { min-height: 45px; padding: 0 12px; border: 0; color: #314b66; font-size: 14px; background: none; border-radius: 8px; font-weight: 600; }
+      #research-groups button span { font: 500 14px var(--number-font); color: var(--muted); margin-left: auto; }
+      #research-groups button[aria-pressed="true"], #research-layout button[aria-pressed="true"] { color: white; background: #133656; }
+      #research-groups button[aria-pressed="true"] span { color: #d1e9ff; }
+      #research-groups button:nth-child(3) { margin-bottom: 12px; position: relative; }
+      #research-groups button:nth-child(3)::after { content: ""; position: absolute; bottom: -9px; inset-inline: 8px; border-bottom: 1px solid var(--line); }
+      .research-layout svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; fill: none; flex: none; }
+      .research-toolbar { display: flex; align-items: center; gap: 12px; }
+      .research-query { flex: 1; min-width: 0; position: relative; }
+      .research-query svg { position: absolute; width: 20px; height: 20px; left: 13px; top: calc(50% - 10px); color: var(--muted); }
+      #research-search { min-width: 0; width: 100%; padding: 0 12px 0 43px; border-radius: 10px; border: 1px solid #c9d6e2; font-size: 16px; background: white; min-height: 46px; color: inherit; }
+      #research-search::placeholder { color: #657990; }
+      #research-layout { background: #e2eaf1; }
+      #research-layout button { font-size: 14px; padding-inline: 16px; }
+      .research-meta { margin: 8px 0; min-height: 36px; color: var(--muted); font-size: 13px; }
+      .research-meta span:last-child { margin-left: auto; }
+      #research-count { font-weight: 600; }
+      #research-back { margin-right: auto; min-height: 36px; padding-inline: 6px; border: 0; background: none; color: var(--electric); font-size: 13px; font-weight: 600; }
+      #research-back:hover { text-decoration: underline; }
+      #research-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); gap: 16px; }
       .research-card { display: flex; flex-direction: column; min-width: 0; padding: 12px 20px 16px; background: var(--panel); border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--surface); }
-      .research-card:only-child { width: min(100%,800px); }
-      .research-head h3 { font-size: 17px; font-weight: 600; margin: 0; }
-      .research-head button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 8px; color: var(--muted); background: none; margin-right: -10px; }
-      .research-head svg { fill: none; width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; vertical-align: middle; }
-      .research-head button[aria-pressed="true"] svg { fill: var(--blue-deep); color: var(--blue-deep); }
+      .research-head h3 { font-size: 17px; font-weight: 650; margin: 0; }
+      .research-head [data-bookmark] { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 0; border-radius: 8px; color: var(--muted); background: none; margin-right: -10px; }
+      .research-head [data-bookmark] svg { width: 20px; height: 20px; }
+      .research-head button[aria-pressed="true"] svg { fill: var(--electric); color: var(--electric); }
       .research-card p { margin: 0 0 12px; font-size: 13px; color: var(--muted); min-height: 42px; }
+      .research-empty { grid-column: 1/-1; margin: 0; border: 1px dashed #bcccdc; background: #fff; border-radius: 12px; text-align: center; color: var(--muted); font-size: 15px; padding: 40px 24px; }
       #admission-history-section .cx-hbar { grid-template-columns: 36px minmax(0,1fr) minmax(96px, 126px); }
       .cx-hbar-val small { line-height: 1.4; }
       #event-section .cx-hbar, #withdrawal-section .cx-hbar { grid-template-columns: 30px minmax(0,1fr) 112px; }
@@ -1616,7 +1961,29 @@
       .admission-history-tools { padding: 12px 20px; }
       #admission-history-summary { margin: 0; font-size: 14px; }
       .cmp-seg button, .cx-details summary, .bt-btn, .team-tools button, .curve-filter-button { font-size: 14px; }
-      .bt-card, .cx-block, .cmp-block, .team-card, .admission-history-panel { box-shadow: var(--surface); }
+      .bt-card, .cx-block, .cmp-block, .team-card, .admission-history-panel { box-shadow: var(--surface); border-radius: 15px; }
+      .cmp-seg button, .switch button { box-shadow: none; }
+      .cmp-seg button[aria-pressed="true"] { background: #153654; color: white; }
+      .cmp-insight h4 span, .cmp-insight li small { font-size: 12px; line-height: 1.6; }
+      .cmp-insight h4 { flex-wrap: wrap; gap: 4px; }
+      .cmp-metric .cmp-mval, .cx-hbar-val { font: 700 17px/1.25 var(--number-font); }
+      .cx-hbar-val small { margin-top: 3px; font: 500 13px/1.4 Arial,'Noto Sans JP',sans-serif; }
+      .cx-hbar-track, .cx-hbar-fill, .cx-hbar-base { height: 14px; border-radius: 4px; }
+      .cx-hbar-track { align-self: center; }
+      .cx-hbar, .cx-db-row { min-height: 40px; }
+      .cx-hbar-name { font-size: 15px; }
+      .event-comparison .cx-hbar { min-height: 48px; }
+      .event-comparison .cx-hbar-track { background: repeating-linear-gradient(90deg, #e8eef4 0 calc(25% - 1px), #c4d2e0 calc(25% - 1px) 25%); }
+      .event-axis { display: flex; justify-content: space-between; margin: 4px 122px 0 40px; color: var(--muted); font-size: 12px; }
+      @media (max-width:780px) { .event-axis { margin-inline: 38px 120px; } }
+      .cmp-insights .cmp-insight.is-focus { background: #fff; border-color: var(--cmp-c); }
+      #highlights-list strong { font: 700 30px/1.35 var(--number-font); }
+      #highlights-list button:first-child { border-radius: 14px 0 0 14px; }
+      #highlights-list button:last-child { border-radius: 0 14px 14px 0; }
+      @media (max-width:780px) {
+        #highlights-list button:first-child { border-radius: 14px 14px 0 0; }
+        #highlights-list button:last-child { border-radius: 0 0 14px 14px; }
+      }
       @media (max-width: 1050px) {
         #highlights-list button { padding-inline: 12px; }
         #research-groups button { min-height: 44px; }
@@ -1630,8 +1997,6 @@
         #highlights-list b { display: none; }
         #highlights-list small { grid-column: 2 / -1; }
         #highlights-list strong { grid-column: 3; font-size: 18px; }
-        #research-groups { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; gap: 4px; }
-        #research-groups button { padding: 0 4px; }
         .research-card { padding: 8px 16px 12px; }
         .admission-history-chart { padding-inline: 10px; }
         .admission-history-legend::after { content:'グラフを左右に動かして月を選択'; color: var(--muted); }
@@ -1656,6 +2021,114 @@
         .bt-myteam button { grid-row:2; padding:0; font-size:14px; }
         .bt-myteam { white-space:nowrap; }
       }
+      .research-columns, #research-grid.is-list .research-card {
+        display: grid; grid-template-columns: var(--study-cols); align-items: center; padding: 0 52px 0 20px;
+      }
+      .research-columns { position: sticky; top: var(--study-top); z-index: 3; border: 1px solid var(--line); border-radius: 14px 14px 0 0; background: #f9fbfd; box-shadow: 0 -10px var(--page); }
+      .research-columns span { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 13px; font-weight: 650; color: #334c65; min-height: 58px; }
+      .research-columns span:first-child { justify-content: flex-start; padding-left: 1px; }
+      .research-columns .team-flag { font-size: 14px; width: 24px; height: 24px; }
+      .research-columns .team-flag::before { border-radius: 5px; }
+      .research-columns .picked { background: var(--selection); box-shadow: inset 0 3px var(--team); }
+      #research-grid.is-list { grid-template-columns: minmax(0,1fr); gap: 0; border: 1px solid var(--line); border-radius: 0 0 14px 14px; border-top: 0; box-shadow: var(--surface); }
+      #research-grid.is-list .research-card { position: relative; border-radius: 0; border: none; box-shadow: none; }
+      #research-grid.is-list .research-card + .research-card { border-top: 1px solid #e4ebf2; }
+      #research-grid.is-list .research-card:last-child { border-bottom-left-radius: 14px; border-bottom-right-radius: 14px; }
+      .is-list .research-info { padding: 12px 14px 12px 0; }
+      .is-list .research-info p { margin: 0; min-height: 0; line-height: 1.5; font-size: 13px; text-wrap: pretty; }
+      .is-list .research-head h3 { font-size: 15px; }
+      .is-list [data-explore] { display: inline-flex; align-items: center; text-align: left; padding: 0; min-height: 32px; background: none; border: 0; gap: 4px; }
+      .is-list [data-explore] svg { width: 15px; height: 15px; color: var(--muted); }
+      .is-list .research-head [data-bookmark] { position: absolute; right: 6px; top: calc(50% - 22px); margin: 0; }
+      .is-list .research-row { display: flex; flex-direction: column; align-self: stretch; justify-content: center; padding: 12px clamp(8px,1.2vw,18px); gap: 6px; }
+      .is-list .research-row.picked { box-shadow: none; }
+      .is-list .team-letter { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+      .is-list .stat-rail { order: 1; width: 100%; height: 4px; border-radius: 2px; }
+      .is-list .stat-rail::after { height: 6px; top: -1px; }
+      .is-list .stat-rail[style*="--zero:0%"]::after { display: none; }
+      .is-list .stat-reading { text-align: center; }
+      .is-list .stat-reading b { display: block; font: 700 18px/1.25 var(--number-font); white-space: nowrap; }
+      .is-list .stat-reading small { font-size: 12px; margin-top: 3px; text-wrap: balance; }
+      @media (hover:hover) and (pointer:fine) {
+        #research-grid.is-list article:hover { background: #f8fbff; }
+        .is-list [data-explore]:hover { color: var(--electric); background: transparent; text-decoration: underline; }
+      }
+      @media (min-width:901px) and (max-width:1100px) {
+        .research-layout { --study-cols: minmax(168px,2fr) repeat(5,minmax(0,1fr)); gap: 12px; }
+        .research-columns, #research-grid.is-list .research-card { padding-inline: 14px 44px; }
+        .is-list .research-head [data-bookmark] { right: 0; }
+        .is-list .research-row { padding-inline: 6px; }
+        .is-list .stat-reading b { font-size: 16px; }
+        .is-list .research-info p, .research-columns span { font-size: 12px; }
+        #research-groups button { padding-inline: 8px; }
+        .research-columns span { gap: 4px; }
+        .research-columns .team-flag { height: 20px; width: 20px; font-size: 12px; }
+      }
+      @media (max-width:900px) {
+        .research-layout { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+        .research-results { display: contents; }
+        .research-toolbar { order: -1; flex-wrap: wrap; gap: 8px; }
+        .research-categories { position: static; display: flex; align-items: center; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; gap: 8px; }
+        #research-groups { display: flex; }
+        #research-groups button { font-size: 14px; min-height: 44px; border: 1px solid var(--line); background: white; padding-inline: 12px; gap: 6px; }
+        #research-groups button:nth-child(3) { margin: 0; }
+        #research-groups button:nth-child(3)::after, #research-groups button:nth-child(n+4) { display: none; }
+        #research-category { display: block; color: #173554; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 0 6px; min-width: 0; min-height: 44px; font-size: 15px; font-weight: 600; }
+        #research-category.selected { color: white; background: #133656; }
+        .research-columns { display: none; }
+        .research-meta { min-height: 28px; margin: 0; gap: 6px; }
+        #research-grid.is-list { border-radius: 12px; border-top: 1px solid var(--line); }
+        #research-grid.is-list .research-card { padding: 4px 14px 16px; grid-template-columns: repeat(5,minmax(0,1fr)); align-items: start; }
+        #research-grid.is-list .research-card:first-child { border-radius: 12px 12px 0 0; }
+        .is-list .research-info { grid-column: 1/-1; padding: 0 40px 8px 0; }
+        .is-list .research-head [data-bookmark] { top: 4px; right: 5px; }
+        .is-list [data-explore] { min-height: 44px; font-size: 16px; }
+        .is-list .research-row { padding: 8px 6px; gap: 5px; border-radius: 7px; }
+        .is-list .team-letter { position: static; clip-path: none; width: 26px; height: 23px; font-size: 13px; }
+        .is-list .stat-reading b { font-size: 16px; }
+        .is-list .stat-reading small { display: none; }
+        .is-list .stat-rail { height: 4px; }
+      }
+      @media (max-width:680px) {
+        #research-groups button span, #research-groups button svg { display: none; }
+        #research-groups { flex-grow: 1; gap: 6px; }
+        #research-groups button { flex: 1; padding-inline: 4px; }
+        #research-category { max-width: 36%; font-size: 14px; }
+        .research-layout { display: grid; grid-template-columns: minmax(0,1fr) auto; }
+        .research-toolbar { display: contents; }
+        .research-query { grid-area: 1/1/2/-1; }
+        .research-categories { grid-area: 2/1/3/-1; }
+        .research-meta { grid-area: 3/1; }
+        #research-layout { grid-area: 3/2; }
+        #research-grid { grid-area: 4/1/5/-1; }
+        .research-layout:has(#research-layout[hidden]) .research-meta { grid-column: 1/-1; }
+        #research-layout { margin-left: auto; padding: 0; background: none; gap: 2px; }
+        #research-layout button { font-size: 13px; gap: 4px; padding: 0 10px; min-height: 42px; background: transparent; box-shadow: none; }
+        #research-layout button[aria-pressed="true"] { color: var(--electric); background: #e0ebf6; }
+        #research-layout button svg { width: 16px; }
+        .research-meta { flex-wrap: wrap; font-size: 12px; }
+        .research-meta #research-back, #research-layout button { min-height: 44px; }
+        .research-meta span:last-child { display: none; }
+        .research-meta #research-back { margin: 0 0 0 auto; }
+        #research-count { white-space: nowrap; }
+        .research-meta #research-back { padding: 0; }
+        #research-grid.is-list .research-card { padding: 4px 8px 10px; }
+        .is-list .research-info { padding-left: 5px; }
+        .is-list .research-row { padding: 6px 5px; }
+        .is-list .stat-reading b { font-size: 15px; }
+      }
+      @media (max-width:389px) {
+        #research-category, #research-groups button { font-size: 13px; }
+        #research-groups button:nth-child(3) { min-width: 65px; }
+        #research-search { font-size: 16px; }
+        #research-search::placeholder { font-size: 14px; }
+        #research-groups { gap: 4px; }
+        .research-categories { gap: 4px; }
+        #research-category { max-width: 35%; padding-inline: 3px; }
+        #research-layout button { padding-inline: 7px; }
+        .is-list .stat-reading b { font-size: 13px; }
+        .is-list .research-row { padding-inline: 3px; }
+      }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -1677,7 +2150,7 @@
         <button type="button" class="to-top" id="to-top" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>先頭へ</button>
         <button type="button" class="find-button" id="find-button" aria-label="分析を検索" aria-haspopup="dialog" aria-keyshortcuts="/">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
-          <span>分析を検索</span><kbd>/</kbd>
+          <span>指標や分析を検索</span><kbd>/</kbd>
         </button>
       </div>
     </header>
@@ -1695,9 +2168,15 @@
           <button type="button" data-view="reference" aria-pressed="false">指標・データ</button>
           <button type="button" data-view="all" aria-pressed="false">すべて</button>
         </div>
+        <div class="quick-views" role="group" aria-label="よく使う分析">
+          <button type="button" data-quick="overview">概要</button>
+          <button type="button" data-quick="standings">順位</button>
+          <button type="button" data-quick="research">研究</button>
+        </div>
         <label class="analysis-picker">
           <span class="sr-only">分析メニュー</span>
           <span id="chosen-icon" aria-hidden="true"></span>
+          <span aria-hidden="true">その他</span>
           <select id="nav-more"></select>
         </label>
         <label class="team-picker">
@@ -1721,12 +2200,14 @@
         <h2 id="detail-title"></h2>
         <button type="submit" aria-label="内訳を閉じる" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
       </form>
+      <div id="detail-tabs" role="group" aria-label="同じチームの指標"></div>
       <div id="score-evidence"></div>
       <button type="button" id="detail-link"></button>
     </dialog>
     <div class="container workspace-heading" id="workspace-heading" hidden>
       <div class="page-name">
         <h1 id="workspace-title" tabindex="-1">チーム概要</h1>
+        <span id="scope-context" hidden></span>
         <button type="button" id="pin-team" aria-pressed="false" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 3 6 6-3 1-4 5v3l-8-8h3l5-4zM10 14l-7 7"/></svg>
           <span>自チームに設定</span>
@@ -1737,28 +2218,18 @@
     </div>
     <section class="hero" aria-label="実績の概要">
       <div class="container hero-inner">
-        <div class="race-overview" id="race-overview">
-          <section id="scores" aria-labelledby="scores-title">
-            <div class="scores-heading">
-              <h2 id="scores-title">チーム指標</h2>
-              <div class="index-scale"><span>低</span><i></i><span>高</span><span>基準 60</span></div>
-            </div>
-            <table id="score-matrix" aria-label="全チームのOVERALLと5指標"></table>
-            <div class="score-key"><span>数字で内訳を表示　— は対象外</span><button type="button" data-goto="reference">配点と集計方法 <span aria-hidden="true">→</span></button></div>
-          </section>
-          <section id="leaderboard" aria-labelledby="leaders-title">
-            <div class="leaders-heading"><h2 id="leaders-title">総合順位</h2>
-              <button type="button" data-goto="standings">順位の詳細 <span aria-hidden="true">→</span></button>
-            </div>
-            <div id="leaders-list"></div>
-            <div id="estimate-notes"></div>
-          </section>
-        </div>
-        <section class="trial-summary" id="trial-summary" aria-label="本日の体験人数" aria-live="polite"></section>
-        <section class="admission-notice" id="admission-notice" aria-live="polite" hidden></section>
-        <h2 id="results-title">全チームの実績</h2>
-        <div class="summary-grid">
-          <div class="kpi-grid" id="headline-kpis" aria-label="主要指標"></div>
+        <section class="summary-grid" aria-labelledby="results-title">
+          <h2 class="sr-only" id="results-title">全チームの実績</h2>
+          <div class="kpi-strip">
+            <svg class="track-lines" viewBox="0 0 720 180" preserveAspectRatio="none" fill="none" stroke="#69c4fc" aria-hidden="true">
+              <path d="M300 182H465C622 182 574 -28 754 -28"/>
+              <path d="M300 190H465C622 190 580 -16 754 -16"/>
+              <path d="M300 202H465C622 202 586 -4 754 -4"/>
+              <path d="M300 214H465C622 214 592 8 754 8"/>
+              <path d="M300 226H465C622 226 598 20 754 20"/>
+            </svg>
+            <div class="kpi-grid" id="headline-kpis" aria-label="主要指標"></div>
+          </div>
           <section class="trend" id="trend" aria-labelledby="trend-title">
             <div class="trend-heading">
               <h2 id="trend-title"><button type="button" data-goto="admissions">実入会の推移<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></h2>
@@ -1773,6 +2244,32 @@
               <input type="range" id="trend-month" min="0" max="0" value="0" aria-label="実入会の月を選択">
             </div>
           </section>
+        </section>
+        <div class="race-overview" id="race-overview">
+          <section id="scores" aria-labelledby="scores-title">
+            <div class="scores-heading">
+              <h2 id="scores-title"><span>総合順位と</span>チーム指標</h2>
+              <div class="index-scale" role="img" aria-label="比較指数は60が基準です。青は低く、赤は高い値です。"><span>低</span><i></i><b>基準 60</b><i></i><span>高</span></div>
+              <button type="button" id="score-changes" aria-pressed="false" hidden>前回差</button>
+            </div>
+            <table id="score-matrix" aria-label="全チームのOVERALLと5指標"></table>
+            <div class="score-key">
+              <span id="score-hint">点数を押すと内訳を表示<span>— は対象外・未集計</span></span>
+              <button type="button" data-goto="reference">配点と集計方法 <span aria-hidden="true">→</span></button>
+              <button type="button" data-goto="standings">順位の詳細 <span aria-hidden="true">→</span></button>
+            </div>
+          </section>
+          <section id="leaderboard" aria-labelledby="leaders-title">
+            <div class="leaders-heading"><h2 id="leaders-title">総合順位</h2>
+              <button type="button" data-goto="standings">順位の詳細 <span aria-hidden="true">→</span></button>
+            </div>
+            <div id="leaders-list"></div>
+          </section>
+          <div id="estimate-notes"></div>
+        </div>
+        <div class="daily-panel">
+          <section class="trial-summary" id="trial-summary" aria-label="本日の体験人数" aria-live="polite"></section>
+          <section class="admission-notice" id="admission-notice" aria-live="polite" hidden></section>
         </div>
         <section class="highlights" aria-labelledby="highlights-title">
           <div class="highlights-heading">
@@ -1802,6 +2299,7 @@
         </div>
         <div class="bt-topline">
           <div class="bt-myteam" id="bt-myteam" role="group" aria-label="所属チームを選択">所属チーム</div>
+          <span id="bt-saved" role="status">この端末で次回から開くチームを設定</span>
         </div>
         <details class="bt-ticker" id="bt-ticker">
           <summary>順位と指標の変化</summary>
@@ -1841,15 +2339,35 @@
       </section>
 
       <section id="research-section" class="section" aria-label="チーム研究">
-        <div class="research-toolbar">
-          <input id="research-search" type="search" autocomplete="off" placeholder="指標を検索　例：兄弟、進学、大会" aria-label="すべての研究項目を検索">
-          <div role="group" id="research-groups" aria-label="研究項目の分類"></div>
+        <div class="research-layout">
+          <div class="research-categories">
+            <div role="group" id="research-groups" aria-label="研究項目の分類"></div>
+            <select id="research-category" aria-label="ほかの分類で絞り込む"><option value="">分類</option></select>
+          </div>
+          <div class="research-results">
+            <div class="research-toolbar">
+              <label class="research-query">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                <input id="research-search" type="search" autocomplete="off" placeholder="指標を検索　例：兄弟、進学、大会" aria-label="すべての研究項目を検索">
+              </label>
+              <div class="switch" id="research-layout" role="group" aria-label="研究結果の表示">
+                <button type="button" data-layout="list" aria-controls="research-grid">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/></svg>一覧
+                </button>
+                <button type="button" data-layout="chart" aria-controls="research-grid">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v17h17M8 6h11M8 11h6M8 16h9"/></svg>グラフ
+                </button>
+              </div>
+            </div>
+            <div class="research-meta">
+              <span id="research-count" role="status"></span>
+              <button type="button" id="research-back" hidden>一覧に戻る</button>
+              <span>— は対象外・未集計</span>
+            </div>
+            <div class="research-columns" aria-hidden="true" hidden></div>
+            <div id="research-grid"></div>
+          </div>
         </div>
-        <div class="research-meta">
-          <span id="research-count" role="status"></span>
-          <span>— は対象外・未集計</span>
-        </div>
-        <div id="research-grid"></div>
         <p id="research-status" role="status"></p>
       </section>
 
@@ -1920,7 +2438,7 @@
       </section>
 
       <section class="section" id="admission-history-section" aria-labelledby="admission-history-title">
-        <div class="section-heading"><div><p class="eyebrow" style="color:var(--blue-deep)">MONTHLY ADMISSIONS</p><h2 id="admission-history-title">月ごとの実入会者数</h2></div><p>入会日を基準に集計。体験→入会率は、体験した年度を基準にした別の集計です。</p></div>
+        <div class="section-heading"><div><p class="eyebrow" style="color:var(--blue-deep)">MONTHLY ADMISSIONS</p><h2 id="admission-history-title">月ごとの実入会者数</h2></div><p>入会日で集計。体験日を使う年度入会率とは対象期間が異なります。</p></div>
         <div class="admission-history-panel" id="admission-history-content"></div>
       </section>
 
@@ -2120,6 +2638,51 @@
         };
         return { ordered, preview, assumptions };
       };
+
+      // Build a single month axis from the verified, team-by-team admission series.
+      const admissionLedger = data => {
+        const total = admissionSeries(data, 'ALL');
+        if (!total?.length) return null;
+        const teams = data.teams.map(team => admissionSeries(data, team.id));
+        if (teams.some(series => !series || series.length !== total.length)) return null;
+        return total.map((all, month) => ({
+          month: all.month, all,
+          cells: teams.map((series,i) => ({id:data.teams[i].id, ...series[month]}))
+        }));
+      };
+
+      // A range describes only teams with an actual score. A missing value is not zero.
+      const scoreDistribution = (teams, key) => {
+        const values = teams.map(team => team.metrics?.[key]).filter(Number.isFinite).sort((a,b) => a - b);
+        const count = values.length;
+        if (!count) return null;
+        const mid = (values[Math.floor((count - 1) / 2)] + values[Math.floor(count / 2)]) / 2;
+        return {low:values[0], high:values.at(-1), median:mid, count};
+      };
+
+      // Only published scores from the same scoring rules and reporting period can be subtracted.
+      const previousScoreLookup = (data) => {
+        const comparison = data.comparison;
+        const validDay = day => /^\d{4}-\d{2}-\d{2}$/.test(day || '') &&
+          Number.isFinite(Date.parse(day)) && new Date(day).toISOString().slice(0,10) === day;
+        const comparable = comparison && data.scoreVersion && data.metricDefinitions &&
+          comparison.scoreVersion === data.scoreVersion
+          && JSON.stringify(comparison.metricDefinitions) === JSON.stringify(data.metricDefinitions)
+          && data.memberDefinition?.id && data.memberDefinition.id === comparison.memberDefinition?.id;
+        if (!comparable || !validDay(comparison.previousAsOf) || !validDay(data.asOf) ||
+            comparison.previousAsOf >= data.asOf || !Array.isArray(comparison.teams)) return null;
+        const current = data.admissions, previous = comparison.admissions;
+        if (!current?.fiscalYear || current.fiscalYear !== previous?.fiscalYear ||
+            current.asOf !== data.asOf || previous.asOf !== comparison.previousAsOf ||
+            !current.definition || current.definition !== previous.definition) return null;
+        const prior = new Map(comparison.teams.map(t => [t.id, t]));
+        if (prior.size !== comparison.teams.length) return null;
+        return (id, key, score) => {
+          const team = prior.get(id);
+          const old = key === 'overall' ? team?.overall : team?.metrics?.[key];
+          return Number.isFinite(score) && Number.isFinite(old) ? score - old : null;
+        };
+      };
     </script>
     <script>
       (() => {
@@ -2135,6 +2698,7 @@
         const trialData = window.PROSPECT_TRIAL_DATA;
         const formatNumber = new Intl.NumberFormat("ja-JP");
         const formatDelta = (value) => Number.isFinite(value) ? (value > 0 ? `+${value}` : `${value}`) : "比較対象外";
+        const deltaFor = previousScoreLookup(data);
         const memberDeltaEstimated = Boolean(data.memberMonthlyComparison?.estimate);
         const memberDeltaLabel = `前月末比 純増減${memberDeltaEstimated ? "（推定）" : ""}`;
         const memberDeltaComparable = data.memberDeltaDefinition === "previous-month-end-v1";
@@ -3263,7 +3827,68 @@
           let selectedMonth = history.months.indexOf(data.asOf.slice(0, 7));
           const currentMonth = selectedMonth;
           const labelFor = month => `${Number(month.slice(5))}月`;
-          root.innerHTML = `<div class="admission-history-tools"><div class="team-tools" id="admission-history-filters" aria-label="入会者数の表示チーム"></div><p id="admission-history-summary"></p></div><div class="admission-history-legend"><span><i class="admission-bar-key"></i>棒：月ごとの入会者数</span><span><i class="admission-line-key"></i>線：4月からの累計</span></div><div class="admission-history-chart" id="admission-history-chart"></div><p class="admission-history-detail" id="admission-history-detail" aria-live="polite"></p><details class="admission-history-table"><summary>月別の人数を表で確認</summary><div id="admission-history-table"></div></details>`;
+          const ledger = admissionLedger(data);
+          let presentation = ledger ? 'count' : 'graph';
+          root.innerHTML = `<div class="admission-history-tools">
+              <div class="team-tools" id="admission-history-filters" aria-label="入会者数の表示チーム"></div>
+              <div id="admission-history-summary"></div>
+              <div class="switch" id="admission-view" role="group" aria-label="実入会の表示" ${ledger ? '' : 'hidden'}>
+                <button type="button" data-series="count">月別</button>
+                <button type="button" data-series="total">累計</button>
+                <button type="button" data-series="graph">グラフ</button>
+              </div>
+            </div>
+            <div id="admission-ledger"></div>
+            <div id="admission-graphs">
+              <div class="admission-history-legend"><span><i class="admission-bar-key"></i>月ごとの入会者数</span>
+                <span><i class="admission-line-key"></i>4月からの累計</span></div>
+              <div class="admission-history-chart" id="admission-history-chart"></div>
+              <p class="admission-history-detail" id="admission-history-detail" aria-live="polite"></p>
+            </div>
+            <details class="admission-history-table"><summary>入会数と累計を並べて確認</summary><div id="admission-history-table"></div></details>`;
+          const table = document.getElementById("admission-ledger");
+          const graph = document.getElementById("admission-graphs");
+          const mode = document.getElementById("admission-view");
+          const showLedger = () => {
+            const chartMode = presentation === 'graph';
+            graph.hidden = !chartMode;
+            table.hidden = chartMode;
+            for (const button of mode.children) button.setAttribute('aria-pressed',String(button.dataset.series === presentation));
+            const summary = document.getElementById("admission-history-summary");
+            if (!ledger) { summary.textContent = history.fiscalYear + '年度の実入会'; return; }
+            const latest = ledger.at(-1);
+            const scope = selected === 'ALL' ? latest.all : latest.cells.find(cell => cell.id === selected);
+            const name = selected === 'ALL' ? '全体' : selected + 'チーム';
+            summary.innerHTML = `<span>${name}・${history.fiscalYear}年度累計 <b>${scope.total}</b>人</span>
+              <span>${labelFor(latest.month)}（途中） <b>${scope.count}</b>人</span>`;
+            if (chartMode) return;
+            const focusTeam = table.contains(document.activeElement) ? document.activeElement.dataset.pick : null;
+            const peak = Math.max(1,...ledger.flatMap(row => row.cells.map(cell => cell[presentation])));
+            const monthRow = (row, i) => `<tr${i === ledger.length - 1 ? ' class="is-current"' : ''}>
+              <th scope="row">${labelFor(row.month)}${i === ledger.length - 1 ? '<small>途中</small>' : ''}</th>
+              ${row.cells.map(cell => {
+                const value = cell[presentation];
+                const strength = Math.round(value / peak * 100);
+                return `<td class="${selected === cell.id ? 'picked' : ''}"><span style="--density:${strength}%;--tone:${strength >= 77 ? '#fff' : strength > 63 ? '#000' : '#0e263d'}">${value}</span></td>`;
+              }).join('')}
+              <td>${row.all[presentation]}</td></tr>`;
+            const totals = presentation === 'count' ? `<tfoot><tr><th scope="row">累計</th>${latest.cells.map(cell =>
+              `<td class="${cell.id === selected ? 'picked' : ''}">${cell.total}</td>`).join('')}<td>${latest.all.total}</td></tr></tfoot>` : '';
+            table.innerHTML = `<table aria-label="${history.fiscalYear}年度の実入会・${presentation === 'count' ? '月別' : '累計'}（人）">
+              <thead><tr><th scope="col">月</th>${data.teams.map(team =>
+                `<th scope="col" class="${team.id === selected ? 'picked' : ''}"><button type="button" data-pick="${team.id}" aria-label="${team.id}チームを表示" aria-pressed="${team.id === selected}"><span class="team-flag" style="--team:var(--team-${team.id.toLowerCase()})">${team.id}</span></button></th>`).join('')}
+                <th scope="col"><button type="button" data-pick="ALL" aria-pressed="${selected === 'ALL'}">全体</button></th></tr></thead>
+              <tbody>${ledger.map(monthRow).join('')}</tbody>${totals}</table>
+              <div class="ledger-note"><span>${presentation === 'count' ? '各月の実入会' : '4月から各月までの累計'}（人）</span>
+                <span>0<i></i>${peak}人</span></div>`;
+            if (focusTeam) table.querySelector(`[data-pick="${focusTeam}"]`)?.focus({preventScroll:true});
+          };
+          mode.addEventListener('click', event => {
+            const button = event.target.closest('[data-series]');
+            if (!button) return;
+            presentation = button.dataset.series;
+            showLedger();
+          });
           let activeDetailTeam = "A";
           const valuesFor = () => history.teams[activeDetailTeam];
           const totalsFor = values => { let sum = 0; return values.map(v => v === null ? null : (sum += v)); };
@@ -3274,7 +3899,7 @@
           };
           const render = () => {
             document.getElementById("admission-history-filters").innerHTML = ["ALL", ...data.teams.map(t => t.id)].map(id => `<button type="button" class="filter-button" data-admission-team="${id}" aria-pressed="${id === selected}">${id === "ALL" ? "全チーム" : id + " TEAM"}</button>`).join("");
-            document.getElementById("admission-history-summary").textContent = `${history.fiscalYear}年度｜各チームの月別入会と累計`;
+            showLedger();
             const visibleTeams = selected === "ALL" ? data.teams.map(t => t.id) : [selected];
             const cards = visibleTeams.map(teamId => {
             const values = history.teams[teamId], cumulative = totalsFor(values);
@@ -3642,7 +4267,6 @@
         const kpiGrid = document.getElementById("headline-kpis");
         const symbols = [
           '<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0m0-15a3 3 0 0 1 0 6m2 3a6 6 0 0 1 4 6"/>',
-          '<path d="M4 7h16l-4-4M20 17H4l4 4"/>',
           '<circle cx="10" cy="7" r="3.5"/><path d="M3 20a7 7 0 0 1 14 0m-1-10 2 2 4-5"/>',
           '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 2 5-4"/>',
         ];
@@ -3667,11 +4291,12 @@
           const event = team ? latestEvent?.teams?.[team.id] : latestEvent?.total;
           const members = team ? team.members : eTeam?.allMembers ?? data.headline.members;
           const attendance = team ? (eligible ? event.participants : null) : data.headline.latestEventParticipants;
+          const scope = team ? `${team.id}チーム` : `${data.teams[0].id}〜${data.teams.at(-1).id} 合計`;
+          const monthly = delta === null ? "前月末比 対象外" : `前月末比 ${signedCount(delta)}名${memberDeltaEstimated ? "（推定）" : ""}`;
+          const memberDetail = delta !== null && Number.isFinite(baseline?.members)
+            ? `${scope}。${previous.previousAsOfLabel} ${number(baseline.members)}名 → ${data.asOfLabel} ${number(members)}名${memberDeltaEstimated ? "。前月末の日次保存値を使用（月次締め未確定）" : ""}` : scope;
           const kpis = [
-            ["運用会員数", number(members), "名", team ? `${team.id}チーム` : `${data.teams[0].id}〜${data.teams.at(-1).id} 合計`],
-            ["前月末比", signedCount(delta), "名",
-              delta === null ? "比較対象外" : memberDeltaEstimated ? "純増減（推定）" : "純増減",
-              delta !== null && Number.isFinite(baseline?.members) ? `${previous.previousAsOfLabel} ${number(baseline.members)}名 → ${data.asOfLabel} ${number(members)}名${memberDeltaEstimated ? "。前月末の日次保存値を使用（月次締め未確定）" : ""}` : ""],
+            ["運用会員数", number(members), "名", monthly, memberDetail],
             ["年度入会率", percent(rate), "%",
               Number.isFinite(prior) ? `前年同期 ${percent(prior)}%` : "前年同期 対象なし",
               `年度内に実際に体験した人のうち、入会した人の割合。${team ? annualAdmissionSample(team) : "入会日基準の実入会とは集計期間が異なります。"}`,
@@ -3684,7 +4309,7 @@
             <article class="kpi">
               <div class="kpi-label"><svg viewBox="0 0 24 24" aria-hidden="true">${symbols[index]}</svg>${label}</div>
               <div class="kpi-value">${value}${value === "—" ? "" : `<span class="kpi-unit">${unit}</span>`}</div>
-              <div class="kpi-detail">${escapeHtml(caption)}${badge ? ` <b class="${deltaTone(difference)}">${badge}</b>` : ""}</div>
+              <div class="kpi-detail">${caption.split(/(?=（推定）)/).map(part => `<span>${escapeHtml(part)}</span>`).join("")}${badge ? ` <b class="${deltaTone(difference)}">${badge}</b>` : ""}</div>
               ${detail ? `<details class="kpi-conditions" name="kpi-info"><summary aria-label="${label}の集計期間・条件"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-4v.5"/></svg></summary><p>${escapeHtml(detail)}</p></details>` : ""}
             </article>`).join("");
         };
@@ -3722,7 +4347,7 @@
           const period = shortMonth(row.month) + (index === series.length - 1 ? "（途中）" : "");
           const cumulative = trendMode === "total";
           readout.innerHTML = `<strong>${number(cumulative ? row.total : row.count)}<small>人</small></strong>
-            <span>${period} · ${cumulative ? "単月 " + number(row.count) : "累計 " + number(row.total)}人</span>`;
+            <span><span>${period}</span> <span>${cumulative ? "単月 " + number(row.count) : "累計 " + number(row.total)}人</span></span>`;
           monthInput.setAttribute("aria-valuetext", `${period}、単月${row.count}人、累計${row.total}人`);
           chart.querySelectorAll("[data-month]").forEach(el => el.classList.toggle("is-current", Number(el.dataset.month) === index));
         };
@@ -3745,9 +4370,9 @@
           const ticks = [0, 1, 2, 3].map(i => `<span class="grid-line" style="bottom:${i / 3 * 100}%"><span>${number(top * i / 3)}</span></span>`).join("");
           const points = values.map((v, i) => `${x(i)},${y(v)}`).join(" ");
           const path = monthly || !last ? "" : `<svg viewBox="0 0 100 100" preserveAspectRatio="none">
-            <defs><linearGradient id="trend-shade" x2="0" y2="1"><stop stop-color="#63c4ff" stop-opacity=".36"/><stop offset="1" stop-color="#63c4ff" stop-opacity=".01"/></linearGradient></defs>
+            <defs><linearGradient id="trend-shade" x2="0" y2="1"><stop stop-color="#44daf9" stop-opacity=".40"/><stop offset="1" stop-color="#44daf9" stop-opacity=".01"/></linearGradient></defs>
             <polygon points="0,100 ${points} 100,100" fill="url(#trend-shade)"/>
-            <polyline points="${points}" fill="none" stroke="#286fa4" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+            <polyline points="${points}" fill="none" stroke="#69e0f7" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
           chart.classList.toggle("is-monthly", monthly);
           chart.style.setProperty("--count", series.length);
           chart.innerHTML = ticks + path + values.map((v, i) => `
@@ -3829,6 +4454,7 @@
         const markTeam = () => {
           const id = teamPicker.value;
           document.querySelectorAll("#score-matrix [data-column]").forEach(cell => cell.classList.toggle("picked", cell.dataset.column === id));
+          document.querySelectorAll("#score-matrix [data-team-row]").forEach(row => row.classList.toggle("picked", row.dataset.teamRow === id));
           board.querySelectorAll("[data-row]").forEach(row => row.classList.toggle("picked", row.dataset.row === id));
           document.querySelectorAll("[data-pick]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.pick === id)));
         };
@@ -3862,31 +4488,31 @@
         document.getElementById("team-grid").innerHTML = data.teams.map((team) => {
           const newAdmissionCount = newAdmissionsByTeam.get(team.id);
           const order = strongest(team);
-          const previousTeam = data.comparison?.teams?.find((item) => item.id === team.id);
-          const overallChange = data.scoreVersion === data.comparison?.scoreVersion && referralComparable() && retentionComparable() && previousTeam && Number.isFinite(team.overall) && Number.isFinite(previousTeam.overall) ? team.overall - previousTeam.overall : 0;
+          const overallChange = deltaFor?.(team.id, 'overall', team.overall);
           const strengthLabels = order.slice(0, 2).map((key) => data.metricLabels[key]).join("・");
-          const priorityLabel = data.metricLabels[order[order.length - 1]];
+          const priorityLabel = order.length > 2 ? data.metricLabels[order.at(-1)] : null;
           const deltaClass = memberDeltaComparable && Number.isFinite(team.monthlyDelta) ? (team.monthlyDelta >= 0 ? "delta-positive" : "delta-negative") : "";
           const metrics = metricKeys.map((key) => {
             const score = team.metrics[key];
-            const change = data.scoreVersion === data.comparison?.scoreVersion && previousTeam && Number.isFinite(score) && Number.isFinite(previousTeam.metrics[key]) && (key !== "retention" || retentionComparable()) && (key !== "family" || referralComparable())
-              ? score - previousTeam.metrics[key]
-              : 0;
+            const change = deltaFor?.(team.id, key, score);
             const changeMarkup = change
               ? `<small class="${deltaTone(change)}">${formatDelta(change)}</small>`
               : "";
-            return `<div class="metric-row"><span class="metric-label">${data.metricLabels[key]}</span><div class="metric-track">${Number.isFinite(score) ? `<span class="metric-marker" style="--position:${score};--marker:${scoreColor(score)}"></span>` : ""}</div><span class="metric-score">${displayScore(score)}${changeMarkup}</span></div>`;
+            return `<button type="button" class="metric-row" data-inspect="${key}" data-id="${team.id}" aria-haspopup="dialog"><span class="metric-label">${data.metricLabels[key]}</span><span class="metric-track">${Number.isFinite(score) ? `<span class="metric-marker" style="--position:${score};--marker:${scoreColor(score)}"></span>` : ""}</span><span class="metric-score">${displayScore(score)}${changeMarkup}</span></button>`;
           }).join("");
           return `
             <article class="team-card${newAdmissionCount ? " team-card-new" : ""}" data-team="${team.id}" aria-label="${team.id}チーム、${Number.isFinite(team.overall) ? `総合${team.overall}点` : "総合点確認中"}${newAdmissionCount ? `、新規入会${newAdmissionCount}名` : ""}">
               <div class="team-card-head">
-                <div class="score-ring" style="--score:${team.overall ?? 0};--score-color:${scoreColor(team.overall)}"><div class="score-value"><strong>${displayScore(team.overall)}</strong><span>${Number.isFinite(team.overall) ? "OVERALL" : "対象実績待ち"}</span>${overallChange ? `<small class="score-change ${deltaTone(overallChange)}">${formatDelta(overallChange)}点</small>` : ""}</div></div>
+                <button type="button" data-inspect="overall" data-id="${team.id}" aria-haspopup="dialog" class="score-ring" style="--score:${team.overall ?? 0};--score-color:${scoreColor(team.overall)}"><span class="score-value"><strong>${displayScore(team.overall)}</strong><span>${Number.isFinite(team.overall) ? "OVERALL" : "対象実績待ち"}</span>${overallChange ? `<small class="score-change ${deltaTone(overallChange)}">${formatDelta(overallChange)}点</small>` : ""}</span></button>
                 <div>
-                  <div class="rank-line">${Number.isFinite(team.rank) ? `RANK ${team.rank}` : "順位確認中"} · ${team.status}</div>
-                  <div class="team-title"><h3>${team.id} TEAM</h3><span>${formatNumber.format(team.members)}名</span></div>
+                  <div class="rank-line">${Number.isFinite(team.rank) ? `総合 ${team.rank}位` : "順位確認中"} · ${team.status}</div>
+                  <div class="team-title"><h3>${team.id}チーム</h3><span>${formatNumber.format(team.members)}名</span></div>
                   ${newAdmissionCount ? `<span class="admission-badge">新規入会 +${newAdmissionCount}</span>` : ""}
                   <p class="team-meta">${memberDeltaLabel} <span class="${deltaClass}">${formatDelta(memberDeltaComparable ? team.monthlyDelta : null)}${memberDeltaComparable && Number.isFinite(team.monthlyDelta) ? "名" : ""}</span></p>
-                  <div class="focus-row"><span class="focus-badge strong">強み：${strengthLabels}</span><span class="focus-badge watch">改善：${priorityLabel}</span></div>
+                  <div class="focus-row">
+                    ${strengthLabels ? `<span class="focus-badge strong">強み　${strengthLabels}</span>` : ""}
+                    ${priorityLabel ? `<span class="focus-badge watch">伸びしろ　${priorityLabel}</span>` : ""}
+                  </div>
                 </div>
               </div>
               <div class="metric-list">${metrics}</div>
@@ -3940,26 +4566,104 @@
         initializeRetentionCurve();
         initializeSchoolAgeChart();
 
-        // Keep every score visible, even on a narrow phone or when one team is selected.
+        // Wide screens put each team's scores next to its standing. Narrow screens transpose
+        // the same 30 controls so no team disappears behind a horizontal scroll.
         const scoreMatrix = document.getElementById("score-matrix");
         const scoreRows = ["overall", ...metricKeys];
-        const rankOf = t => Number.isFinite(t.overall) ? 1 + data.teams.filter(o => o.overall > t.overall).length : null;
-        const matrixCell = (t, key) => {
-          const value = key === "overall" ? t.overall : t.metrics[key];
-          const rank = rankOf(t);
-          const inspect = `type="button" data-inspect="${key}" data-id="${t.id}" aria-haspopup="dialog" aria-label="${t.id}チーム ${key === 'overall' ? 'OVERALL' : data.metricLabels[key]} ${Number.isFinite(value) ? value + '点' : '対象外・未集計'}の内訳"`;
-          if (!Number.isFinite(value)) return `<td data-column="${t.id}"><button ${inspect} class="na">—</button></td>`;
-          const color = value >= 60 ? "#ff897e" : "#72c4ff";
-          const intensity = Math.round(Math.min(1, Math.abs(value - 60) / 25) * 100);
-          const rankText = key === "overall" ? `<small>${rank}位</small>` : "";
-          return `<td data-column="${t.id}"><button ${inspect} class="rating" style="--shade:${color};--amount:${intensity}%">${value}${rankText}</button></td>`;
+        const boardLayout = matchMedia("(min-width: 901px)");
+        const scoreOrder = buildStandings(data);
+        const changeButton = document.getElementById('score-changes');
+        const scoreHint = document.getElementById('score-hint');
+        const scorePanel = document.getElementById('scores');
+        const scoreLabels = key => key === 'overall' ? 'OVERALL' : data.metricLabels[key];
+        const scoreValue = (team,key) => key === 'overall' ? team.overall : team.metrics[key];
+        const esc = value => escapeHtml(String(value));
+        const badge = id => `<span class="team-flag" style="--team:var(--team-${id.toLowerCase()})">${esc(id)}</span>`;
+        const scoreColors = value => {
+          // Fixed color scale around the comparison index of 60. Use luminance to choose the ink.
+          const ramp = value < 60 ? [[239,243,247],[124,189,248],[32,103,184]]
+                                 : [[239,243,247],[255,163,145],[201,51,53]];
+          const t = Math.min(2, Math.abs(value - 60) / 12.5);
+          const a = t < 1 ? 0 : 1;
+          const rgb = ramp[a].map((n,i) => Math.round(n + (ramp[a+1][i] - n) * (t - a)));
+          const linear = rgb.map(n => n < 11 ? n / 3294.6 : ((n / 255 + .055) / 1.055) ** 2.4);
+          const luminance = .2126 * linear[0] + .7152 * linear[1] + .0722 * linear[2];
+          const ink = luminance < .179 ? '#fff' : luminance < .2 ? '#000' : luminance < .25 ? '#040e19' : '#10233b';
+          return `--heat:rgb(${rgb.join(',')});--heat-ink:${ink}`;
         };
-        scoreMatrix.innerHTML = `<thead><tr><th scope="col">チーム</th>${data.teams.map(t => `
-          <th scope="col" data-column="${t.id}"><button type="button" data-pick="${t.id}" aria-label="${t.id}チームを表示"
-            style="--team:var(--team-${t.id.toLowerCase()})">${t.id}<span> TEAM</span></button></th>`).join("")}</tr></thead>
-          <tbody>${scoreRows.map(key => `<tr><th scope="row">${key === "overall" ? "OVERALL" : escapeHtml(data.metricLabels[key])}</th>
-          ${data.teams.map(t => matrixCell(t, key)).join("")}</tr>`).join("")}</tbody>`;
-        markTeam();
+        const matrixCell = (t, key, wide) => {
+          const value = scoreValue(t,key);
+          const valid = Number.isFinite(value);
+          const overall = key === 'overall';
+          const delta = deltaFor?.(t.id,key,value);
+          const showDelta = Number.isFinite(delta);
+          const diff = showDelta ? (delta > 0 ? '+' : delta < 0 ? '−' : '±') + Math.abs(delta) : '—';
+          const change = showDelta && delta !== 0 ? ` 前回差${diff}点` : '';
+          const inspect = `type="button" data-inspect="${key}" data-id="${t.id}" aria-haspopup="dialog" aria-label="${esc(t.id)}チーム ${esc(scoreLabels(key))} ${valid ? value + '点' : '対象外・未集計'}の内訳${change}"`;
+          const note = overall && valid && !wide ? `<small class="rank-label">${scoreOrder.preview(t).rank}位</small>` : '';
+          const difference = valid && deltaFor && delta !== 0 ? `<small class="cell-change${delta ? ' changed' : ''}">${diff}</small>` : '';
+          return `<td${wide ? '' : ' data-column="' + t.id + '"'} class="${overall ? 'total-score' : 'item-score'}">
+            <button ${inspect} class="${valid ? 'rating' : 'na'}"${valid ? ' style="' + scoreColors(value) + '"' : ''}>
+              <span>${valid ? value : '—'}</span>${note}${difference}
+            </button></td>`;
+        };
+        const wideRow = team => {
+          const {rank, gap, note, projection} = scoreOrder.preview(team);
+          const id = team.id;
+          const status = team.status && team.status !== "算出済" ? team.status.replace("指標で集計","指標") : "";
+          const hint = esc(note).replace(/（.*）/g, '<small>$&</small>').replace('目安なし', '<span>目安なし</span>');
+          return `<tr data-team-row="${id}" style="--team:var(--team-${id.toLowerCase()})">
+            <td class="order">${rank}</td>
+            <th scope="row"><button type="button" data-pick="${id}" aria-label="${id}チームを表示">
+              ${badge(id)}<span class="row-team">${id}チーム${status ? `<small>${esc(status)}</small>` : ''}</span>
+            </button></th>
+            ${scoreRows.map(key => matrixCell(team,key,true)).join('')}
+            <td class="step-gap">${esc(gap)}</td>
+            <td class="step-plan">
+              <button type="button" data-estimate="${id}" aria-haspopup="dialog" aria-label="${id}チームの総合点と試算の内訳　${esc(note)}">
+                <span class="${projection ? 'has-plan' : ''}">${hint}</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+              </button>
+            </td>
+          </tr>`;
+        };
+        const renderMatrix = () => {
+          const wide = boardLayout.matches;
+          const focus = document.activeElement;
+          const previous = scoreMatrix.contains(focus) ? focus.dataset : null;
+          const nextTarget = previous?.inspect ? `[data-inspect="${previous.inspect}"][data-id="${previous.id}"]`
+            : previous ? `[data-pick="${previous.pick || previous.estimate}"]` : null;
+          if (wide) {
+            scoreMatrix.innerHTML = `<thead><tr><th scope="col" class="order">順位</th><th scope="col">チーム</th>
+                ${scoreRows.map(key => `<th scope="col" class="${key === 'overall' ? 'total-score' : 'item-score'}">${esc(scoreLabels(key))}</th>`).join('')}
+                <th scope="col" class="step-gap">直上との差</th>
+                <th scope="col" class="step-plan">逆転までの目安</th></tr></thead>
+              <tbody>${scoreOrder.ordered.map(wideRow).join('')}</tbody>`;
+          } else {
+            scoreMatrix.innerHTML = `<thead><tr><th scope="col">チーム</th>${data.teams.map(t => `
+              <th scope="col" data-column="${t.id}"><button type="button" data-pick="${t.id}" aria-label="${t.id}チームを表示">${badge(t.id)}</button></th>`).join("")}</tr></thead>
+              <tbody>${scoreRows.map(key => `<tr><th scope="row">${esc(scoreLabels(key))}</th>
+              ${data.teams.map(t => matrixCell(t, key, false)).join("")}</tr>`).join("")}</tbody>`;
+          }
+          markTeam();
+          if (nextTarget) scoreMatrix.querySelector(nextTarget)?.focus({preventScroll:true});
+        };
+        const differences = deltaFor ? data.teams.flatMap(t => scoreRows.map(k => deltaFor(t.id,k,scoreValue(t,k)))).filter(Number.isFinite) : [];
+        const canCompare = differences.length > 0;
+        const changed = differences.filter(value => value !== 0).length;
+        changeButton.hidden = !canCompare;
+        const defaultHint = scoreHint.innerHTML;
+        changeButton.addEventListener('click', () => {
+          const on = scorePanel.classList.toggle('show-changes');
+          changeButton.setAttribute('aria-pressed',String(on));
+          scoreHint.innerHTML = on ? `${data.comparison.previousAsOf.slice(5).replace('-','/')}比　${changed ? changed + "件の変化" : "変化なし"}<span>— は比較対象外</span>` : defaultHint;
+        });
+        scoreMatrix.addEventListener('click', event => {
+          const estimate = event.target.closest('[data-estimate]');
+          if (estimate) scoreMatrix.querySelector(`[data-inspect="overall"][data-id="${estimate.dataset.estimate}"]`)?.click();
+        });
+        boardLayout.addEventListener('change',renderMatrix);
+        renderMatrix();
 
         const tableHeaders = metricKeys.map((key) => `<th scope="col">${data.metricLabels[key]}</th>`).join("");
         const tableRows = data.teams.map((team) => `<tr><td>${team.id} TEAM</td>${metricKeys.map((key) => `<td><span class="heat-pill" style="background:${heatColor(team.metrics[key])}">${displayScore(team.metrics[key])}</span></td>`).join("")}<td><span class="heat-pill" style="background:${heatColor(team.overall)}">${displayScore(team.overall)}</span></td></tr>`).join("");
@@ -4024,11 +4728,9 @@
         };
         const savantInk = score => (score > 47 && score < 73 ? "#142235" : "#fff");
 
-        // Previous-publication comparison only when score version and metric definitions match.
+        // The score board and the standings share the same reference publication.
         const comparison = data.comparison || {};
-        const comparable = comparison.scoreVersion === data.scoreVersion
-          && JSON.stringify(comparison.metricDefinitions || {}) === JSON.stringify(data.metricDefinitions || {})
-          && Array.isArray(comparison.teams);
+        const comparable = Boolean(previousScoreLookup(data));
         const prevById = comparable ? Object.fromEntries(comparison.teams.map(team => [team.id, team])) : {};
 
         const standings = [...teams].sort((a, b) => b.overall - a.overall || a.id.localeCompare(b.id));
@@ -4070,6 +4772,9 @@
         const { preview: standingFor } = buildStandings(data);
         const raceEl = document.getElementById("bt-race");
         const renderRace = () => {
+          const sameOrder = standings.every(team => prevRankOf(team.id) === rankOf(team.id));
+          raceEl.previousElementSibling.querySelector('span').textContent =
+            (sameOrder ? '前回と同順位　' : '') + '比較指数・基準60';
           raceEl.innerHTML = standings.map(team => {
             const rank = rankOf(team.id);
             const prevRank = prevRankOf(team.id);
@@ -4079,29 +4784,47 @@
             if (prevRank !== null) {
               move = prevRank > rank ? `<span class="bt-move up">▲${prevRank - rank}</span>`
                 : prevRank < rank ? `<span class="bt-move down">▼${rank - prevRank}</span>`
-                : `<span class="bt-move">前回同順位</span>`;
+                : "";
             }
             const { gap, note } = standingFor(team);
             const gapText = gap === "—" ? esc(note) : `直上との差 <b>${esc(gap)}</b>`;
             const mine = team.id === myTeam;
-            return `<div class="bt-lane${mine ? " is-mine" : ""}" data-rank="${rank}" style="--bt-c:${teamColor(team.id)};--bt-s:${savantColor(team.overall)}">
-              <div class="bt-rank">${rank}<small>${rank === 1 ? "1ST" : rank === 2 ? "2ND" : rank === 3 ? "3RD" : `${rank}TH`}</small></div>
-              <div class="bt-lane-body">
-                <div class="bt-lane-name"><span class="bt-dot"></span>${esc(teamName(team.id))}${mine ? `<span class="bt-mine-tag">所属</span>` : ""}${move}${team.status && team.status !== '算出済' ? `<span class="bt-move">${esc(team.status)}</span>` : ''}</div>
-                <div class="bt-track" role="img" aria-label="${esc(teamName(team.id))} 総合${num(team.overall)}点"><div class="bt-bar" style="width:${team.overall}%"><span class="bt-runner" style="color:${savantInk(team.overall)}">${num(team.overall)}</span></div></div>
-                <div class="bt-gap">${gapText}</div>
-              </div>
-              <div class="bt-score"><strong>${num(team.overall)}</strong><span>OVERALL</span>${overallDelta === null ? "" : `<small class="${overallDelta > 0 ? "up" : overallDelta < 0 ? "down" : ""}">前回比 ${overallDelta === 0 ? "±0" : signed(overallDelta)}</small>`}</div>
-            </div>`;
+            return `<button type="button" class="bt-lane${mine ? " is-mine" : ""}" data-id="${esc(team.id)}" data-inspect="overall"
+                aria-haspopup="dialog" data-rank="${rank}" style="--bt-c:${teamColor(team.id)}">
+              <span class="bt-rank">${rank}<small>位</small></span>
+              <span class="bt-lane-body">
+                <span class="bt-lane-name"><span class="team-flag" style="--team:${teamColor(team.id)}">${esc(team.id)}</span>${esc(team.id)}チーム${mine ? `<span class="bt-mine-tag">所属</span>` : ""}${move}${team.status && team.status !== '算出済' ? `<span class="bt-move">${esc(team.status)}</span>` : ''}</span>
+                <span class="bt-track" aria-hidden="true"><span class="bt-bar" style="width:${team.overall}%"></span></span>
+                <span class="bt-gap">${gapText}</span>
+              </span>
+              <span class="bt-score"><strong>${num(team.overall)}</strong><span>OVERALL</span>${overallDelta === null || overallDelta === 0 ? "" : `<small class="${overallDelta > 0 ? "up" : overallDelta < 0 ? "down" : ""}">前回比 ${signed(overallDelta)}</small>`}</span>
+            </button>`;
           }).join("");
         };
         /* ---------- My team mission ---------- */
         const missionEl = document.getElementById("bt-mission");
         const missionBody = document.getElementById("bt-mission-body");
+        const missionTitle = missionEl.querySelector('h3');
+        const distribution = () => metricKeys.map(key => {
+          const range = scoreDistribution(data.teams,key);
+          const label = esc(labels[key]);
+          if (!range) return `<div class="distribution-row"><b>${label}</b><span>集計待ち</span></div>`;
+          const {low, high, median, count} = range;
+          const scope = low === high ? low + '点' : low + '〜' + high + '点';
+          return `<div class="distribution-row">
+            <b>${label}</b><small>${count}チーム</small>
+            <span>${scope} <strong>中央値 ${median}点</strong></span>
+            <div aria-hidden="true" style="--start:${low}%;--end:${high}%;--middle:${median}%"></div>
+          </div>`;
+        }).join("");
         const renderMission = () => {
           missionEl.style.setProperty("--bt-c", myTeam ? teamColor(myTeam) : "transparent");
+          missionTitle.textContent = myTeam ? "所属チームの指標" : "5指標の得点分布";
           if (!myTeam) {
-            missionBody.innerHTML = '<p class="bt-mission-empty">所属チームを選ぶと、この端末で次回からそのチームの実績を開きます。</p>';
+            missionBody.innerHTML = `<div class="distribution">
+              <div class="distribution-axis"><span>0点</span><b>基準 60</b><span>100点</span></div>
+              ${distribution()}
+            </div><p class="bt-mission-empty">集計済みの最低点〜最高点　○ 中央値</p>`;
             return;
           }
           const mine = byId[myTeam];
@@ -4109,8 +4832,8 @@
             const score = mine.metrics?.[key];
             const color = Number.isFinite(score) ? savantColor(score) : "#51677b";
             const ink = Number.isFinite(score) ? savantInk(score) : "white";
-            return `<li style="--bt-s:${color}"><i style="color:${ink}">${Number.isFinite(score) ? num(score) : "—"}</i>
-              <span>${esc(labels[key])}　${esc(rawValue(mine, key) || "対象外・未集計")}</span></li>`;
+            return `<li><button type="button" style="--bt-s:${color}" data-id="${esc(myTeam)}" data-inspect="${key}" aria-haspopup="dialog"><i style="color:${ink}">${Number.isFinite(score) ? num(score) : "—"}</i>
+              <span>${esc(labels[key])}　${esc(rawValue(mine, key) || "対象外・未集計")}</span></button></li>`;
           });
           missionBody.innerHTML = `<div class="bt-mission-big"><strong>${rankOf(myTeam)}<small>位</small></strong>
             <span>${esc(teamName(myTeam))}・総合 ${num(mine.overall)}点</span></div><ul class="bt-mission-list">${items.join("")}</ul>`;
@@ -4248,6 +4971,9 @@
         const setMyTeam = id => {
           myTeam = teamIds.includes(id) ? id : null;
           myTeamBox.dataset.saved = String(store.set("savant-my-team", myTeam));
+          document.getElementById("bt-saved").textContent = myTeamBox.dataset.saved === 'true'
+            ? (myTeam ? myTeam + 'チームをこの端末の初期表示に設定しました。' : '次回は全チームを表示します。')
+            : 'この環境では保存できないため、開いている間だけ反映します。';
           myTeamBox.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String((button.dataset.team || null) === myTeam)));
           renderRace();
           renderMission();
@@ -4586,8 +5312,9 @@
           </tbody></table></div>${divergingKey()}`;
           const compare = scope(document.createElement('div'));
           compare.className = 'cx-compare cx-scope';
-          const rateMax = Math.max(...ids.flatMap(id => [scores[id]?.averageRate, scores[id]?.repeatRate]).filter(finite), 1);
-          compare.innerHTML = block('参加率の比較', `開催済みの対象イベント${list.length}件。イベント力＝平均参加率${events.scoreWeights?.participation ?? 70}％＋継続参加率${events.scoreWeights?.repeat ?? 30}％`, `<div class="cx-grid2"><div><p class="cx-sub">平均参加率</p>${hbars(ids.map(id => ({ id, value: scores[id]?.averageRate, display: finite(scores[id]?.averageRate) ? `${num(scores[id].averageRate, 1)}%` : '—', sub: finite(scores[id]?.score) ? `イベント力 ${num(scores[id].score)}点` : '' })), rateMax)}</div><div><p class="cx-sub">継続参加率（2回以上参加した人の割合）</p>${hbars(ids.map(id => ({ id, value: scores[id]?.repeatRate, display: finite(scores[id]?.repeatRate) ? `${num(scores[id].repeatRate, 1)}%` : '—' })), rateMax)}</div></div>`)
+          const rateMax = 100;
+          const axis = '<div class="event-axis" aria-hidden="true"><span>0</span><span>50</span><span>100%</span></div>';
+          compare.innerHTML = block('参加率の比較', `開催済みの対象イベント${list.length}件。イベント力＝平均参加率${events.scoreWeights?.participation ?? 70}％＋継続参加率${events.scoreWeights?.repeat ?? 30}％`, `<div class="cx-grid2 event-comparison"><div><p class="cx-sub">平均参加率</p>${hbars(ids.map(id => ({ id, value: scores[id]?.averageRate, display: finite(scores[id]?.averageRate) ? `${num(scores[id].averageRate, 1)}%` : '—', sub: finite(scores[id]?.score) ? `イベント力 ${num(scores[id].score)}点` : '' })), rateMax)}${axis}</div><div><p class="cx-sub">継続参加率（2回以上参加した人の割合）</p>${hbars(ids.map(id => ({ id, value: scores[id]?.repeatRate, display: finite(scores[id]?.repeatRate) ? `${num(scores[id].repeatRate, 1)}%` : '—' })), rateMax)}${axis}</div></div>`)
             + block('開催回ごとの参加率', '各チームの参加率（開催日時点の会員数が分母）。破線は全体', `${chart}${legend([...ids, 'ALL'])}${details('数値を表で見る', `${table}<p class="cx-note">上段：参加率　下段：参加人数。色は同じ開催回の全体参加率との差。Dチームは${(start => `${start.slice(0, 4)}年${Number(start.slice(5, 7))}月`)(String(data.quality?.dEvaluationStart || '2025-04-01'))}の発足前のイベントを評価対象外としています。大会参加者限定の練習は含みません。</p>`)}`);
           addToggle(section, compare, ['チームを比較', '開催回ごとに見る']);
         })();
@@ -4911,7 +5638,15 @@
         const researchGroups = document.getElementById('research-groups');
         const researchStatus = document.getElementById('research-status');
         const selectedTeam = document.getElementById('dashboard-team');
-        const byGroup = ['注目', ...new Set(researchItems.map(item => item.group)), '保存済み', 'すべて'];
+        const categories = [...new Set(researchItems.map(item => item.group))];
+        const byGroup = ['注目', 'すべて', '保存済み', ...categories];
+        const layoutKey = 'savant-research-layout-v1';
+        const layouts = document.getElementById('research-layout');
+        const columns = document.querySelector('.research-columns');
+        const category = document.getElementById('research-category');
+        const back = document.getElementById('research-back');
+        let layout = viewerPreferences.get(layoutKey) === 'chart' ? 'chart' : 'list';
+        let returnToMetric = null;
         const favoritesKey = 'savant-metrics-v1';
         const saved = viewerPreferences.get(favoritesKey);
         const favorites = new Set(Array.isArray(saved) ? saved.filter(id => itemById.has(id)) : []);
@@ -4959,16 +5694,40 @@
               <span class="stat-reading"><b>${displayValue(item,row)}</b>${row.detail ? `<small>${safe(row.detail)}</small>` : ''}</span>
             </div>`;
           }).join('');
+          const title = layout === 'list' && !inspected
+            ? `<button type="button" data-explore="${safe(item.id)}" aria-label="${safe(item.title)}のグラフを表示">${safe(item.title)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>`
+            : safe(item.title);
           return `<article class="research-card" data-metric="${safe(item.id)}">
-            <div class="research-head">
-              <h3>${safe(item.title)}</h3>
-              <button type="button" data-bookmark="${safe(item.id)}" aria-label="${safe(item.title)}を保存" aria-pressed="${chosen}" title="この端末に保存">${saveIcon}</button>
+            <div class="research-info">
+              <div class="research-head">
+                <h3>${title}</h3>
+                <button type="button" data-bookmark="${safe(item.id)}" aria-label="${safe(item.title)}を保存" aria-pressed="${chosen}" title="この端末に保存">${saveIcon}</button>
+              </div>
+              <p>${safe(item.note)}</p>
             </div>
-            <p>${safe(item.note)}</p>
             ${rows}
           </article>`;
         };
-        researchGroups.innerHTML = byGroup.map(g => `<button type="button" data-group="${g}">${g}</button>`).join('');
+        const glyphs = {
+          '注目': '<path d="M12 2l3.1 6.5 7.1 1-5.1 5 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5.1-5 7.1-1z"/>',
+          '保存済み': '<path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/>',
+          'すべて': icons.overview, '会員': icons.composition, '体験・入会': icons.admissions,
+          '紹介・流入': '<circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 11 6-4m0 10-6-4"/>',
+          '定着・進学': icons.retention, 'イベント': icons.events,
+          '大会': '<path d="M6 3h12v4c0 5-2 8-6 8s-6-3-6-8zM6 5H2v2a5 5 0 0 0 5 5m11-7h4v2a5 5 0 0 1-5 5m-5 3v6m-5 0h10"/>'
+        };
+        for (const label of categories) category.add(new Option(label,label));
+        researchGroups.innerHTML = byGroup.map(g => `<button type="button" data-group="${safe(g)}">
+          <svg viewBox="0 0 24 24" aria-hidden="true">${glyphs[g] || icons.all}</svg>${safe(g)}<span></span></button>`).join('');
+        const countGroup = g => g === '注目' ? featured.filter(id => itemById.has(id)).length
+          : g === 'すべて' ? researchItems.length : g === '保存済み' ? favorites.size
+          : researchItems.filter(item => item.group === g).length;
+        const updateCounts = () => {
+          for (const button of researchGroups.children) button.querySelector('span').textContent = countGroup(button.dataset.group);
+        };
+        updateCounts();
+        columns.innerHTML = '<span>指標</span>' + data.teams.map(t =>
+          `<span data-col="${safe(t.id)}" style="--team:${color(t.id)}"><i class="team-flag">${safe(t.id)}</i>${safe(t.id)}チーム</span>`).join('');
         const showResearch = () => {
           const terms = researchSearch.value.trim().split(/\s+/).map(normalize);
           const querying = Boolean(terms[0]);
@@ -4979,12 +5738,52 @@
           for (const button of researchGroups.children) {
             button.setAttribute('aria-pressed', String(!inspected && !querying && group === button.dataset.group));
           }
+          const isList = layout === 'list' && !inspected;
+          category.value = !inspected && !querying && categories.includes(group) ? group : '';
+          category.classList.toggle('selected', Boolean(category.value));
+          layouts.hidden = Boolean(inspected);
+          for (const control of layouts.children) control.setAttribute('aria-pressed',String(control.dataset.layout === layout));
+          researchGrid.classList.toggle('is-list',isList && list.length > 0);
+          columns.hidden = !isList || !list.length;
+          for (const cell of columns.querySelectorAll('[data-col]')) cell.classList.toggle('picked',cell.dataset.col === selectedTeam.value);
           document.getElementById('research-count').textContent = `${list.length} / ${researchItems.length} 項目${inspected ? ' · ' + list[0].group : ''}`;
-          const empty = !querying && group === '保存済み' ? '各項目の右上にあるしおりを押すと、ここから開けます。' : '該当する項目がありません。別の言葉で検索してください。';
+          back.hidden = !inspected && !querying && list.length > 0;
+          back.textContent = inspected ? '一覧に戻る' : querying ? '検索を解除' : '全項目を見る';
+          const empty = !querying && group === '保存済み' ? '各項目のしおりを押すと、ここから開けます。' : '一致する項目がありません。短い言葉で検索してみてください。';
           researchGrid.innerHTML = list.map(researchCard).join('') || `<p class="research-empty">${empty}</p>`;
         };
+        const returnToResults = () => {
+          const previous = returnToMetric;
+          if (previous) researchSearch.value = previous.query;
+          else {
+            researchSearch.value = '';
+            if (inspected || !countGroup(group)) group = 'すべて';
+          }
+          returnToMetric = inspected = null;
+          showResearch();
+          const target = previous && [...researchGrid.querySelectorAll('[data-explore]')].find(button => button.dataset.explore === previous.id);
+          if (target) {
+            window.scrollTo({top:previous.offset,behavior:'instant'});
+            target.focus({preventScroll:true});
+          } else researchSearch.focus();
+        };
+        back.addEventListener('click', returnToResults);
+        layouts.addEventListener('click', event => {
+          const button = event.target.closest('[data-layout]');
+          if (!button) return;
+          layout = button.dataset.layout;
+          viewerPreferences.set(layoutKey, layout);
+          showResearch();
+        });
+        category.addEventListener('change', () => {
+          group = category.value || 'すべて';
+          researchSearch.value = '';
+          returnToMetric = inspected = null;
+          showResearch();
+        });
         const inspectMetric = id => {
           if (!itemById.has(id)) return;
+          returnToMetric = null;
           researchSearch.value = '';
           inspected = id;
           showResearch();
@@ -4992,12 +5791,14 @@
         researchGroups.addEventListener('click', event => {
           const button = event.target.closest('[data-group]');
           if (!button) return;
+          const readingLowerRows = researchSearch.getBoundingClientRect().top < 0;
           group = button.dataset.group;
           researchSearch.value = '';
-          inspected = null;
+          returnToMetric = inspected = null;
           showResearch();
+          if (readingLowerRows) document.getElementById('research-section').scrollIntoView({block:'start',behavior:'instant'});
         });
-        researchSearch.addEventListener('input', () => { inspected = null; showResearch(); });
+        researchSearch.addEventListener('input', () => { returnToMetric = inspected = null; showResearch(); });
         highlights.addEventListener('click', event => {
           const button = event.target.closest('[data-study]');
           if (button) { goTo('research'); inspectMetric(button.dataset.study); }
@@ -5006,17 +5807,29 @@
           researchGroups.querySelector('[data-group="すべて"]').click();
         });
         researchGrid.addEventListener('click', event => {
+          const target = event.target.closest('[data-explore]');
+          if (target) {
+            const id = target.dataset.explore;
+            const previous = {id, offset:window.scrollY, query:researchSearch.value};
+            inspectMetric(id);
+            returnToMetric = previous;
+            back.focus({preventScroll:true});
+            if (activeView === 'research') window.scrollTo({top:0, behavior:'instant'});
+            else document.getElementById('research-section').scrollIntoView({block:'start',behavior:'instant'});
+            return;
+          }
           const button = event.target.closest('[data-bookmark]');
           if (!button) return;
           const id = button.dataset.bookmark;
           if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
+          updateCounts();
           const persisted = viewerPreferences.set(favoritesKey, [...favorites]);
           button.setAttribute('aria-pressed', String(favorites.has(id)));
           researchStatus.textContent = persisted ? '' : 'この環境では端末に保存できないため、開いている間だけ反映します。';
           if (!inspected && !researchSearch.value && group === '保存済み') {
             const n = [...researchGrid.children].indexOf(button.closest('article'));
             showResearch();
-            const next = researchGrid.children[Math.min(n,researchGrid.children.length-1)]?.querySelector('button');
+            const next = researchGrid.children[Math.min(n,researchGrid.children.length-1)]?.querySelector('[data-bookmark]');
             (next || researchGroups.querySelector('[aria-pressed="true"]')).focus({preventScroll:true});
           }
           showHighlights();
@@ -5088,9 +5901,10 @@
           button.insertAdjacentHTML('afterbegin', icon(button.dataset.view));
         }
         for (const id of ids) picker.add(new Option(`${id}チーム`, id));
-        switcher.innerHTML = ['ALL', ...ids].map(id => `<button type="button" data-pick="${id}" aria-label="${id === 'ALL' ? '全チーム' : id + 'チーム'}">${id === 'ALL' ? '全体' : id}</button>`).join('');
+        switcher.innerHTML = ['ALL', ...ids].map(id => `<button type="button" data-pick="${id}" style="--team:var(--team-${id.toLowerCase()})" aria-label="${id === 'ALL' ? '全チーム' : id + 'チーム'}">${id === 'ALL' ? '全体' : id}</button>`).join('');
 
         switcher.querySelector('[data-pick="ALL"]').setAttribute('aria-pressed','true');
+        const headlineStandings = buildStandings(data);
         const updateHeading = () => {
           const team = picker.value;
           const overview = activeView === 'overview' || activeView === 'all';
@@ -5099,6 +5913,17 @@
           title.textContent = overview && team !== 'ALL' ? team + 'チーム' : labelOf(activeView);
           document.getElementById('results-title').textContent = (team === 'ALL' ? '全チーム' : team + 'チーム') + 'の実績';
           document.title = title.textContent + '｜Prospect Savant';
+          const context = document.getElementById('scope-context');
+          const selected = data.teams.find(row => row.id === team);
+          context.hidden = !overview;
+          context.textContent = data.admissions?.fiscalYear ? data.admissions.fiscalYear + '年度' : '';
+          if (overview && selected) {
+            const {rank, gap, note} = headlineStandings.preview(selected);
+            context.innerHTML = Number.isFinite(selected.overall)
+              ? `<span>総合 <b>${rank}位</b></span><span><b>${selected.overall}点</b></span>${gap === '—' ? '' : `<span>直上との差 <b>${gap}</b></span>`}`
+              : '総合点の集計待ち';
+            if (gap !== '—') context.insertAdjacentHTML('beforeend', `<span class="mobile-estimate">逆転の目安　${safe(note)}</span>`);
+          }
           document.querySelector('.team-picker').hidden = switcher.hidden = !showPicker;
           document.getElementById('chosen-icon').innerHTML = icon(activeView);
           pin.hidden = !overview || team === 'ALL';
@@ -5142,6 +5967,9 @@
           document.querySelector('.hero').classList.toggle('view-hidden', view !== 'overview' && view !== 'all');
           sections.forEach(section => section.classList.toggle('view-hidden', !groups[view].includes(section)));
           controls.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
+          const shortcuts = document.querySelectorAll('[data-quick]');
+          shortcuts.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.quick === view)));
+          analysisPicker.parentElement.classList.toggle('other-view', ![...shortcuts].some(button => button.dataset.quick === view));
           analysisPicker.value = view;
           activeView = view;
           updateHeading();
@@ -5167,6 +5995,10 @@
           if (target) goTo(target.dataset.goto);
         });
         analysisPicker.addEventListener('change', () => goTo(analysisPicker.value));
+        document.querySelector('.quick-views').addEventListener('click', event => {
+          const view = event.target.closest('button')?.dataset.quick;
+          if (view) goTo(view);
+        });
 
         const readHash = () => {
           const hash = location.hash.slice(1);
@@ -5227,10 +6059,14 @@
         };
         const evidenceRow = (label, reading, sample) => `<div><dt>${safe(label)}</dt>
           <dd><strong>${safe(reading)}</strong>${sample ? `<small>${safe(sample)}</small>` : ''}</dd></div>`;
-        document.getElementById('score-matrix').addEventListener('click', event => {
-          const cell = event.target.closest('[data-inspect]');
-          if (!cell) return;
-          const {inspect:key,id} = cell.dataset;
+        const detailTabs = document.getElementById('detail-tabs');
+        const detailBody = document.getElementById('score-evidence');
+        const detailKeys = ['overall', ...Object.keys(breakdowns)];
+        const detailName = key => key === 'overall' ? 'OVERALL' : data.metricLabels[key];
+        const detailDelta = previousScoreLookup(data);
+        detailTabs.innerHTML = detailKeys.map(key =>
+          `<button type="button" data-criterion="${key}">${safe(detailName(key))}</button>`).join('');
+        const presentScore = (id, key) => {
           const team = data.teams.find(t => t.id === id);
           const overall = key === 'overall';
           const value = overall ? team.overall : team.metrics[key];
@@ -5248,19 +6084,24 @@
             return evidenceRow(item.title, displayValue(item,row), row.detail);
           });
           const waiting = key === 'growth' && team.metricEvidence?.growth?.status === '履歴待ち';
-          const standing = overall && buildStandings(data).preview(team);
+          const standing = overall && headlineStandings.preview(team);
           const estimate = overall && standing.above !== undefined
             ? `<section class="detail-estimate"><h3>逆転までの目安</h3>
-                <p>直上は現在${standing.above}点（${standing.gap}差）。超えるには${standing.above + 1}点です。</p>
+                <p>直上は現在${standing.above}点（${standing.gap}差）。現時点の点数を超えるには${standing.above + 1}点です。</p>
                 <strong>${safe(standing.note)}</strong>
-                ${standing.projection ? `<p>${safe(standing.projection)}全体の指数を再計算した結果です。</p>` : ''}
+                ${standing.projection ? `<p>全チームの指数を再計算すると、${safe(standing.projection)}</p>` : ''}
               </section>` : '';
           const note = waiting ? '大会の履歴待ちです。集計済みの成長力のみを表示しています。' : detailNotes[key];
-          document.getElementById('detail-title').textContent = `${id}チーム　${overall ? 'OVERALL' : data.metricLabels[key]}`;
-          document.getElementById('score-evidence').innerHTML = `<div class="detail-score" style="--team:${color(id)}">
-            <strong>${score}</strong><span>比較指数・基準60<br>${safe(context)}</span></div>
+          const delta = detailDelta?.(id, key, value);
+          const difference = Number.isFinite(delta)
+            ? `<small>前回差 ${delta > 0 ? '+' : delta < 0 ? '−' : '±'}${Math.abs(delta)}点</small>` : '';
+          document.getElementById('detail-title').innerHTML = `<span class="team-flag" style="--team:${color(id)}" aria-hidden="true">${safe(id)}</span>${safe(id)}チーム　${safe(detailName(key))}`;
+          detail.dataset.id = id;
+          for (const button of detailTabs.children) button.setAttribute('aria-pressed', String(button.dataset.criterion === key));
+          detailBody.innerHTML = `<div class="detail-score">
+            <strong>${score}</strong><span>${overall && Number.isFinite(value) ? '総合 ' + standing.rank + '位 · ' : ''}${safe(context)}<small>比較指数・基準60</small></span>${difference}</div>
             ${estimate}<dl>${rows.join('')}</dl><p>${note}</p>`;
-          document.getElementById('score-evidence').scrollTop = 0;
+          detailBody.scrollTop = 0;
           detailLink.textContent = overall ? '配点と集計方法を見る' : `${id}チームの${breakdowns[key][0]}を詳しく見る`;
           detailLink.onclick = () => {
             detail.close();
@@ -5269,8 +6110,16 @@
             researchGroups.querySelector(`[data-group="${breakdowns[key][0]}"]`).click();
             goTo('research');
           };
-          detail.showModal();
+          if (!detail.open) detail.showModal();
           detail.scrollTop = 0;
+        };
+        document.addEventListener('click', event => {
+          const cell = event.target.closest('[data-inspect]');
+          if (cell) presentScore(cell.dataset.id, cell.dataset.inspect);
+        });
+        detailTabs.addEventListener('click', event => {
+          const tab = event.target.closest('[data-criterion]');
+          if (tab) presentScore(detail.dataset.id, tab.dataset.criterion);
         });
         const finder = document.getElementById('finder');
         const input = document.getElementById('find-input');
