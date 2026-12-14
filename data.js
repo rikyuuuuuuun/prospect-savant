@@ -3104,8 +3104,8 @@ window.PROSPECT_SAVANT_DATA = Object.freeze({
     "analysis": {
       "today": {
         "asOf": "2026-12-14",
-        "status": "unavailable",
-        "count": null
+        "status": "ok",
+        "count": 1
       },
       "admissionHistory": {
         "definition": "member-master-admission-date-monthly-v1",
