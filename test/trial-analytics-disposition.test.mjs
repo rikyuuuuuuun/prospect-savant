@@ -5,6 +5,30 @@ import { aggregateDispositionTrials, assertTrialAnalyticsQuality, buildTrialAnal
 import { fetchPrivateTrialAggregate } from '../scripts/fetch-private-savant-source.mjs';
 import { centralTrialValueRanges, experienceRow, gridTrialResponse, intakeRow, serial } from './support/trial-disposition.mjs';
 const TARGET = '2026-08-22';
+test('three cleared future dates do not block today after reconciliation, but block on the reservation day', async () => {
+  const future = '2026-08-27';
+  const rows = [1,2,3].map(n => intakeRow('FORM-reschedule-' + n, { date: future }));
+  const today = intakeRow('FORM-current');
+  const intakeRows = [today, ...rows];
+  const fixture = requestFixture({ intakeRows, experienceRows: intakeRows.map(experienceRow) });
+  const fetchDay = (targetDate, blank = '') => fetchPrivateTrialAggregate({
+    spreadsheetId: 'savant', serviceAccountJson: '{"client_email":"service@example.invalid","private_key":"unused","token_uri":"https://token.invalid"}',
+    trialSheetIdsJson: '{"A":"a","B":"b","C":"c","D":"d"}', targetDate, getToken: async () => 'unused',
+    requestJson: async raw => {
+      const url = new URL(raw);
+      if (url.pathname.endsWith('/spreadsheets/a') && url.searchParams.get('includeGridData') === 'true')
+        return gridTrialResponse(['体験予約日', serial(TARGET), blank, '', ''], ['', ...intakeRows.map(row => 'LINE受付ID=' + row[0])]);
+      return fixture(raw);
+    }
+  });
+  const result = await fetchDay(TARGET);
+  assert.equal(result.aggregates.A.today, 1);
+  assert.equal(result.dailyReceipt.pendingRows, 3);
+  assert.equal(result.quality.status, 'READY');
+  await assert.rejects(fetchDay(future), /SOURCE_DATE_MISMATCH/);
+  for (const invalid of [' ', 'invalid', serial(TARGET)])
+    await assert.rejects(fetchDay(TARGET, invalid), /SOURCE_DATE_MISMATCH/);
+});
 const sourceSheet = (rows, { owner = 'A', book = 'a', title = '予約' } = {}) => ({
   owner, spreadsheetId: book, title, headerRow: 1,
   dateColumn: ['体験予約日', ...rows.map(row => row.date ?? serial(TARGET))],

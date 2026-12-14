@@ -303,7 +303,7 @@ export async function fetchPrivateTrialAggregate({ spreadsheetId, serviceAccount
     const failures = settled.flatMap((entry, index) => entry.status === 'rejected' ? [`${teamIds[index]}_${safeTrialFailureCode(entry.reason)}`] : []);
     if (failures.length) throw new Error(`TRIAL_SOURCE_UNAVAILABLE_${failures.join('_')}`);
     const sources = settled.map(entry => entry.value);
-    const aggregate = aggregateDispositionTrials({ sheets: sources.flatMap(source => source.sheets), intakeRows: disposition.intakeRows, targetDate, teamIds });
+    const aggregate = aggregateDispositionTrials({ sheets: sources.flatMap(source => source.sheets), intakeRows: disposition.intakeRows, targetDate, teamIds, quality: disposition.quality });
     await Promise.all(sources.map(source => source.readback()));
     if (additionalTeamResults && eTrialSpreadsheetId) {
       additionalTeamResults.today = { asOf: targetDate, status: 'ok', count: aggregate.aggregates.E.today };
@@ -410,6 +410,7 @@ async function capturePrivateSavantSource({ spreadsheetId, serviceAccountJson, t
   console.log(`Fetched ${RANGES.length} private Savant ranges successfully.`);
   if (trialAggregate.status === 'unavailable') console.warn(`TRIAL_DAILY_DEFERRED reason=${trialAggregate.reason}`);
   if (trialAggregate.dailyReceipt?.supersededRows) console.log(`TRIAL_RECEIPT_COPIES_RECONCILED supersededRows=${trialAggregate.dailyReceipt.supersededRows}`);
+  if (trialAggregate.dailyReceipt?.pendingRows) console.warn(`TRIAL_UNDATED_ROWS_PENDING count=${trialAggregate.dailyReceipt.pendingRows}`);
   return { rangeCount: RANGES.length, outputPath: absoluteOutput };
 }
 
