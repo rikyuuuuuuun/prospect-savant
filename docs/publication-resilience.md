@@ -30,6 +30,8 @@ Operational follow-up remains required for reflected future receipts whose physi
 
 ## Saved portal refresh after recovery
 
+日程変更時に会場表の予約日が空欄で受付注記だけ残ることがある。14と09の照合がREADY、受付が反映済み、会場一致、注記が1行のみ、受付日付が集計対象日より後の場合だけ当日人数から外して保留する。ログの TRIAL_UNDATED_ROWS_PENDING は既存の未定分を含む。元の予約日までに変更先を確認する。当日も空欄、重複、不正値、別日入力なら通常の不一致検査を維持する。予約行の書き戻しや0埋めをしない。
+
 The shared-login portal stores a separate Savant HTML bundle. Verifying Pages alone does not verify that saved view. On 2026-10-08 a recovery publisher completed successfully while the last portal refresh had run earlier after display deployment, leaving the saved view on the previous day.
 
 The portal refresh workflow also listens to successful `Recover Prospect Savant Daily Publish` completion, including validated `automation/savant-recovery-*` pulse branches. Recovery waits for its canonical publisher and live Pages verification before completing, so this refresh occurs after the new bundle is available. Failed recovery runs do not refresh. Workflow-run and workflow-maintenance push events refresh only Savant; scheduled/manual all-scope refreshes remain unchanged. Existing OIDC authentication, retry budget and previous-snapshot retention remain intact.

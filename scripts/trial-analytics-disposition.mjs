@@ -113,7 +113,7 @@ export function assertTrialAnalyticsQuality(summary) {
 }
 
 /** Preserve unmarked manual rows. Receipt rows require exact physical route and current intake date. */
-export function aggregateDispositionTrials({ sheets, intakeRows, targetDate, teamIds = TEAM_IDS }) {
+export function aggregateDispositionTrials({ sheets, intakeRows, targetDate, teamIds = TEAM_IDS, quality }) {
   check(trialDate(targetDate) === targetDate, 'TARGET_DATE_INVALID');
   const intake = buildTrialIntakeIndex(intakeRows, teamIds);
   const receiptGroups = new Map();
@@ -152,10 +152,14 @@ export function aggregateDispositionTrials({ sheets, intakeRows, targetDate, tea
     }
     check(text(row[23]) === '反映済', 'WORKFLOW_UNRESOLVED');
     const date = trialDate(row[14]);
-    // A single cleared row can leave a receipt note after its reservation day.
-    // It has no date to count today. Canonical 14/09 history remains independently
-    // reconciled before this function; never change or exclude that history here.
-    // Today's/future receipts, nonempty invalid dates and ambiguous copies still fail.
+    // A reschedule can clear the date but leave the receipt note. Only defer
+    // a unique blank with verified central history strictly beyond this day.
+    // Re-evaluate on every publication, including the original reservation day.
+    if (date && date > targetDate && matches.length === 1 && matches[0].emptyDate && quality?.status === 'READY') {
+      assertTrialAnalyticsQuality(quality);
+      dailyReceipt.pendingRows++;
+      continue;
+    }
     if (date && date < targetDate && matches.length === 1 && matches[0].emptyDate) {
       dailyReceipt.supersededRows++;
       continue;
