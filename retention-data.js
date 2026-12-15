@@ -1,6 +1,6 @@
 window.PROSPECT_RETENTION_CURVE = Object.freeze({
-  "snapshotId": "savant-2026-12-15-0730-trial-ytd-v1",
-  "asOf": "2026-12-15",
+  "snapshotId": "savant-2026-12-16-0730-trial-ytd-v1",
+  "asOf": "2026-12-16",
   "minimumSample": 20,
   "months": [
     1,
@@ -23,18 +23,18 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
       79,
       68.2,
       55.9,
-      38.5,
+      38.4,
       31.5
     ],
     "samples": [
-      1903,
+      1905,
       1810,
       1714,
-      1471,
-      1426,
-      1261,
+      1472,
+      1428,
+      1262,
       1006,
-      493,
+      495,
       178
     ]
   },
@@ -44,8 +44,8 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
         99.7,
         98.5,
         94.9,
-        88.8,
-        82.8,
+        88.9,
+        82.6,
         69.3,
         58.5,
         41.5,
@@ -55,8 +55,8 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
         677,
         650,
         608,
-        538,
-        517,
+        539,
+        518,
         488,
         434,
         289,
@@ -72,7 +72,7 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
         79.4,
         73.2,
         58,
-        34.3,
+        34,
         null
       ],
       "samples": [
@@ -83,28 +83,28 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
         422,
         377,
         326,
-        204,
+        206,
         0
       ]
     },
     "C": {
       "rates": [
-        99.2,
+        99.3,
         97.1,
         89.9,
         80.6,
-        72,
+        72.1,
         58.6,
         45.1,
         null,
         null
       ],
       "samples": [
-        399,
+        400,
         382,
         368,
         309,
-        304,
+        305,
         263,
         206,
         0,
@@ -118,18 +118,18 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
         92.5,
         87,
         79.2,
-        69.2,
+        69.4,
         65,
         null,
         null
       ],
       "samples": [
-        276,
+        277,
         252,
         239,
         193,
         183,
-        133,
+        134,
         40,
         0,
         0

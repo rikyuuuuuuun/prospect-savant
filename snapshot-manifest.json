@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "snapshotId": "savant-2026-12-15-0730-trial-ytd-v1",
-  "asOf": "2026-12-15",
+  "snapshotId": "savant-2026-12-16-0730-trial-ytd-v1",
+  "asOf": "2026-12-16",
   "scoreVersion": "v7-operational-member-denominator",
-  "sourceCommit": "sheets-readback-sha256:c977889aefadcebde61bb03010882bf4eab9460539cd994256d4e0f66e531065",
+  "sourceCommit": "sheets-readback-sha256:46c7cd72549008a65eeba33a6949796d128e4b1e03d8f05f0d8f62389bb0e64b",
   "files": {
-    "data.js": "85b09e77b09553e46c7df089bca3719ed7d32fcb",
-    "event-data.js": "a91962c90e22c59c7371f4334bf38c3e4f6bf190",
-    "retention-data.js": "5c5536322d6f861e235539f64e0f15b66603e618",
-    "school-age-data.js": "c515219fdc42cf4b5edba911c77a922762540599"
+    "data.js": "1de93f1316ff1061b3f963cbcd96a7a4e2c085a0",
+    "event-data.js": "f8b3ac0a68b13c7463223b0319432eadc4e2d73b",
+    "retention-data.js": "b7f0c26bd62a26bc8eeafdb620a425647b91efd0",
+    "school-age-data.js": "8f026c059e402d2c0d38c3caa8d6b0b7d81ea651"
   },
   "invariants": {
     "expectedEligibleEventCount": 6,
@@ -31,7 +31,7 @@
     }
   },
   "overlayDigest": "private-overlay-sha256:1ba0aebdc73f77881becd16143cf165c91d77c5dba282b7a8f05874660dd9ae1",
-  "memberSourceSnapshotId": "2026-12-15-v6-003-operational-members",
+  "memberSourceSnapshotId": "2026-12-16-v6-003-operational-members",
   "eventAttendanceCorrection": {
     "eventDate": "2026-08-23",
     "confirmedAt": "2026-09-06",
