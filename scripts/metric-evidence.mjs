@@ -1,6 +1,7 @@
 import { readReferralEvidence } from './referral-evidence.mjs';
+import { roundAnnualPercent } from './annual-conversion-source.mjs';
 import {
-  TEAM_IDS, assertEvidence, number, count, round1, rawPctFromFraction, pctFromFraction,
+  TEAM_IDS, assertEvidence, number, count, round1, rawPctFromFraction,
   findHeaderRow, rowsByTeam, percentileScore, retainedFromRate,
   buildRetentionEvidenceFromSource, buildRetentionEvidenceFromCurve,
 } from './metric-retention-evidence.mjs';
@@ -18,6 +19,7 @@ function metricScore(team, key) {
 }
 
 function buildAdmissionEvidence(rows) {
+  const annualPercentage = value => roundAnnualPercent(rawPctFromFraction(value));
   const header = findHeaderRow(rows, ['チーム', '年度入会率']);
   assertEvidence(header >= 0, 'ADMISSION_EVIDENCE_HEADER_MISSING');
   const map = rowsByTeam(rows, header);
@@ -25,8 +27,8 @@ function buildAdmissionEvidence(rows) {
     const row = map.get(id);
     assertEvidence(row, `ADMISSION_EVIDENCE_${id}_MISSING`);
     return [id, {
-      trials: count(row[1]), admissions: count(row[2]), rate: pctFromFraction(row[3]),
-      previousRate: pctFromFraction(row[4]), yoyDelta: pctFromFraction(row[5]),
+      trials: count(row[1]), admissions: count(row[2]), rate: annualPercentage(row[3]),
+      previousRate: annualPercentage(row[4]), yoyDelta: annualPercentage(row[5]),
       relativeScore: number(row[6]) === null ? null : round1(number(row[6])),
     }];
   }));

@@ -5,7 +5,7 @@ import { E_METRIC_RANGE, readETeamMetrics, includeETeam, selectETeamMemberMonthl
 import { validateAdmissionHistory } from './admission-history.mjs';
 import { validateAcquisitionHistory } from './acquisition-history.mjs';
 import { validateMemberComposition } from './member-composition.mjs';
-import { assertAnnualConversionSource } from './annual-conversion-source.mjs';
+import { assertAnnualConversionSource, roundAnnualPercent } from './annual-conversion-source.mjs';
 import { E_TEAM_RANGE, readETeamSource } from './e-team-source.mjs';
 import { validateTrialConversionHistory } from './trial-conversion-history.mjs';
 import { REFERRAL_RANGE, applyReferralMetadata } from './referral-evidence.mjs';
@@ -99,6 +99,10 @@ function sourceAsOf(monthly) {
   return [...dates][0];
 }
 
+function annualPercentage(value, label) {
+  return roundAnnualPercent(requiredNumber(value, label) * 100);
+}
+
 function annualFromSource(admission) {
   const rows = teamRows(admission, 3);
   return Object.fromEntries(TEAM_IDS.map((team) => {
@@ -106,8 +110,9 @@ function annualFromSource(admission) {
     const admissions = requiredCount(rows.get(team)[2], `ANNUAL_ADMISSIONS_${team}`);
     assert(admissions <= trials, `ANNUAL_COUNTS_INVALID_${team}`);
     return [team, {
-      trials, admissions, rate: percentage(rows.get(team)[3], `ANNUAL_RATE_${team}`),
-      previousRate: percentage(rows.get(team)[4], `ANNUAL_PREVIOUS_RATE_${team}`), yoyDelta: percentage(rows.get(team)[5], `ANNUAL_DELTA_${team}`), score: round(rows.get(team)[6], 0),
+      trials, admissions, rate: annualPercentage(rows.get(team)[3], `ANNUAL_RATE_${team}`),
+      previousRate: annualPercentage(rows.get(team)[4], `ANNUAL_PREVIOUS_RATE_${team}`),
+      yoyDelta: annualPercentage(rows.get(team)[5], `ANNUAL_DELTA_${team}`), score: round(rows.get(team)[6], 0),
     }];
   }));
 }
@@ -157,7 +162,7 @@ function updateData(data, ranges, asOf) {
   // 4行目は見出し、5行目がダッシュボードの集計値。見出しを数値として扱わない。
   data.headline.members = requiredNumber(dashboard[4]?.[0], 'DASHBOARD_MEMBERS');
   data.headline.monthlyDelta = null;
-  data.headline.admissionRate = percentage(dashboard[4]?.[2], 'DASHBOARD_ADMISSION_RATE');
+  data.headline.admissionRate = annualPercentage(dashboard[4]?.[2], 'DASHBOARD_ADMISSION_RATE');
   data.headline.latestEventParticipants = requiredNumber(dashboard[4]?.[3], 'DASHBOARD_LATEST_EVENT_PARTICIPANTS');
 
   const currentTeams = new Map(data.teams.map((team) => [team.id, team]));
@@ -167,7 +172,7 @@ function updateData(data, ranges, asOf) {
     const retentionSource = retention.get(id);
     const eventSource = eventSummary.get(id);
     assert(team && source && retentionSource && eventSource, 'SOURCE_TEAM_MAPPING_INVALID');
-    assert(percentage(source[5], `TEAM_ADMISSION_RATE_${id}`) === annual[id].rate, `ANNUAL_RATE_RECONCILIATION_REQUIRED_${id}`);
+    assert(annualPercentage(source[5], `TEAM_ADMISSION_RATE_${id}`) === annual[id].rate, `ANNUAL_RATE_RECONCILIATION_REQUIRED_${id}`);
     assert(round(source[6], 0) === annual[id].score, `ANNUAL_SCORE_RECONCILIATION_REQUIRED_${id}`);
     team.members = requiredNumber(source[1], `TEAM_MEMBERS_${id}`);
     team.monthlyDelta = null;
@@ -207,7 +212,7 @@ function updateData(data, ranges, asOf) {
     admissions: sum.admissions + annual[id].admissions,
     trials: sum.trials + annual[id].trials,
   }), { admissions: 0, trials: 0 });
-  assert(annualTotal.trials > 0 && data.headline.admissionRate === round(annualTotal.admissions * 100 / annualTotal.trials),
+  assert(annualTotal.trials > 0 && data.headline.admissionRate === roundAnnualPercent(annualTotal.admissions * 100 / annualTotal.trials),
     'DASHBOARD_ANNUAL_RATE_RECONCILIATION_REQUIRED');
 
   if (oldData.asOf < asOf && oldData.memberDefinition?.id === data.memberDefinition?.id) {
@@ -364,8 +369,8 @@ async function publishInto(root, snapshot) {
     previousTrials: sum.previousTrials + value.previousTrials, previousAdmissions: sum.previousAdmissions + value.previousAdmissions,
   }), { trials: 0, admissions: 0, previousTrials: 0, previousAdmissions: 0 });
   const previousRate = conversionTotals.previousAdmissions * 100 / conversionTotals.previousTrials;
-  data.headline.admissionPreviousRate = round(previousRate);
-  data.headline.admissionYoYDelta = round(conversionTotals.admissions * 100 / conversionTotals.trials - previousRate);
+  data.headline.admissionPreviousRate = roundAnnualPercent(previousRate);
+  data.headline.admissionYoYDelta = roundAnnualPercent(conversionTotals.admissions * 100 / conversionTotals.trials - previousRate);
   data.periodLabel = `${data.admissionConversion.fiscalYear}年度累計`;
   if (snapshot.acquisitionHistory) data.acquisitionHistory=validateAcquisitionHistory(snapshot.acquisitionHistory,data);
   else delete data.acquisitionHistory;
