@@ -131,7 +131,7 @@ export function aggregateDispositionTrials({ sheets, intakeRows, targetDate, tea
       }
       dailyReceipt.receiptRows++;
       if (!receiptGroups.has(receipt)) receiptGroups.set(receipt, []);
-      receiptGroups.get(receipt).push({ sheet, date, emptyDate: empty(value) });
+      receiptGroups.get(receipt).push({ sheet, date, emptyDate: empty(value), rescheduled: sheet.rescheduledRows?.includes(i + 1) === true });
     }
   }
   for (const [receipt, matches] of receiptGroups) {
@@ -152,10 +152,10 @@ export function aggregateDispositionTrials({ sheets, intakeRows, targetDate, tea
     }
     check(text(row[23]) === '反映済', 'WORKFLOW_UNRESOLVED');
     const date = trialDate(row[14]);
-    // A reschedule can clear the date but leave the receipt note. Only defer
-    // a unique blank with verified central history strictly beyond this day.
-    // Re-evaluate on every publication, including the original reservation day.
-    if (date && date > targetDate && matches.length === 1 && matches[0].emptyDate && quality?.status === 'READY') {
+    // Recheck future blanks on the original day. A same-day blank requires
+    // explicit venue confirmation of a move, never just an absent date.
+    if (date && matches.length === 1 && matches[0].emptyDate && quality?.status === 'READY' &&
+        (date > targetDate || (date === targetDate && matches[0].rescheduled))) {
       assertTrialAnalyticsQuality(quality);
       dailyReceipt.pendingRows++;
       continue;
