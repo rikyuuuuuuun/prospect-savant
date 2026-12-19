@@ -1,5 +1,5 @@
 import { unavailableDailyTrial, isDailyTrialSourceFailure } from './daily-trial-availability.mjs';
-import { captureTrialDispositionSource, aggregateDispositionTrials } from './trial-analytics-disposition.mjs';
+import { captureTrialDispositionSource, aggregateDispositionTrials, buildTrialIntakeIndex, normaliseTrialRoute, trialDate, trialReceiptFromNote } from './trial-analytics-disposition.mjs';
 import { fetchWithdrawalHistory } from './withdrawal-history.mjs';
 import { fetchAdmissionHistory } from './admission-history.mjs';
 import { fetchAcquisitionHistory, unavailableAcquisition } from './acquisition-history.mjs';
@@ -210,12 +210,40 @@ function dateHeaderRows(values) {
   return (values || []).flatMap((row, index) => ['体験予約日', '体験日'].includes(normalise(row?.[0])) ? [index + 1] : []);
 }
 
-async function fetchTeamTrialSheets(team, spreadsheetId, token, requestJson) {
+// Only inspect the status cells of same-day, route-matched receipt blanks.
+// Do not retain free text. Re-read these flags along with the date/receipt grid.
+async function readReschedules(sheets, schemas, today, spreadsheetId, token, requestJson) {
+  if (!today.size) return;
+  const url = new URL(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values:batchGet`);
+  url.searchParams.set('valueRenderOption', 'UNFORMATTED_VALUE');
+  const targets = [];
+  for (const [index, sheet] of sheets.entries()) {
+    if (!schemas[index].hasRescheduleColumns) continue;
+    for (let i = sheet.headerRow; i < sheet.dateColumn.length; i++) {
+      if (sheet.dateColumn[i] !== '') continue;
+      const row = today.get(trialReceiptFromNote(sheet.noteColumn[i]));
+      if (!row || row[4] !== sheet.owner || normaliseTrialRoute(row[6]) !== spreadsheetId ||
+          normaliseTrialRoute(row[7]) !== normaliseTrialRoute(sheet.title)) continue;
+      const n = i + 1;
+      url.searchParams.append('ranges', `'${sheet.title.replaceAll("'", "''")}'!E${n}:G${n}`);
+      targets.push({ sheet, n });
+    }
+  }
+  if (!targets.length) return;
+  const { valueRanges } = await requestJson(url, token);
+  if (!Array.isArray(valueRanges) || valueRanges.length !== targets.length) throw new Error('GOOGLE_SHEETS_INCOMPLETE');
+  targets.forEach(({ sheet, n }, index) => {
+    const [attended, joined, remark] = valueRanges[index]?.values?.[0] || [];
+    if (attended === false && joined === false && remark === '日程変更') (sheet.rescheduledRows ??= []).push(n);
+  });
+}
+
+async function fetchTeamTrialSheets(team, spreadsheetId, token, requestJson, today) {
   const metadataUrl = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}?fields=sheets(properties(title,gridProperties(rowCount)))`;
   const metadata = await requestJson(metadataUrl, token);
   const sheets = metadata.sheets || [];
   if (!sheets.length || sheets.some(sheet => !sheet.properties?.title || !Number.isSafeInteger(sheet.properties?.gridProperties?.rowCount) || sheet.properties.gridProperties.rowCount < 1 || sheet.properties.gridProperties.rowCount > 50_000)) throw new Error('SOURCE_SCHEMA_INVALID');
-  // Discover headers with date-only reads. Later read only A values/notes, never names.
+  // Discover headers with date-only reads. Never request name columns.
   const headerRanges = sheets.map((sheet) => quotedRange(sheet.properties?.title, 'A', Math.max(1, Number(sheet.properties?.gridProperties?.rowCount) || 1)));
   const headerUrl = new URL(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values:batchGet`);
   headerUrl.searchParams.set('majorDimension', 'ROWS');
@@ -232,6 +260,7 @@ async function fetchTeamTrialSheets(team, spreadsheetId, token, requestJson) {
   if (candidateHeaders.length !== candidateRanges.length) throw new Error('GOOGLE_SHEETS_INCOMPLETE');
   const verifiedCandidates = candidates.map((candidate, index) => ({
     ...discoverDailyTrialSchema([['体験予約日']], [candidateHeaders[index]?.values?.[0] || []]),
+    hasRescheduleColumns: ['出席確認', '入会', '備考'].every((label, i) => candidateHeaders[index]?.values?.[0]?.[i] === label),
     ...candidate,
   }));
   const seenSheets = new Set();
@@ -253,7 +282,7 @@ async function fetchTeamTrialSheets(team, spreadsheetId, token, requestJson) {
   const capture = async () => {
     const response = await requestJson(url, token);
     if (!Array.isArray(response.sheets) || response.sheets.length !== schemas.length) throw new Error('GOOGLE_SHEETS_INCOMPLETE');
-    return schemas.map(schema => {
+    const captured = schemas.map(schema => {
       const title = schema.sheet.properties.title;
       const matches = response.sheets.filter(sheet => sheet.properties?.title === title);
       if (matches.length !== 1 || !Array.isArray(matches[0].data) || matches[0].data.length !== 1) throw new Error('GOOGLE_SHEETS_INCOMPLETE');
@@ -270,6 +299,8 @@ async function fetchTeamTrialSheets(team, spreadsheetId, token, requestJson) {
       return { owner: team, spreadsheetId, title, headerRow: schema.headerRow,
         dateColumn, noteColumn: rows.map(row => row.values?.[0]?.note || '') };
     });
+    await readReschedules(captured, schemas, today, spreadsheetId, token, requestJson);
+    return captured;
   };
   const sheetsData = await capture();
   return { sheets: sheetsData, readback: async () => {
@@ -299,7 +330,13 @@ export async function fetchPrivateTrialAggregate({ spreadsheetId, serviceAccount
   }
   let result;
   try {
-    const settled = await Promise.allSettled(teamIds.map(team => fetchTeamTrialSheets(team, ids[team], token, retriableRequestJson)));
+    const today = new Map();
+    if (disposition.quality.status === 'READY') {
+      for (const [receipt, { row, form, disposition: marker, preparing }] of buildTrialIntakeIndex(disposition.intakeRows, teamIds)) {
+        if (form && !marker && !preparing && row[23] === '反映済' && trialDate(row[14]) === targetDate) today.set(receipt, row);
+      }
+    }
+    const settled = await Promise.allSettled(teamIds.map(team => fetchTeamTrialSheets(team, ids[team], token, retriableRequestJson, today)));
     const failures = settled.flatMap((entry, index) => entry.status === 'rejected' ? [`${teamIds[index]}_${safeTrialFailureCode(entry.reason)}`] : []);
     if (failures.length) throw new Error(`TRIAL_SOURCE_UNAVAILABLE_${failures.join('_')}`);
     const sources = settled.map(entry => entry.value);

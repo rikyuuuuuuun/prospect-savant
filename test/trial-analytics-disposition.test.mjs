@@ -196,6 +196,48 @@ function requestFixture({ intakeRows = [], experienceRows = [], changeReadback =
   };
 }
 
+test('only an explicit same-day reschedule of a unique, reconciled blank can be held', async () => {
+  const intakeRows = [intakeRow('FORM-active'), ...[1,2,3].map(n => intakeRow('FORM-moved-' + n))];
+  const moved = [false, false, '日程変更'];
+  const fetch = async ({ flags = moved, header = '備考', duplicate = false, changed = false } = {}) => {
+    const fixture = requestFixture({ intakeRows, experienceRows: intakeRows.map(experienceRow) });
+    let flagReads = 0;
+    const result = await fetchPrivateTrialAggregate({
+      spreadsheetId: 'savant', serviceAccountJson: '{"client_email":"service@example.invalid","private_key":"unused","token_uri":"https://token.invalid"}',
+      trialSheetIdsJson: '{"A":"a","B":"b","C":"c","D":"d"}', targetDate: TARGET, getToken: async () => 'unused',
+      requestJson: async raw => {
+        const url = new URL(raw);
+        const ranges = url.searchParams.getAll('ranges');
+        if (url.pathname.endsWith('/spreadsheets/a') && url.searchParams.get('includeGridData') === 'true') {
+          const rows = duplicate ? [...intakeRows, intakeRows[1]] : intakeRows;
+          return gridTrialResponse(['体験予約日', serial(TARGET), ...rows.slice(1).map(() => '')], ['', ...rows.map(row => 'LINE受付ID=' + row[0])]);
+        }
+        if (url.pathname.endsWith('/spreadsheets/a/values:batchGet')) {
+          if (ranges[0].endsWith('!E1:H1')) return { valueRanges: [{ values: [['出席確認', '入会', header]] }] };
+          if (ranges[0].includes('!E')) {
+            flagReads++;
+            assert.equal(url.searchParams.get('valueRenderOption'), 'UNFORMATTED_VALUE');
+            assert.deepEqual(ranges, (duplicate ? [3,4,5,6] : [3,4,5]).map(n => "'予約'!E" + n + ":G" + n));
+            return { valueRanges: ranges.map((_, i) => ({ values: [i ? moved : changed && flagReads > 1 ? [false,false,''] : flags] })) };
+          }
+        }
+        return fixture(raw);
+      },
+    });
+    assert.equal(flagReads, 2);
+    return result;
+  };
+  const result = await fetch();
+  assert.equal(result.aggregates.A.today, 1);
+  assert.equal(result.dailyReceipt.pendingRows, 3);
+  assert.doesNotMatch(JSON.stringify(result), /日程変更|FORM-|予約/);
+  for (const flags of [[false,false,''], [false,false,'日程変更希望'], [true,false,'日程変更'], [false,true,'日程変更']])
+    await assert.rejects(fetch({ flags }), /SOURCE_DATE_MISMATCH/);
+  await assert.rejects(fetch({ header: 'その他' }), /SOURCE_DATE_MISMATCH/);
+  await assert.rejects(fetch({ duplicate: true }), /SOURCE_DATE_MISMATCH/);
+  await assert.rejects(fetch({ changed: true }), /SOURCE_CHANGED_DURING_READ/);
+});
+
 test('private central reads are column-bounded and detect content/route or canonical-link changes', async () => {
   const row = intakeRow();
   for (const change of [{ changeReadback: true }, { changeLink: true }]) {

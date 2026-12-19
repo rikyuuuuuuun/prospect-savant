@@ -287,6 +287,35 @@ test('dry-run transforms only a complete reconciled anonymous source snapshot', 
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
+test('annual conversion reconciles the sheet subtraction and publishes the same signed half-ties in evidence', async (t) => {
+  const [data, events, curve, schoolAge, trial] = await Promise.all(['data.js', 'event-data.js', 'retention-data.js', 'school-age-data.js', 'trial-data.js'].map(readPublic));
+  const dir = await mkdtemp(join(tmpdir(), 'savant-conversion-tie-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  await Promise.all(PUBLIC_FILES.map(file => copyFile(join(root, file), join(dir, file))));
+  for (const [id, trials, admissions, previousTrials, previousAdmissions] of [['A',150,132,80,67], ['B',80,67,150,132]]) {
+    trial.annual.teams[id] = { trials, admissions };
+    data.admissionConversion.teams[id] = { trials, admissions, previousTrials, previousAdmissions };
+    data.teams.find(team => team.id === id).benchmark.admissionRate = admissions / trials * 100;
+  }
+  const counts = Object.values(trial.annual.teams);
+  data.headline.admissionRate = counts.reduce((n, c) => n + c.admissions, 0) / counts.reduce((n, c) => n + c.trials, 0) * 100;
+  const ranges = explanationSourceRows(data, events, curve, schoolAge, trial);
+  const sourcePath = join(dir, 'source.json');
+  const snapshot = { ranges, trialAggregate: { quality: syntheticTrialQuality(), targetDate: data.asOf,
+    fiscalYear: trial.annual.fiscalYear, aggregates: Object.fromEntries(data.teams.map(({id}) => [id, { today: 0 }])) } };
+  await writeFile(sourcePath, JSON.stringify(snapshot));
+  await publishPrivateSavantWithExplanations({ rootDir: dir, sourcePath });
+  const published = parsePublicSource(await readFile(join(dir, 'data.js'), 'utf8'), 'data.js');
+  for (const [id, delta] of [['A', 4.3], ['B', -4.3]]) {
+    const team = published.teams.find(team => team.id === id);
+    assert.equal(team.benchmark.admissionYoYDelta, delta);
+    assert.equal(team.metricEvidence.admission.yoyDelta, delta);
+  }
+  ranges[RANGES.admission][4][5] = 0.04249999;
+  await writeFile(sourcePath, JSON.stringify(snapshot));
+  await assert.rejects(publishPrivateSavantWithExplanations({ rootDir: dir, sourcePath }), /RATE_MISMATCH_A_5/);
+});
+
 test('uses the central annual source even when a direct daily aggregate carries unrelated annual fields', async () => {
   const [data, events, retentionCurve, schoolAge, trial] = await Promise.all(['data.js', 'event-data.js', 'retention-data.js', 'school-age-data.js', 'trial-data.js'].map(readPublic));
   const dir = await mkdtemp(join(tmpdir(), 'prospect-savant-test-'));

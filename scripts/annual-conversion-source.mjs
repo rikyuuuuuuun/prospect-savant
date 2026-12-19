@@ -7,7 +7,14 @@ const FIELDS = ['trials', 'admissions', 'previousTrials', 'previousAdmissions'];
 const HEADER = ['チーム', '年度', '年度実体験', '体験→入会', '前年同期間実体験', '前年同期間体験→入会', '集計基準日', '集計定義'];
 const check = (ok, code) => { if (!ok) throw new Error(`ANNUAL_CONVERSION_${code}`); };
 const exact = (value, keys) => value && Object.keys(value).sort().join() === [...keys].sort().join();
-const round = value => Math.round(value * 10) / 10;
+// Sheets subtracts fractions before scaling, while the count check subtracts
+// percentages. Allow a few floating-point units at 100% (1000 tenths) so
+// either order rounds an exact half away from zero, including negative YoY.
+export function roundAnnualPercent(value) {
+  if (value === null) return null;
+  const tenths = Math.round(Math.abs(value) * 10 + 4 * Number.EPSILON * 1000);
+  return tenths === 0 ? 0 : Math.sign(value) * tenths / 10;
+}
 export const conversionRate = (admissions, trials) => trials > 0 ? admissions / trials * 100 : null;
 
 export function validateConversionCounts(value, label) {
@@ -57,7 +64,7 @@ export function assertAnnualConversionSource(snapshot, asOf) {
     const previous = conversionRate(value.previousAdmissions, value.previousTrials);
     check(current !== null && previous !== null, `RATE_UNAVAILABLE_${id}`);
     for (const [column, expected] of [[3, current], [4, previous], [5, current - previous]]) {
-      check(typeof annual[0][column] === 'number' && round(annual[0][column] * 100) === round(expected), `RATE_MISMATCH_${id}_${column}`);
+      check(Number.isFinite(annual[0][column]) && roundAnnualPercent(annual[0][column] * 100) === roundAnnualPercent(expected), `RATE_MISMATCH_${id}_${column}`);
     }
   }
   return conversion;
@@ -76,8 +83,8 @@ export function validateAnnualConversion(data, annual) {
     const current = conversionRate(value.admissions, value.trials), previous = conversionRate(value.previousAdmissions, value.previousTrials);
     check(current !== null && previous !== null, `RATE_UNAVAILABLE_${id}`);
     const team = data.teams.find(item => item.id === id);
-    check(team?.benchmark?.admissionRate === round(current), `PUBLIC_RATE_MISMATCH_${id}`);
-    check(team.benchmark.admissionPreviousRate === round(previous) && team.benchmark.admissionYoYDelta === round(current - previous), `PUBLIC_PREVIOUS_MISMATCH_${id}`);
+    check(team?.benchmark?.admissionRate === roundAnnualPercent(current), `PUBLIC_RATE_MISMATCH_${id}`);
+    check(team.benchmark.admissionPreviousRate === roundAnnualPercent(previous) && team.benchmark.admissionYoYDelta === roundAnnualPercent(current - previous), `PUBLIC_PREVIOUS_MISMATCH_${id}`);
     if (annual) {
       check(annual.status === 'ok' && annual.fiscalYear === conversion.fiscalYear, 'PUBLIC_TRIAL_PERIOD_MISMATCH');
       check(annual.teams?.[id]?.trials === value.trials && annual.teams?.[id]?.admissions === value.admissions, `PUBLIC_TRIAL_COUNT_MISMATCH_${id}`);
@@ -87,8 +94,8 @@ export function validateAnnualConversion(data, annual) {
     previousAdmissions += value.previousAdmissions;
     previousTrials += value.previousTrials;
   }
-  check(data.headline.admissionRate === round(admissions / trials * 100), 'PUBLIC_HEADLINE_MISMATCH');
-  check(data.headline.admissionPreviousRate === round(previousAdmissions / previousTrials * 100)
-    && data.headline.admissionYoYDelta === round(admissions / trials * 100 - previousAdmissions / previousTrials * 100), 'PUBLIC_PREVIOUS_HEADLINE_MISMATCH');
+  check(data.headline.admissionRate === roundAnnualPercent(admissions / trials * 100), 'PUBLIC_HEADLINE_MISMATCH');
+  check(data.headline.admissionPreviousRate === roundAnnualPercent(previousAdmissions / previousTrials * 100)
+    && data.headline.admissionYoYDelta === roundAnnualPercent(admissions / trials * 100 - previousAdmissions / previousTrials * 100), 'PUBLIC_PREVIOUS_HEADLINE_MISMATCH');
   return conversion;
 }

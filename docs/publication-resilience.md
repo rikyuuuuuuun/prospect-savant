@@ -30,7 +30,9 @@ Operational follow-up remains required for reflected future receipts whose physi
 
 ## Saved portal refresh after recovery
 
-日程変更時に会場表の予約日が空欄で受付注記だけ残ることがある。14と09の照合がREADY、受付が反映済み、会場一致、注記が1行のみ、受付日付が集計対象日より後の場合だけ当日人数から外して保留する。ログの TRIAL_UNDATED_ROWS_PENDING は既存の未定分を含む。元の予約日までに変更先を確認する。当日も空欄、重複、不正値、別日入力なら通常の不一致検査を維持する。予約行の書き戻しや0埋めをしない。
+日程変更時に会場表の予約日が空欄で受付注記だけ残ることがある。14と09の照合がREADY、受付が反映済み、会場一致、注記が1行のみ、受付日付が集計対象日より後の場合だけ当日人数から外して保留する。ログの TRIAL_UNDATED_ROWS_PENDING は既存の未定分を含む。元の予約日までに変更先を確認する。重複、不正値、別日入力は通常の不一致検査を維持する。予約行の書き戻しや0埋めをしない。
+
+元の予約日当日も空欄の場合は、上記の正本照合に加え、同一チーム・会場の対象行で「出席確認」「入会」がともに未チェック（偽）、備考が「日程変更」と完全一致する場合だけ、その行を当日の人数に含めず保留する。対象行のE〜G列のみ追加で読み、再取得時にも判定結果が一致することを確認する。単なる空欄や「日程変更希望」は未確定として当日人数の公開を止める。変更後の日付は推定しない。
 
 The shared-login portal stores a separate Savant HTML bundle. Verifying Pages alone does not verify that saved view. On 2026-10-08 a recovery publisher completed successfully while the last portal refresh had run earlier after display deployment, leaving the saved view on the previous day.
 
