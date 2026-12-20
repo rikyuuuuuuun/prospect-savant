@@ -5317,6 +5317,26 @@
           compare.innerHTML = block('参加率の比較', `開催済みの対象イベント${list.length}件。イベント力＝平均参加率${events.scoreWeights?.participation ?? 70}％＋継続参加率${events.scoreWeights?.repeat ?? 30}％`, `<div class="cx-grid2 event-comparison"><div><p class="cx-sub">平均参加率</p>${hbars(ids.map(id => ({ id, value: scores[id]?.averageRate, display: finite(scores[id]?.averageRate) ? `${num(scores[id].averageRate, 1)}%` : '—', sub: finite(scores[id]?.score) ? `イベント力 ${num(scores[id].score)}点` : '' })), rateMax)}${axis}</div><div><p class="cx-sub">継続参加率（2回以上参加した人の割合）</p>${hbars(ids.map(id => ({ id, value: scores[id]?.repeatRate, display: finite(scores[id]?.repeatRate) ? `${num(scores[id].repeatRate, 1)}%` : '—' })), rateMax)}${axis}</div></div>`)
             + block('開催回ごとの参加率', '各チームの参加率（開催日時点の会員数が分母）。破線は全体', `${chart}${legend([...ids, 'ALL'])}${details('数値を表で見る', `${table}<p class="cx-note">上段：参加率　下段：参加人数。色は同じ開催回の全体参加率との差。Dチームは${(start => `${start.slice(0, 4)}年${Number(start.slice(5, 7))}月`)(String(data.quality?.dEvaluationStart || '2025-04-01'))}の発足前のイベントを評価対象外としています。大会参加者限定の練習は含みません。</p>`)}`);
           addToggle(section, compare, ['チームを比較', '開催回ごとに見る']);
+          // Entry snapshot only. Superseded by the attendance import.
+          const festivalDate = '2027-01-31';
+          if (data.asOf >= '2026-12-20' && data.asOf <= festivalDate && !list.some(e => e.startDate === festivalDate && /グランドフェス/.test(e.name))) {
+            const entries = [
+              ['A', 71, 338], ['B', 61, 315], ['C', 58, 222], ['D', 29, 211], ['E', 3, 19]
+            ];
+            const total = entries.reduce((sum, [, count]) => sum + count, 0);
+            const members = entries.reduce((sum, [, , count]) => sum + count, 0);
+            const registration = scope(document.createElement('div'));
+            registration.className = 'cx-compare cx-scope';
+            registration.id = 'grand-fes-entries';
+            const rows = entries.map(([id, count, size]) => ({
+              id, value: 100 * count / size, display: num(100 * count / size, 1) + '%',
+              sub: count + '人 / ' + size + '人'
+            })).sort((a,b) => b.value - a.value);
+            registration.innerHTML = block('第3回グランドフェス', '2027年1月31日開催 ｜ 12月20日 17:40 集計',
+              '<p class="cx-sub">チーム別申込率（申込人数 / 会員数）</p>' + hbars(rows, Math.max(30, Math.ceil(rows[0].value / 10) * 10)),
+              '<strong>申込 ' + total + '人 ／ 定員 400人　全体申込率 ' + num(total * 100 / members, 1) + '%</strong>');
+            addAbove(section, registration);
+          }
         })();
 
         /* ---------- 指標・データ：総合点の内訳 ---------- */
