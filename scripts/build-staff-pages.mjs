@@ -11,6 +11,34 @@ export const STAFF_SAVANT_URL = 'https://prospect-portal.rikuhirata713.chatgpt.s
 const scripts = ['data.js', 'event-data.js', 'retention-data.js', 'school-age-data.js', 'trial-data.js'];
 const publicFiles = [...scripts, 'snapshot-manifest.json', 'trial-manifest.json', 'robots.txt', '.nojekyll'];
 
+// Only the staff projection gains a round. The canonical six-event source is
+// reconciled separately against the member ledger on the next daily capture.
+function projectFestival(data, events) {
+  const actual = events.grandFesAttendance;
+  const fes = actual || (data.asOf <= '2027-01-31' && events.grandFesEntries);
+  if (!fes || events.events.some(e=>e.startDate==='2027-01-31' && /グランドフェス|GRAND\s*FES/i.test(e.name))) return;
+  const teams = {};
+  let n=0,m=0;
+  for (const [id,participants,members] of fes.entries) {
+    n+=participants; m+=members;
+    teams[id]={participants,members,rate:100*participants/members};
+  }
+  const item={id:'gf-2027',name:'第3回グランドフェス',shortName:'グランドフェス',
+    startDate:'2027-01-31',endDate:'2027-01-31',teams,total:{participants:n,members:m,rate:100*n/m},
+    basis:actual?'実参加人数':'申込人数',cutoff:fes.asOf,registration:!actual};
+  events.events.push(item);
+  events.events.sort((a,b)=>b.startDate.localeCompare(a.startDate));
+  events.latestEventId=events.events[0].id;
+  data.headline.latestEventParticipants=events.events[0].total.participants;
+  data.quality.eventCount=events.events.length;
+  data.quality.eventRecordCount++;
+  data.quality.note='評価対象は第3回グランドフェスを含む'+events.events.length+'件。大会参加者限定練習は除外。';
+  const description='平均参加率70％と継続参加率30％で評価します。グランドフェスは大会当日まで申込人数、翌日からキャンセルを除いた実参加人数を使います。継続参加率は対象イベントに参加した人のうち2回以上参加した人の割合です。継続率の対象が不足するチームは参加率のみで評価します。';
+  events.note=description;
+  const method=data.methodology.find(x=>x.title.startsWith('イベント力'));
+  if (method) method.body=description;
+}
+
 export async function buildSavantBundle(root) {
   const [snapshot, trial] = await Promise.all([validateSnapshot(root), validatePublishedTrialData(root)]);
   if (!snapshot.ok || !trial.ok) throw Error('Snapshot validation failed before staff bundle generation');
@@ -18,6 +46,7 @@ export async function buildSavantBundle(root) {
   const readData = async file => parseFrozenJson(await readFile(join(root, file), 'utf8'), file);
   const [data, events, curve, schoolAge, trialData] = await Promise.all(['data.js', 'event-data.js', 'retention-data.js', 'school-age-data.js', 'trial-data.js'].map(readData));
   const projected = projectContinuousScores(data, events, curve.minimumSample || 20, { curve, schoolAge, trial: trialData });
+  projectFestival(projected.data,projected.events);
   if (data.eTeam) projected.data.eTeam.combinedConversion = combinedConversion(data);
   const projections = { 'data.js': ['PROSPECT_SAVANT_DATA', projected.data], 'event-data.js': ['PROSPECT_EVENT_HISTORY', projected.events] };
   if (data.eTeam?.metrics) Object.assign(projections, {

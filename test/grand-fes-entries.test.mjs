@@ -51,3 +51,28 @@ test('checked actuals replace entries, freeze the day denominator and survive re
  h.events.push({startDate:'2027-01-31',name:'第3回グランドフェス'});
  updateGrandFes(h,r,'2027-02-02');assert.equal(h.grandFesAttendance,undefined);
 });
+
+test('A72:I78 counts are checked, dated and retained across the attendance switch',()=>{
+ const r=fixture(),h={asOf:'2027-01-30',events:[]};
+ r[71]=['GF2027リピート'];
+ for(const [i,id] of Array.from('ABCDE').entries()) {
+   r[72+i]=i===4?['Eチーム',0,0,0,'',0,0,'',0]:[id+'チーム',10,9,4,4/9,25,8,8/25,0,'private'];
+ }
+ r[77]=['全体',40,36,16,16/36,100,32,0.32,0];
+ assert.ok(updateGrandFes(h,r,'2027-01-31'));
+ assert.equal(h.grandFesEntries.repeat.A.unique,9);
+ assert.equal(h.grandFesEntries.repeat.all.returning,16);
+ assert.ok(!JSON.stringify(h).includes('private'));
+ const saved=structuredClone(h);
+ for (const [i,col] of [[72,8],[73,3],[74,6],[77,1]]) {
+   const bad=structuredClone(r);bad[i][col]++;
+   assert.equal(updateGrandFes(h,bad,'2027-01-31'),false);
+   assert.deepEqual(h,saved);
+ }
+ h.asOf='2027-01-31';
+ const actual=[['GF2027実参加'],...Array.from('ABCDE',(id,i)=>[id+'チーム',i===4?0:10]),['全体',40,null,0,'確定'],['チーム計',40,null,null,'確認済']];
+ actual.forEach((a,i)=>r[i+34]=[...Array(11),...a]);
+ assert.ok(updateGrandFes(h,r,'2027-02-01'));
+ assert.ok(!h.grandFesEntries);
+ assert.deepEqual(h.grandFesAttendance.repeat,h.previousFestival.repeat);
+});

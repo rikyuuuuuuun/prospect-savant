@@ -97,7 +97,7 @@ function scoreTeams(teams, weights, minimumSample) {
   }
 }
 
-// Add one observation to the mean, keeping the held-event ledger and repeat
+// Add one observation to the mean, keeping the held-event ledger and its original repeat
 // cohort intact. The previous publication uses its own Grand Fes observation.
 function scoreFestival(teams, history, festival, current) {
   if (!festival || !teams?.some(t => t.id === 'E') ||
@@ -108,6 +108,12 @@ function scoreFestival(teams, history, festival, current) {
       !Number.isInteger(row[2]) || row[2]<=0 || row[1]>row[2])) throw Error('FES_TEAM_TOTALS_INVALID');
   const rates = new Map(rows.map(([id,n,m]) => [id,100*n/m]));
   const maximum = Math.max(history.historicalMaxRate,...rates.values());
+  const repeats = festival.repeat;
+  const repeatMax = repeats ? Math.max(0,...[...rates.keys()].map(id=>{
+    const r=repeats[id];
+    return r.total>=20 && history.events.some(e=>Number.isFinite(e.teams[id]?.rate)) ? 100*r.repeated/r.total : 0;
+  })) : history.repeatMaxRate;
+  if (current && repeatMax) history.repeatMaxRate=Number(repeatMax.toFixed(1));
   for (const team of teams) {
     const id = team.id, ev = team.metricEvidence?.event;
     if (!ev || !rates.has(id)) continue;
@@ -117,6 +123,13 @@ function scoreFestival(teams, history, festival, current) {
     const average = (prior.reduce((sum,t) => sum + 100*t.participants/t.members,0) + rates.get(id))/(prior.length+1);
     const fields = {averageRate:Number(average.toFixed(1)), participationScore:Math.min(100,100*average/maximum),
       eventCount:prior.length+1};
+    if (repeats) {
+      const {total,repeated} = repeats[id];
+      const r = total>=20 && prior.length>0 ? 100*repeated/total : null;
+      Object.assign(fields,{participants:total,repeated,repeatRate:r===null?null:Number(r.toFixed(1)),
+        repeatScore:r===null || !repeatMax ? null : Math.min(100,r/repeatMax*100)});
+      if (team.benchmark) team.benchmark.repeatRate = fields.repeatRate;
+    }
     Object.assign(ev,fields);
     if (team.benchmark) team.benchmark.eventRate = fields.averageRate;
     if (team.metrics.event == null) team.metrics.event = 0; // first eligible event, no repeat score yet

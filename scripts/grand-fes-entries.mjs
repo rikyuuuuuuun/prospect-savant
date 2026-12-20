@@ -20,11 +20,11 @@ function readAttendance(history,range,asOf) {
   return true;
 }
 
-export function updateGrandFes(history, range, asOf) {
+function refreshEntries(history, range, asOf) {
   const prior = history.grandFesAttendance || history.grandFesEntries;
   if (history.asOf && history.asOf < asOf) {
     delete history.previousFestival;
-    if (prior) history.previousFestival = {publication:history.asOf,entries:prior.entries};
+    if (prior) history.previousFestival = {publication:history.asOf,entries:prior.entries,...(prior.repeat?{repeat:prior.repeat}:{})};
   }
   if (asOf < '2026-12-20' ||
       history.events.some(e => e.startDate === date && /グランドフェス|GRAND\s*FES/i.test(e.name))) {
@@ -66,4 +66,41 @@ export function updateGrandFes(history, range, asOf) {
   history.grandFesEntries = {asOf,entries};
   if (asOf===date) history.grandFesMembers=entries.map(row=>row[2]);
   return true;
+}
+
+// The private sheet resolves people. Only validated integer counts leave it.
+function repeatCounts(range, entries) {
+  if (range[71]?.[0] !== 'GF2027リピート') return null;
+  const repeat = {};
+  const matches = (n,d,v) => d ? Number.isFinite(v) && Math.abs(v-n/d)<1e-7 : !v;
+  for (const [i,id] of [...teams,'全体'].entries()) {
+    const [label,count,unique,returning,share,total,repeated,rate,missing] = range[72+i] || [];
+    const expected = i<5 ? entries[i][1] : entries.reduce((n,r)=>n+r[1],0);
+    if (label!==(i===5?id:id+'チーム') || count!==expected || missing!==0 ||
+        ![unique,returning,total,repeated].every(n=>Number.isSafeInteger(n)&&n>=0) ||
+        unique>count || (count>0 && !unique) || returning>unique ||
+        total<unique || repeated>total || repeated<returning ||
+        !matches(returning,unique,share) || !matches(repeated,total,rate)) return null;
+    repeat[i===5?'all':id]={unique,returning,total,repeated};
+  }
+  return repeat;
+}
+
+export function updateGrandFes(history,range,asOf) {
+  const candidate = structuredClone(history);
+  const valid = refreshEntries(candidate,range,asOf);
+  const current = candidate.grandFesAttendance || candidate.grandFesEntries;
+  if (valid && current) {
+    const repeat = repeatCounts(range,current.entries);
+    if (repeat) current.repeat = repeat;
+    else if (range[71]?.[0] || current.repeat || history.grandFesEntries?.repeat || history.grandFesAttendance?.repeat) {
+      console.warn('GRAND_FES_REPEAT_RECONCILIATION_FAILED');
+      if (asOf > date) delete history.grandFesEntries;
+      return false;
+    }
+  }
+  for (const k of ['grandFesEntries','grandFesAttendance','grandFesMembers','previousFestival']) {
+    if (candidate[k]) history[k]=candidate[k]; else delete history[k];
+  }
+  return valid;
 }

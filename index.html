@@ -2388,7 +2388,7 @@
       <section class="section" id="event-section" aria-labelledby="event-title">
         <div class="section-heading">
           <div><p class="eyebrow" style="color:var(--blue-deep)">EVENT LIVE BOARD</p><h2 id="event-title">イベント・ライブボード</h2></div>
-          <p>開催済みイベント（複数日開催は合算）の参加率をA〜Eで比較。イベント力は参加率70％を主軸、リピート30％を補助として算出します。</p>
+          <p>評価対象イベント（複数日開催は合算）の参加率をA〜Eで比較。イベント力は参加率70％を主軸、リピート30％を補助として算出します。</p>
         </div>
         <div class="event-board">
           <div class="event-upcoming-list" id="event-upcoming-list" aria-label="開催予定のイベント" hidden></div>
@@ -2989,8 +2989,8 @@
           const [year, month] = isoParts(event.startDate);
           return `${String(year).slice(2)}/${month}`;
         };
-        const formatRateDelta = (value) => `${value > 0 ? "+" : ""}${Number(value).toFixed(1)}pt`;
-        const deltaTone = (value) => value > 0 ? "up" : value < 0 ? "down" : "";
+        const formatRateDelta = (value) => Math.abs(value) < 0.05 ? "±0.0pt" : `${value > 0 ? "+" : ""}${Number(value).toFixed(1)}pt`;
+        const deltaTone = (value) => Math.abs(value) < 0.05 ? "" : value > 0 ? "up" : value < 0 ? "down" : "";
 
         const getSelectedEventIndex = () => eventHistory.events.findIndex((event) => event.id === eventState.selectedEventId);
         const getSelectedEvent = () => eventHistory.events[getSelectedEventIndex()] || eventHistory.events[0];
@@ -3054,13 +3054,13 @@
           const overallWidth = Math.max(0, Math.min(100, selected.total.rate / maxRate * 100));
 
           document.getElementById("event-summary").innerHTML = `
-            <div class="event-summary-date-row"><div class="event-summary-date">${escapeHtml(eventDateLabel(selected))}</div><span class="event-complete-badge">開催済・正式集計</span></div>
+            <div class="event-summary-date-row"><div class="event-summary-date">${escapeHtml(eventDateLabel(selected))}</div><span class="event-complete-badge">${selected.registration ? '申込集計' : '開催済・正式集計'}</span></div>
             <h3 class="event-summary-name">${escapeHtml(selected.name)}</h3>
-            <div class="event-total-label">全体実参加</div>
+            <div class="event-total-label">${selected.registration ? '全体申込' : '全体実参加'}</div>
             <div class="event-total-value">${formatNumber.format(selected.total.participants)}<span>名</span></div>
             <div class="event-overall-row">
               <div class="event-overall-rate"><strong>${selected.total.rate.toFixed(1)}%</strong><span>全体参加率</span></div>
-              <div class="event-overall-meta">開催時点 ${formatNumber.format(selected.total.members)}名
+              <div class="event-overall-meta">${selected.registration ? '集計時点' : '開催時点'} ${formatNumber.format(selected.total.members)}名
                 ${overallDelta === null ? "" : `<span class="event-overall-delta ${deltaTone(overallDelta)}">前回比 ${formatRateDelta(overallDelta)}</span>`}
                 ${selected.total.unassignedParticipants ? `<span class="event-overall-delta">A〜E未帰属 ${selected.total.unassignedParticipants}名</span>` : ""}
               </div>
@@ -3095,7 +3095,7 @@
               <span class="event-team-rank">—</span>
               <span class="event-team-name"><span class="event-team-dot" style="--event-team-color:${retentionColors[teamId]}"></span>${teamId} TEAM</span>
               <span class="event-rate-track"></span>
-              <span class="event-team-number"><strong>対象外</strong><span>2025年4月発足</span></span>
+              <span class="event-team-number"><strong>対象外</strong><span>${teamId === 'D' ? '2025年4月発足' : '評価開始前'}</span></span>
               <span class="event-team-change"><span>未設立</span><small>スコア非算入</small></span>
             </div>`).join("");
           document.getElementById("event-team-list").innerHTML = rankedRows + excludedRows;
@@ -3141,7 +3141,7 @@
 
           svg.replaceChildren();
           svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-          svg.setAttribute("aria-label", "過去イベントのA〜Eチーム別参加率推移");
+          svg.setAttribute("aria-label", "対象イベントのA〜Eチーム別参加率推移");
           const title = createSvgNode("title", { id: "event-svg-title" });
           title.textContent = "イベント参加率の推移";
           const description = createSvgNode("desc", { id: "event-svg-desc" });
@@ -3186,7 +3186,7 @@
           }
 
           const yTitle = createSvgNode("text", { class: "curve-axis-title", x: margin.left, y: 14, "text-anchor": "start" });
-          yTitle.textContent = "実参加率";
+          yTitle.textContent = "参加率";
           const xTitle = createSvgNode("text", { class: "curve-axis-title", x: margin.left + plotWidth / 2, y: height - 8, "text-anchor": "middle" });
           xTitle.textContent = "イベント開催時期";
           svg.append(yTitle, xTitle);
@@ -3258,7 +3258,7 @@
           const validEvent = eventHistory.events.find((event) => event.id === eventId);
           eventState.selectedEventId = validEvent ? validEvent.id : eventHistory.events[0].id;
           document.getElementById("event-note").textContent =
-            "一般会員対象の開催済みイベントを集計。参加率は開催時点の会員数に対する割合です。";
+            "グランドフェスは大会当日まで申込人数、翌日から実参加人数を使います。";
           document.querySelectorAll("#event-timeline [data-event-id]").forEach((button) => {
             button.setAttribute("aria-pressed", String(button.dataset.eventId === eventState.selectedEventId));
           });
@@ -3299,7 +3299,7 @@
             </button>`).join("");
           document.getElementById("event-scale-label").textContent =
             `歴代MAX ${eventHistory.historicalMaxRate.toFixed(1)}% = 比較指数85`;
-          document.getElementById("event-note").textContent = "一般会員対象の開催済みイベントを集計。参加率は開催時点の会員数に対する割合です。";
+          document.getElementById("event-note").textContent = "グランドフェスは大会当日まで申込人数、翌日から実参加人数を使います。";
 
           const filters = [{ id: "ALL", label: "全体" }, ...eventTeamIds().map((teamId) => ({ id: teamId, label: `${teamId} TEAM` }))];
           document.getElementById("event-filters").innerHTML = filters.map((filter) => `
@@ -4303,7 +4303,7 @@
               Number.isFinite(prior) && Number.isFinite(difference) ? formatPointDelta(difference) : ""],
             ["直近イベント", number(attendance), "名",
               !eligible ? "対象外" : Number.isFinite(event?.rate) ? `参加率 ${percent(event.rate)}%` : "実参加",
-              latestEvent && eligible ? `${latestEvent.shortName}・${eventDateLabel(latestEvent)}開催済。実参加 ${number(attendance)}名 ／ 開催時点 ${number(event.members)}名` : ""],
+              latestEvent && eligible ? `${latestEvent.shortName}・${eventDateLabel(latestEvent)}開催。${latestEvent.registration ? '申込' : '実参加'} ${number(attendance)}名 ／ ${latestEvent.registration ? "集計時点" : "開催時点"} ${number(event.members)}名` : ""],
           ];
           kpiGrid.innerHTML = kpis.map(([label, value, unit, caption, detail, badge], index) => `
             <article class="kpi">
@@ -4678,7 +4678,7 @@
           <div class="quality-stat"><strong>${quality.eventCount}</strong><span>集計済みイベント</span></div>
           <div class="quality-stat"><strong>${quality.competitionCount}</strong><span>集計済み大会</span></div>
           <div class="quality-stat"><strong>${formatNumber.format(quality.competitionRows)}</strong><span>大会順位データ</span></div>
-          <p class="quality-note">開催前イベントは集計対象外です。Dチームは発足後の実績を評価します。</p>`;
+          <p class="quality-note">グランドフェスは大会当日まで申込数で集計します。Dチームは発足後の実績を評価します。</p>`;
       })();
     </script>
 
@@ -5314,8 +5314,8 @@
           compare.className = 'cx-compare cx-scope';
           const rateMax = 100;
           const axis = '<div class="event-axis" aria-hidden="true"><span>0</span><span>50</span><span>100%</span></div>';
-          compare.innerHTML = block('参加率の比較', `対象イベント${list.length + (events.grandFesAttendance || events.grandFesEntries ? 1 : 0)}件。イベント力＝平均参加率${events.scoreWeights?.participation ?? 70}％＋継続参加率${events.scoreWeights?.repeat ?? 30}％`, `<div class="cx-grid2 event-comparison"><div><p class="cx-sub">平均参加率</p>${hbars(ids.map(id => ({ id, value: scores[id]?.averageRate, display: finite(scores[id]?.averageRate) ? `${num(scores[id].averageRate, 1)}%` : '—', sub: finite(scores[id]?.score) ? `イベント力 ${num(scores[id].score)}点` : '' })), rateMax)}${axis}</div><div><p class="cx-sub">継続参加率（2回以上参加した人の割合）</p>${hbars(ids.map(id => ({ id, value: scores[id]?.repeatRate, display: finite(scores[id]?.repeatRate) ? `${num(scores[id].repeatRate, 1)}%` : '—' })), rateMax)}${axis}</div></div>`)
-            + block('開催回ごとの参加率', '各チームの参加率（開催日時点の会員数が分母）。破線は全体', `${chart}${legend([...ids, 'ALL'])}${details('数値を表で見る', `${table}<p class="cx-note">上段：参加率　下段：参加人数。色は同じ開催回の全体参加率との差。Dチームは${(start => `${start.slice(0, 4)}年${Number(start.slice(5, 7))}月`)(String(data.quality?.dEvaluationStart || '2025-04-01'))}の発足前のイベントを評価対象外としています。大会参加者限定の練習は含みません。</p>`)}`);
+          compare.innerHTML = block('参加率の比較', `対象イベント${list.length}件。イベント力＝平均参加率${events.scoreWeights?.participation ?? 70}％＋継続参加率${events.scoreWeights?.repeat ?? 30}％`, `<div class="cx-grid2 event-comparison"><div><p class="cx-sub">平均参加率</p>${hbars(ids.map(id => ({ id, value: scores[id]?.averageRate, display: finite(scores[id]?.averageRate) ? `${num(scores[id].averageRate, 1)}%` : '—', sub: finite(scores[id]?.score) ? `イベント力 ${num(scores[id].score)}点` : '' })), rateMax)}${axis}</div><div><p class="cx-sub">継続参加率（2回以上参加した人の割合）</p>${hbars(ids.map(id => ({ id, value: scores[id]?.repeatRate, display: finite(scores[id]?.repeatRate) ? `${num(scores[id].repeatRate, 1)}%` : '—' })), rateMax)}${axis}</div></div>`)
+            + block('開催回ごとの参加率', '各チームの参加率。グランドフェスは大会当日まで申込率。破線は全体', `${chart}${legend([...ids, 'ALL'])}${details('数値を表で見る', `${table}<p class="cx-note">上段：参加率　下段：参加人数。色は同じ開催回の全体参加率との差。Dチームは${(start => `${start.slice(0, 4)}年${Number(start.slice(5, 7))}月`)(String(data.quality?.dEvaluationStart || '2025-04-01'))}の発足前のイベントを評価対象外としています。大会参加者限定の練習は含みません。</p>`)}`);
           addToggle(section, compare, ['チームを比較', '開催回ごとに見る']);
           const actual = events.grandFesAttendance;
           const festival = actual || events.grandFesEntries;
@@ -5334,6 +5334,16 @@
             registration.innerHTML = block('第3回グランドフェス', '2027年1月31日開催 ｜ ' + entryDate + ' 集計',
               (actual ? '<p class="cx-sub">チーム別参加率（実参加人数 / 会員数）</p>' : '<p class="cx-sub">チーム別申込率（申込人数 / 会員数）</p>') + hbars(rows, Math.max(30, Math.ceil(rows[0].value / 10) * 10)),
               '<strong>' + (actual ? '実参加 ' : '申込 ') + total + '人 ／ 定員 400人　全体' + (actual ? '参加率 ' : '申込率 ') + num(total * 100 / members, 1) + '%</strong>');
+            if (festival.repeat) {
+              const all = festival.repeat.all;
+              const bars = ids.map(id=>{
+                const r=festival.repeat[id];
+                const value=r.unique ? 100*r.returning/r.unique : null;
+                return {id,value,display:value===null?'—':num(value,1)+'%',sub:r.returning+'人 / '+r.unique+'人'};
+              });
+              registration.innerHTML += block('今回のリピート率', '過去の対象イベントにも参加した人 / 今回の実人数', hbars(bars,100),
+                '<strong>'+all.returning+'人 / '+all.unique+'人　'+num(100*all.returning/all.unique,1)+'%</strong>');
+            }
             addAbove(section, registration);
           }
         })();
@@ -5615,8 +5625,18 @@
           const n = evaluated(t).length;
           return n ? {value:t.benchmark?.eventRate,detail:`対象 ${n}回`} : null;
         },1);
-        metric('repeat','イベント','継続参加率','%','イベント参加者のうち2回以上参加した人の割合',
-          t => held.some(e => eligible(e,t)) ? t.benchmark?.repeatRate : null, 1);
+        metric('repeat','イベント','継続参加率','%','対象イベントに2回以上参加した人の割合（累積20人・2回以上の開催から評価）',
+          t => {
+            const r = festival?.repeat?.[t.id];
+            return r ? {value:t.benchmark?.repeatRate,detail:r.repeated+' / '+r.total+'人'}
+              : held.some(e => eligible(e,t)) ? t.benchmark?.repeatRate : null;
+          }, 1);
+        if (festival?.repeat && datesMatch(events)) {
+          metric('gfRepeat','イベント','第3回グランドフェスのリピート率','%','今回の実人数のうち、過去の対象イベントにも参加した人の割合',t=>{
+            const r=festival.repeat[t.id];
+            return r ? share(r.returning,r.unique) : null;
+          },1);
+        }
         metric('eventTotal','イベント','イベントの延べ参加人数','人','評価対象回の合計。複数回の参加を含む', t => {
           const counts = evaluated(t).map(e => e.teams[t.id].participants);
           return counts.length && counts.every(validCount)
@@ -5907,7 +5927,7 @@
             if (admitted) out.admissions = `${data.admissions.fiscalYear || ''}年度 累計${n(admitted)}人`;
             const rates = teams.map(team => team.benchmark?.retention12mRate).filter(Number.isFinite);
             if (rates.length) out.retention = `12か月継続率 ${Math.min(...rates).toFixed(1)}〜${Math.max(...rates).toFixed(1)}%`;
-            if (Number.isFinite(data.headline?.latestEventParticipants)) out.events = `直近イベント 実参加${n(data.headline.latestEventParticipants)}名`;
+            if (Number.isFinite(data.headline?.latestEventParticipants)) out.events = `直近イベント ${window.PROSPECT_EVENT_HISTORY?.events?.[0]?.registration ? '申込' : '実参加'}${n(data.headline.latestEventParticipants)}名`;
             const weights = (data.weights || []).length;
             out.research = `${researchItems.length}項目を調べる`;
             if (weights) out.reference = `${weights}指標の配点と集計範囲`;
@@ -6088,7 +6108,7 @@
         const breakdowns = {
           retention: ['定着・進学', ['month3','month6','month12','month24','month36','month48']],
           admission: ['体験・入会', ['trials','converted','conversion','pending','priorRate','actual']],
-          event: ['イベント', ['eventAvg','repeat','eventPeak','aboveTotal','eventTotal']],
+          event: ['イベント', ['eventAvg','repeat','eventPeak','aboveTotal','eventTotal','gfRepeat']],
           growth: ['大会', ['topChildren','top10','top10to20','top20to30','weightedPoints','perChild']],
           family: ['紹介・流入', ['referrals','invited','siblings','referralRate','siblingMix']],
         };
