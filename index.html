@@ -5586,31 +5586,55 @@
 
         const held = datesMatch(events) && Array.isArray(events.events)
           ? events.events.filter(e => e.startDate <= data.asOf && (e.endDate || e.startDate) <= data.asOf) : [];
+        // The score projection keeps the festival outside the attendance ledger.
+        // Use the same snapshot once, locally, without changing repeat history.
+        const fesDate = '2027-01-31';
+        const attendance = events?.grandFesAttendance;
+        const festival = attendance || (data.asOf <= fesDate && events?.grandFesEntries);
+        const entries = festival?.entries;
+        const rounds = held.slice();
+        if (datesMatch(events) && festival?.asOf <= data.asOf &&
+            !held.some(e => e.startDate === fesDate && /グランドフェス|GRAND\s*FES/i.test(e.name || e.shortName)) &&
+            Array.isArray(entries) && entries.length === 5 && entries.every((row,i) =>
+              Array.isArray(row) && row[0] === 'ABCDE'[i] && validCount(row[1]) &&
+              validCount(row[2]) && row[2] > 0 && row[1] <= row[2])) {
+          const teams = {};
+          let n = 0, m = 0;
+          for (const [id,participants,members] of entries) {
+            teams[id] = { participants, members, rate:100 * participants / members };
+            n += participants;
+            m += members;
+          }
+          rounds.unshift({startDate:fesDate, shortName:'第3回グランドフェス', teams,
+            total:{rate:100 * n / m}, basis:attendance ? '実参加人数' : '申込人数', cutoff:festival.asOf});
+        }
         const eligible = (e,t) => e.teams?.[t.id]?.eligible !== false && Number.isFinite(e.teams?.[t.id]?.rate)
           && (t.id !== 'D' || e.startDate >= (data.quality?.dEvaluationStart || '2025-04-01'));
-        const completed = t => held.filter(e => eligible(e,t));
+        const evaluated = t => rounds.filter(e => eligible(e,t));
         metric('eventAvg','イベント','平均参加率','%','チームごとの評価対象イベント',t => {
-          const n = completed(t).length + (events?.grandFesAttendance || events?.grandFesEntries ? 1 : 0);
+          const n = evaluated(t).length;
           return n ? {value:t.benchmark?.eventRate,detail:`対象 ${n}回`} : null;
         },1);
         metric('repeat','イベント','継続参加率','%','イベント参加者のうち2回以上参加した人の割合',
-          t => completed(t).length ? t.benchmark?.repeatRate : null, 1);
-        metric('eventTotal','イベント','イベントの延べ参加人数','人','開催済みの評価対象回の合計。複数回の参加を含む', t => {
-          const counts = completed(t).map(e => e.teams[t.id].participants);
+          t => held.some(e => eligible(e,t)) ? t.benchmark?.repeatRate : null, 1);
+        metric('eventTotal','イベント','イベントの延べ参加人数','人','評価対象回の合計。複数回の参加を含む', t => {
+          const counts = evaluated(t).map(e => e.teams[t.id].participants);
           return counts.length && counts.every(validCount)
             ? {value:counts.reduce((a,b) => a + b,0), detail:`対象 ${counts.length}回`} : null;
         });
-        metric('eventPeak','イベント','参加率が最も高かった回','%','開催済みの評価対象イベント。最高参加率の回を表示',t => {
-          const rows = completed(t).sort((a,b) => b.teams[t.id].rate - a.teams[t.id].rate);
+        metric('eventPeak','イベント','参加率が最も高かった回','%','評価対象のうち、参加率が最高の回を表示',t => {
+          const rows = evaluated(t).sort((a,b) => b.teams[t.id].rate - a.teams[t.id].rate);
           const e = rows[0];
           return e ? {value:e.teams[t.id].rate, detail:e.shortName} : null;
         },1);
         metric('aboveTotal','イベント','全体参加率を上回った回数','回','各開催回の全体参加率と比較。同率を除く', t => {
-          const list = completed(t).filter(e => Number.isFinite(e.total?.rate));
+          const list = evaluated(t).filter(e => Number.isFinite(e.total?.rate));
           return list.length ? {value:list.filter(e => e.teams[t.id].rate > e.total.rate).length, detail:`対象 ${list.length}回`} : null;
         });
-        for (const e of held) {
-          metric('event-' + e.startDate, 'イベント', e.shortName + 'の参加率', '%', `${e.startDate} 開催 · 参加人数 / 開催時会員数`, t => {
+        for (const e of rounds) {
+          const note = e.basis ? `${e.startDate} 開催 · ${e.basis} / 会員数（${e.cutoff} 集計）`
+            : `${e.startDate} 開催 · 参加人数 / 開催時会員数`;
+          metric('event-' + e.startDate, 'イベント', e.shortName + 'の参加率', '%', note, t => {
             const row = e.teams?.[t.id];
             return eligible(e,t) && row.members > 0 ? {value:row.rate, detail:`${row.participants} / ${row.members}人`} : null;
           }, 1);

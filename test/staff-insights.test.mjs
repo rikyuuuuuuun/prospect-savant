@@ -289,3 +289,29 @@ test('the admissions matrix reconciles every month and shares one verified date 
     assert.equal(row.cells.reduce((n,x)=>n+x.total,0), row.all.total);
   }
 });
+
+test('research includes Grand Fes in the same comparisons once, then switches to attendance',()=>{
+  const data = {...snapshot(),asOf:'2026-12-20'};
+  const entries = [...'ABCDE'].map((id,i)=>[id,[75,63,59,30,3][i],[338,315,222,211,19][i]]);
+  data.teams = entries.map(([id])=>({id,benchmark:{eventRate:20,repeatRate:null}}));
+  const prior = {startDate:'2026-08-09',shortName:'夏',teams:{C:{participants:10,members:100,rate:10}},total:{rate:15}};
+  const events = {asOf:data.asOf,events:[prior],grandFesEntries:{asOf:data.asOf,entries}};
+  const catalog = ()=>buildResearch(data,null,null,events);
+  const first = catalog(), key='event-2027-01-31';
+  assert.equal(read(first,'eventTotal','C').value,69);
+  assert.equal(read(first,'eventAvg','C').detail,'対象 2回');
+  assert.equal(read(first,'eventPeak','C').detail,'第3回グランドフェス');
+  assert.equal(read(first,'aboveTotal','C').value,1);
+  assert.equal(read(first,'aboveTotal','E').value,0);
+  assert.equal(read(first,key,'E').detail,'3 / 19人');
+  assert.equal(read(first,'repeat','E').value,null);
+  assert.equal(events.events.length,1);
+  data.asOf=events.asOf='2027-02-01';
+  assert.equal(catalog().some(m=>m.id===key),false);
+  events.grandFesAttendance={asOf:data.asOf,entries:entries.map(([id,n,d])=>[id,n-1,d])};
+  assert.equal(read(catalog(),'eventTotal','C').value,68);
+  assert.equal(read(catalog(),key,'E').detail,'2 / 19人');
+  events.events.unshift({...prior,startDate:'2027-01-31',name:'第3回グランドフェス'});
+  assert.equal(catalog().filter(m=>m.id===key).length,1);
+  assert.equal(read(catalog(),'eventTotal','C').value,20);
+});
