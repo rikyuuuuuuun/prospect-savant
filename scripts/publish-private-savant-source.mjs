@@ -1,3 +1,4 @@
+import { updateGrandFes } from './grand-fes-entries.mjs';
 import { assertDailyTrialAvailability } from './daily-trial-availability.mjs';
 import { readRetentionAvailability, retentionRate, emptySourceValue } from './retention-availability.mjs';
 import { applyWithdrawalBaseline } from './withdrawal-history.mjs';
@@ -381,6 +382,7 @@ async function publishInto(root, snapshot) {
   if (snapshot.withdrawalHistory) data.withdrawalHistory = applyWithdrawalBaseline(snapshot.withdrawalHistory, data);
   else delete data.withdrawalHistory;
   updateEventHistory(events, ranges.events, data.snapshotId, asOf);
+  updateGrandFes(events, ranges.events, asOf);
   updateRetentionCurve(retention, ranges.curve, data.snapshotId, asOf, data.retentionAvailability);
   updateSchoolAge(schoolAge, ranges.schoolAge, data.snapshotId, asOf, data.retentionAvailability);
   const output = {
