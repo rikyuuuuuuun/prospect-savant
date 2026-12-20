@@ -60,6 +60,17 @@ test('A72:I78 counts are checked, dated and retained across the attendance switc
  }
  r[77]=['全体',40,36,16,16/36,100,32,0.32,0];
  assert.ok(updateGrandFes(h,r,'2027-01-31'));
+ for(const [offset,title] of [[79,'GF2027大会限定'],[87,'GF2027全イベント']]){
+   r[offset]=[title];
+   for(let j=1;j<=6;j++)r[offset+j]=structuredClone(r[71+j]);
+ }
+ assert.ok(updateGrandFes(h,r,'2027-01-31'));
+ assert.equal(h.grandFesEntries.comparisons.cup.A.returning,4);
+ const invalid=structuredClone(r);invalid[88][8]=1;
+ const isolated=structuredClone(h);
+ assert.ok(updateGrandFes(isolated,invalid,'2027-01-31'));
+ assert.equal(isolated.grandFesEntries.comparisons,undefined);
+ assert.deepEqual(isolated.grandFesEntries.repeat,h.grandFesEntries.repeat);
  assert.equal(h.grandFesEntries.repeat.A.unique,9);
  assert.equal(h.grandFesEntries.repeat.all.returning,16);
  assert.ok(!JSON.stringify(h).includes('private'));
@@ -74,5 +85,6 @@ test('A72:I78 counts are checked, dated and retained across the attendance switc
  actual.forEach((a,i)=>r[i+34]=[...Array(11),...a]);
  assert.ok(updateGrandFes(h,r,'2027-02-01'));
  assert.ok(!h.grandFesEntries);
+ assert.equal(h.grandFesAttendance.comparisons.combined.all.total,100);
  assert.deepEqual(h.grandFesAttendance.repeat,h.previousFestival.repeat);
 });

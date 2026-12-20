@@ -69,12 +69,12 @@ function refreshEntries(history, range, asOf) {
 }
 
 // The private sheet resolves people. Only validated integer counts leave it.
-function repeatCounts(range, entries) {
-  if (range[71]?.[0] !== 'GF2027リピート') return null;
+function repeatCounts(range, entries, start=71, title='GF2027リピート') {
+  if (range[start]?.[0] !== title) return null;
   const repeat = {};
   const matches = (n,d,v) => d ? Number.isFinite(v) && Math.abs(v-n/d)<1e-7 : !v;
   for (const [i,id] of [...teams,'全体'].entries()) {
-    const [label,count,unique,returning,share,total,repeated,rate,missing] = range[72+i] || [];
+    const [label,count,unique,returning,share,total,repeated,rate,missing] = range[start+1+i] || [];
     const expected = i<5 ? entries[i][1] : entries.reduce((n,r)=>n+r[1],0);
     if (label!==(i===5?id:id+'チーム') || count!==expected || missing!==0 ||
         ![unique,returning,total,repeated].every(n=>Number.isSafeInteger(n)&&n>=0) ||
@@ -92,6 +92,17 @@ export function updateGrandFes(history,range,asOf) {
   const current = candidate.grandFesAttendance || candidate.grandFesEntries;
   if (valid && current) {
     const repeat = repeatCounts(range,current.entries);
+    // Comparisons are independent of the historical scoring cohort.
+    delete current.comparisons;
+    const cup = repeatCounts(range,current.entries,79,'GF2027大会限定');
+    const combined = repeatCounts(range,current.entries,87,'GF2027全イベント');
+    if (repeat && cup && combined && [...teams,'all'].every(id =>
+        cup[id].unique===repeat[id].unique && combined[id].unique===cup[id].unique &&
+        combined[id].returning>=cup[id].returning)) {
+      current.comparisons = {cup,combined};
+    } else if (range[79]?.[0] || range[87]?.[0] || history.grandFesEntries?.comparisons || history.grandFesAttendance?.comparisons) {
+      console.warn('GRAND_FES_COMPARISONS_UNAVAILABLE');
+    }
     if (repeat) current.repeat = repeat;
     else if (range[71]?.[0] || current.repeat || history.grandFesEntries?.repeat || history.grandFesAttendance?.repeat) {
       console.warn('GRAND_FES_REPEAT_RECONCILIATION_FAILED');
