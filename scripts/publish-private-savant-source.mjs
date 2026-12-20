@@ -381,8 +381,8 @@ async function publishInto(root, snapshot) {
   else delete data.admissionConversionHistory;
   if (snapshot.withdrawalHistory) data.withdrawalHistory = applyWithdrawalBaseline(snapshot.withdrawalHistory, data);
   else delete data.withdrawalHistory;
-  updateEventHistory(events, ranges.events, data.snapshotId, asOf);
   updateGrandFes(events, ranges.events, asOf);
+  updateEventHistory(events, ranges.events, data.snapshotId, asOf);
   updateRetentionCurve(retention, ranges.curve, data.snapshotId, asOf, data.retentionAvailability);
   updateSchoolAge(schoolAge, ranges.schoolAge, data.snapshotId, asOf, data.retentionAvailability);
   const output = {
