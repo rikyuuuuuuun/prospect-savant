@@ -97,6 +97,34 @@ function scoreTeams(teams, weights, minimumSample) {
   }
 }
 
+// Add one observation to the mean, keeping the held-event ledger and repeat
+// cohort intact. The previous publication uses its own Grand Fes observation.
+function scoreFestival(teams, history, festival, current) {
+  if (!festival || !teams?.some(t => t.id === 'E') ||
+      history.events.some(e => e.startDate === '2027-01-31' && /グランドフェス|GRAND\s*FES/i.test(e.name))) return;
+  const rows = festival.entries;
+  if (!Array.isArray(rows) || rows.length !== 5 || rows.some((row,i) =>
+      row?.[0] !== 'ABCDE'[i] || !Number.isInteger(row[1]) || row[1]<0 ||
+      !Number.isInteger(row[2]) || row[2]<=0 || row[1]>row[2])) throw Error('FES_TEAM_TOTALS_INVALID');
+  const rates = new Map(rows.map(([id,n,m]) => [id,100*n/m]));
+  const maximum = Math.max(history.historicalMaxRate,...rates.values());
+  for (const team of teams) {
+    const id = team.id, ev = team.metricEvidence?.event;
+    if (!ev || !rates.has(id)) continue;
+    const prior = history.events.map(e => e.teams[id])
+      .filter(t => t && t.eligible !== false && Number.isFinite(t.rate) && t.members>0);
+    if (!Number.isFinite(team.metrics.event) && (prior.length || id !== 'E')) continue;
+    const average = (prior.reduce((sum,t) => sum + 100*t.participants/t.members,0) + rates.get(id))/(prior.length+1);
+    const fields = {averageRate:Number(average.toFixed(1)), participationScore:Math.min(100,100*average/maximum),
+      eventCount:prior.length+1};
+    Object.assign(ev,fields);
+    if (team.benchmark) team.benchmark.eventRate = fields.averageRate;
+    if (team.metrics.event == null) team.metrics.event = 0; // first eligible event, no repeat score yet
+    if (current) Object.assign(history.teams[id],fields);
+  }
+  if (current) history.historicalMaxRate = maximum;
+}
+
 // Project the verified anonymous snapshot into staff-facing scores at bundle build
 // time. Keep source files, Sheets reconciliation and historical records intact.
 export function projectContinuousScores(source, sourceEvents, minimumSample = 20, sourceAuxiliary = {}) {
@@ -104,6 +132,10 @@ export function projectContinuousScores(source, sourceEvents, minimumSample = 20
   const auxiliary = structuredClone(sourceAuxiliary);
   const originalVersion = data.scoreVersion;
   includeETeam(data, events, auxiliary);
+  if (data.comparison && events.previousFestival?.publication === data.comparison.previousAsOf)
+    scoreFestival(data.comparison.teams, events, events.previousFestival, false);
+  const festival = events.grandFesAttendance || (data.asOf <= '2027-01-31' && events.grandFesEntries);
+  scoreFestival(data.teams, events, festival, true);
   const scoringSource = structuredClone(data);
   scoreTeams(data.teams, data.weights, minimumSample);
   data.sourceScoreVersion = originalVersion;
@@ -116,7 +148,7 @@ export function projectContinuousScores(source, sourceEvents, minimumSample = 20
   const currentEvidence = Object.fromEntries(data.teams.map(team => [team.id, team.metricEvidence]));
   const previousEvidence = Object.fromEntries((data.comparison?.teams || []).map(team => [team.id, team.metricEvidence]));
   for (const team of data.teams) {
-    const context = baseNote(team.note);
+    const context = Number.isFinite(team.metrics.event) ? baseNote(team.note).replace('対象イベントの開催前はイベント力を保留します。','') : baseNote(team.note);
     const previousTeam = data.comparison?.scoreVersion === data.scoreVersion
       ? data.comparison.teams.find(item => item.id === team.id) : null;
     if (team.metricEvidence && Object.values(team.metrics).every(Number.isFinite)) {

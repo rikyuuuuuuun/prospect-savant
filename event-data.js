@@ -266,22 +266,22 @@ window.PROSPECT_EVENT_HISTORY = Object.freeze({
     "entries": [
       [
         "A",
-        72,
+        74,
         338
       ],
       [
         "B",
-        61,
+        63,
         315
       ],
       [
         "C",
-        58,
+        59,
         222
       ],
       [
         "D",
-        29,
+        30,
         211
       ],
       [

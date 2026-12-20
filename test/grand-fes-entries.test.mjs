@@ -33,3 +33,21 @@ test('inconsistent input retains dated last valid counts, expiry removes them',(
  updateGrandFes(h,fixture(),'2027-01-31');
  assert.ok(!h.grandFesEntries);
 });
+test('checked actuals replace entries, freeze the day denominator and survive retries',()=>{
+ const h={events:[],asOf:'2027-01-30'},r=fixture();
+ updateGrandFes(h,r,'2027-01-31');h.asOf='2027-01-31';
+ const actual=[['GF2027実参加'],...Array.from('ABCDE',id=>[id+'チーム',4]),['受付合計',20,null,0,'未確定'],['チーム計',20,null,null,'確認済']];
+ actual.forEach((row,i)=>r[34+i]=[...Array(11),...row]);
+ updateGrandFes(h,r,'2027-02-01');
+ assert.equal(h.grandFesEntries,undefined);assert.equal(h.grandFesAttendance,undefined);
+ assert.equal(h.previousFestival.entries[0][1],10);
+ h.asOf='2027-02-01';
+ r[40][15]='確定';r[40][12]=21;
+ assert.equal(updateGrandFes(h,r,'2027-02-01'),false);
+ r[40][12]=20;r[26][13]=123;
+ assert.ok(updateGrandFes(h,r,'2027-02-01'));
+ assert.deepEqual(h.grandFesAttendance.entries[0],['A',4,100]);
+ const prior=structuredClone(h);updateGrandFes(h,r,'2027-02-01');assert.deepEqual(h,prior);
+ h.events.push({startDate:'2027-01-31',name:'第3回グランドフェス'});
+ updateGrandFes(h,r,'2027-02-02');assert.equal(h.grandFesAttendance,undefined);
+});

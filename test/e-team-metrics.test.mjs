@@ -14,6 +14,8 @@ const read = async file => parseFrozenJson(await readFile(new URL('../' + file, 
 
 async function fixture() {
   const [data, events, curve, schoolAge, trial] = await Promise.all(['data.js', 'event-data.js', 'retention-data.js', 'school-age-data.js', 'trial-data.js'].map(read));
+  // This synthetic baseline models four E members before their first event.
+  delete events.grandFesEntries; delete events.grandFesAttendance; delete events.previousFestival;
   trial.today = { status: 'ok', date: data.asOf, total: 0, teams: Object.fromEntries(data.teams.map(team => [team.id, 0])) };
   const e = { asOf: data.asOf, definition: data.admissionConversion.definition, members: 4, allMembers: data.headline.members + 4,
     annual: { trials: 5, admissions: 0, previousTrials: 0, previousAdmissions: 0 } };
@@ -183,4 +185,24 @@ test('formally launched E receipts use the common exclusion and daily reconcilia
   const result = aggregateDispositionTrials({ intakeRows: [row], targetDate: '2026-11-11', teamIds: ids,
     sheets: [{ owner: 'E', spreadsheetId: 'private-fixture', title: 'fixture', headerRow: 1, dateColumn: ['date', '2026-11-11'], noteColumn: ['', 'LINE受付ID:FORM-test'] }] });
   assert.equal(result.aggregates.E.today, 0);
+});
+
+test('festival counts once in event, overall and rank, E uses participation only', async () => {
+  const {data,events}=await fixture();
+  const baseline=projectContinuousScores(data,events);
+  const entries=Array.from('ABCDE',id=>[id,1,4]);
+  events.grandFesAttendance={asOf:data.asOf,entries};
+  const result=projectContinuousScores(data,events);
+  assert.equal(result.events.events.length,baseline.events.events.length);
+  const e=result.data.teams.at(-1);
+  assert.equal(e.metricEvidence.event.eventCount,1);
+  assert.equal(e.benchmark.eventRate,25);
+  assert.equal(e.metrics.event,Math.round(35+50*25/result.events.historicalMaxRate));
+  assert.ok(e.overall>baseline.data.teams.at(-1).overall);
+  for(const t of result.data.teams){
+    assert.equal(t.rank,1+result.data.teams.filter(o=>o.overall>t.overall).length);
+    assert.equal(t.benchmark.repeatRate,baseline.data.teams.find(o=>o.id===t.id).benchmark.repeatRate);
+  }
+  events.grandFesEntries={asOf:data.asOf,entries:entries.map(([id])=>[id,3,4])};
+  assert.deepEqual(projectContinuousScores(data,events).data.teams,result.data.teams);
 });
