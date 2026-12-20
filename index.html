@@ -5334,15 +5334,24 @@
             registration.innerHTML = block('第3回グランドフェス', '2027年1月31日開催 ｜ ' + entryDate + ' 集計',
               (actual ? '<p class="cx-sub">チーム別参加率（実参加人数 / 会員数）</p>' : '<p class="cx-sub">チーム別申込率（申込人数 / 会員数）</p>') + hbars(rows, Math.max(30, Math.ceil(rows[0].value / 10) * 10)),
               '<strong>' + (actual ? '実参加 ' : '申込 ') + total + '人 ／ 定員 400人　全体' + (actual ? '参加率 ' : '申込率 ') + num(total * 100 / members, 1) + '%</strong>');
-            if (festival.repeat) {
-              const all = festival.repeat.all;
-              const bars = ids.map(id=>{
-                const r=festival.repeat[id];
-                const value=r.unique ? 100*r.returning/r.unique : null;
-                return {id,value,display:value===null?'—':num(value,1)+'%',sub:r.returning+'人 / '+r.unique+'人'};
-              });
-              registration.innerHTML += block('今回のリピート率', '過去の対象イベントにも参加した人 / 今回の実人数', hbars(bars,100),
-                '<strong>'+all.returning+'人 / '+all.unique+'人　'+num(100*all.returning/all.unique,1)+'%</strong>');
+            for (const [key,label,note] of [
+              ['cup','大会限定','第1・2回グランドフェスの参加履歴と照合'],
+              ['combined','全イベント','過去の大会と練習会を含む。人物IDのない記録は除外']
+            ]) {
+              const group = festival.comparisons?.[key];
+              if (!group) continue;
+              for (const [title,n,d,definition] of [
+                ['今回のリピート率','returning','unique','過去にも参加した人 / 今回の実人数'],
+                ['累積継続参加率','repeated','total','2回以上参加した人 / 累積実人数']
+              ]) {
+                const bars = ids.map(id=>{
+                  const r=group[id],value=r[d]?100*r[n]/r[d]:null;
+                  return {id,value,display:value===null?'—':num(value,1)+'%',sub:r[n]+'人 / '+r[d]+'人'};
+                });
+                const r=group.all;
+                registration.innerHTML += block(label+'｜'+title, definition+'。'+note, hbars(bars,100),
+                  '<strong>全体 '+r[n]+'人 / '+r[d]+'人　'+num(100*r[n]/r[d],1)+'%</strong>');
+              }
             }
             addAbove(section, registration);
           }
@@ -5625,17 +5634,22 @@
           const n = evaluated(t).length;
           return n ? {value:t.benchmark?.eventRate,detail:`対象 ${n}回`} : null;
         },1);
-        metric('repeat','イベント','継続参加率','%','対象イベントに2回以上参加した人の割合（累積20人・2回以上の開催から評価）',
+        metric('repeat','イベント','継続参加率','%','評価対象の練習会と第3回大会で2回以上参加した人の割合（累積20人・2回以上の開催から評価）',
           t => {
             const r = festival?.repeat?.[t.id];
             return r ? {value:t.benchmark?.repeatRate,detail:r.repeated+' / '+r.total+'人'}
               : held.some(e => eligible(e,t)) ? t.benchmark?.repeatRate : null;
           }, 1);
         if (festival?.repeat && datesMatch(events)) {
-          metric('gfRepeat','イベント','第3回グランドフェスのリピート率','%','今回の実人数のうち、過去の対象イベントにも参加した人の割合',t=>{
-            const r=festival.repeat[t.id];
-            return r ? share(r.returning,r.unique) : null;
-          },1);
+          for (const [key,label,note] of [
+            ['cup','大会限定','第1〜3回グランドフェス'],
+            ['combined','全イベント','大会と練習会（人物IDあり）']
+          ]) {
+            const group=festival.comparisons?.[key];
+            if (!group) continue;
+            metric(key+'Repeat','イベント',label+'｜今回のリピート率','%',note+'。過去にも参加した人 / 今回の実人数',t=>share(group[t.id].returning,group[t.id].unique),1);
+            metric(key+'Cumulative','イベント',label+'｜累積継続参加率','%',note+'。2回以上参加した人 / 累積実人数',t=>share(group[t.id].repeated,group[t.id].total),1);
+          }
         }
         metric('eventTotal','イベント','イベントの延べ参加人数','人','評価対象回の合計。複数回の参加を含む', t => {
           const counts = evaluated(t).map(e => e.teams[t.id].participants);
@@ -6108,7 +6122,7 @@
         const breakdowns = {
           retention: ['定着・進学', ['month3','month6','month12','month24','month36','month48']],
           admission: ['体験・入会', ['trials','converted','conversion','pending','priorRate','actual']],
-          event: ['イベント', ['eventAvg','repeat','eventPeak','aboveTotal','eventTotal','gfRepeat']],
+          event: ['イベント', ['eventAvg','repeat','eventPeak','aboveTotal','eventTotal','cupRepeat','cupCumulative','combinedRepeat','combinedCumulative']],
           growth: ['大会', ['topChildren','top10','top10to20','top20to30','weightedPoints','perChild']],
           family: ['紹介・流入', ['referrals','invited','siblings','referralRate','siblingMix']],
         };

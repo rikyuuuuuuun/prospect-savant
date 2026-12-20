@@ -290,6 +290,84 @@ window.PROSPECT_EVENT_HISTORY = Object.freeze({
         19
       ]
     ],
+    "comparisons": {
+      "cup": {
+        "A": {
+          "unique": 78,
+          "returning": 47,
+          "total": 157,
+          "repeated": 72
+        },
+        "B": {
+          "unique": 64,
+          "returning": 35,
+          "total": 160,
+          "repeated": 58
+        },
+        "C": {
+          "unique": 59,
+          "returning": 29,
+          "total": 118,
+          "repeated": 40
+        },
+        "D": {
+          "unique": 30,
+          "returning": 14,
+          "total": 60,
+          "repeated": 22
+        },
+        "E": {
+          "unique": 3,
+          "returning": 0,
+          "total": 3,
+          "repeated": 0
+        },
+        "all": {
+          "unique": 234,
+          "returning": 125,
+          "total": 499,
+          "repeated": 192
+        }
+      },
+      "combined": {
+        "A": {
+          "unique": 78,
+          "returning": 64,
+          "total": 279,
+          "repeated": 166
+        },
+        "B": {
+          "unique": 64,
+          "returning": 50,
+          "total": 257,
+          "repeated": 151
+        },
+        "C": {
+          "unique": 59,
+          "returning": 38,
+          "total": 149,
+          "repeated": 75
+        },
+        "D": {
+          "unique": 30,
+          "returning": 22,
+          "total": 93,
+          "repeated": 44
+        },
+        "E": {
+          "unique": 3,
+          "returning": 0,
+          "total": 3,
+          "repeated": 0
+        },
+        "all": {
+          "unique": 234,
+          "returning": 174,
+          "total": 782,
+          "repeated": 436
+        }
+      }
+    },
     "repeat": {
       "A": {
         "unique": 78,
