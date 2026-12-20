@@ -266,12 +266,12 @@ window.PROSPECT_EVENT_HISTORY = Object.freeze({
     "entries": [
       [
         "A",
-        75,
+        78,
         338
       ],
       [
         "B",
-        63,
+        65,
         315
       ],
       [
@@ -289,6 +289,44 @@ window.PROSPECT_EVENT_HISTORY = Object.freeze({
         3,
         19
       ]
-    ]
+    ],
+    "repeat": {
+      "A": {
+        "unique": 78,
+        "returning": 48,
+        "total": 247,
+        "repeated": 119
+      },
+      "B": {
+        "unique": 64,
+        "returning": 41,
+        "total": 215,
+        "repeated": 106
+      },
+      "C": {
+        "unique": 59,
+        "returning": 29,
+        "total": 116,
+        "repeated": 47
+      },
+      "D": {
+        "unique": 30,
+        "returning": 20,
+        "total": 76,
+        "repeated": 33
+      },
+      "E": {
+        "unique": 3,
+        "returning": 0,
+        "total": 3,
+        "repeated": 0
+      },
+      "all": {
+        "unique": 234,
+        "returning": 138,
+        "total": 655,
+        "repeated": 305
+      }
+    }
   }
 });
