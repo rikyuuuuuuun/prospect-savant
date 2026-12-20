@@ -1,6 +1,6 @@
 window.PROSPECT_RETENTION_CURVE = Object.freeze({
-  "snapshotId": "savant-2026-12-20-0730-trial-ytd-v1",
-  "asOf": "2026-12-20",
+  "snapshotId": "savant-2026-12-21-0730-trial-ytd-v1",
+  "asOf": "2026-12-21",
   "minimumSample": 20,
   "months": [
     1,
@@ -19,20 +19,20 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
       99.7,
       98,
       93.3,
-      86.2,
-      79,
-      68.3,
+      86.3,
+      79.1,
+      68.2,
       55.8,
       38.4,
       31.5
     ],
     "samples": [
-      1907,
-      1813,
-      1720,
-      1476,
-      1436,
-      1267,
+      1908,
+      1816,
+      1723,
+      1477,
+      1440,
+      1268,
       1007,
       497,
       178
@@ -45,7 +45,7 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
         98.5,
         94.9,
         88.9,
-        82.6,
+        82.7,
         69.1,
         58.5,
         41.4,
@@ -54,9 +54,9 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
       "samples": [
         678,
         652,
-        609,
+        611,
         540,
-        523,
+        527,
         489,
         434,
         290,
@@ -68,9 +68,9 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
         100,
         98.7,
         94,
-        86.5,
+        86.6,
         79.4,
-        73.3,
+        73.1,
         58,
         34.3,
         null
@@ -78,10 +78,10 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
       "samples": [
         546,
         526,
-        499,
-        431,
+        500,
+        432,
         423,
-        378,
+        379,
         326,
         207,
         0
@@ -101,7 +101,7 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
       ],
       "samples": [
         400,
-        382,
+        383,
         371,
         309,
         305,
@@ -114,7 +114,7 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
     "D": {
       "rates": [
         100,
-        96.4,
+        96.5,
         92.5,
         87.2,
         79.5,
@@ -124,8 +124,8 @@ window.PROSPECT_RETENTION_CURVE = Object.freeze({
         null
       ],
       "samples": [
-        278,
-        253,
+        279,
+        255,
         241,
         196,
         185,
