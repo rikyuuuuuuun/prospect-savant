@@ -1,6 +1,6 @@
 window.PROSPECT_EVENT_HISTORY = Object.freeze({
-  "snapshotId": "savant-2026-12-21-0730-trial-ytd-v1",
-  "asOf": "2026-12-21",
+  "snapshotId": "savant-2026-12-22-0730-trial-ytd-v1",
+  "asOf": "2026-12-22",
   "latestEventId": "event-2026-high",
   "scoringVersion": "v7-operational-member-denominator",
   "memberDefinition": {
@@ -262,7 +262,153 @@ window.PROSPECT_EVENT_HISTORY = Object.freeze({
   ],
   "note": "一般会員が参加できる合同練習会などだけを掲載・評価します。大会参加者限定の大会用・大会特別練習は履歴を保持したまま非集計です。参加率は開催日時点の人物単位運用会員を分母に算出し、休会・退会予定を含め、退会・削除を除外します。Dチームは2025年4月の発足後だけを評価します。イベント力は平均実参加率70％＋累積継続参加率30％を、それぞれ対象実績のMAX＝100点で換算します。開催前の回は予定・暫定として別表示し、点数・参加率・ランキング・開催回数には含めません。",
   "grandFesEntries": {
-    "asOf": "2026-12-21",
+    "asOf": "2026-12-22",
+    "entries": [
+      [
+        "A",
+        93,
+        338
+      ],
+      [
+        "B",
+        74,
+        315
+      ],
+      [
+        "C",
+        66,
+        222
+      ],
+      [
+        "D",
+        38,
+        211
+      ],
+      [
+        "E",
+        3,
+        19
+      ]
+    ],
+    "comparisons": {
+      "cup": {
+        "A": {
+          "unique": 93,
+          "returning": 55,
+          "total": 164,
+          "repeated": 75
+        },
+        "B": {
+          "unique": 74,
+          "returning": 43,
+          "total": 162,
+          "repeated": 63
+        },
+        "C": {
+          "unique": 66,
+          "returning": 34,
+          "total": 120,
+          "repeated": 42
+        },
+        "D": {
+          "unique": 38,
+          "returning": 19,
+          "total": 63,
+          "repeated": 25
+        },
+        "E": {
+          "unique": 3,
+          "returning": 0,
+          "total": 3,
+          "repeated": 0
+        },
+        "all": {
+          "unique": 274,
+          "returning": 151,
+          "total": 513,
+          "repeated": 205
+        }
+      },
+      "combined": {
+        "A": {
+          "unique": 93,
+          "returning": 74,
+          "total": 284,
+          "repeated": 166
+        },
+        "B": {
+          "unique": 74,
+          "returning": 59,
+          "total": 258,
+          "repeated": 152
+        },
+        "C": {
+          "unique": 66,
+          "returning": 43,
+          "total": 151,
+          "repeated": 75
+        },
+        "D": {
+          "unique": 38,
+          "returning": 27,
+          "total": 96,
+          "repeated": 46
+        },
+        "E": {
+          "unique": 3,
+          "returning": 0,
+          "total": 3,
+          "repeated": 0
+        },
+        "all": {
+          "unique": 274,
+          "returning": 203,
+          "total": 793,
+          "repeated": 439
+        }
+      }
+    },
+    "repeat": {
+      "A": {
+        "unique": 93,
+        "returning": 57,
+        "total": 253,
+        "repeated": 120
+      },
+      "B": {
+        "unique": 74,
+        "returning": 48,
+        "total": 218,
+        "repeated": 107
+      },
+      "C": {
+        "unique": 66,
+        "returning": 33,
+        "total": 119,
+        "repeated": 48
+      },
+      "D": {
+        "unique": 38,
+        "returning": 23,
+        "total": 81,
+        "repeated": 34
+      },
+      "E": {
+        "unique": 3,
+        "returning": 0,
+        "total": 3,
+        "repeated": 0
+      },
+      "all": {
+        "unique": 274,
+        "returning": 161,
+        "total": 672,
+        "repeated": 308
+      }
+    }
+  },
+  "previousFestival": {
+    "publication": "2026-12-21",
     "entries": [
       [
         "A",
@@ -290,84 +436,6 @@ window.PROSPECT_EVENT_HISTORY = Object.freeze({
         19
       ]
     ],
-    "comparisons": {
-      "cup": {
-        "A": {
-          "unique": 81,
-          "returning": 50,
-          "total": 157,
-          "repeated": 73
-        },
-        "B": {
-          "unique": 69,
-          "returning": 40,
-          "total": 160,
-          "repeated": 61
-        },
-        "C": {
-          "unique": 61,
-          "returning": 29,
-          "total": 120,
-          "repeated": 40
-        },
-        "D": {
-          "unique": 34,
-          "returning": 15,
-          "total": 63,
-          "repeated": 22
-        },
-        "E": {
-          "unique": 3,
-          "returning": 0,
-          "total": 3,
-          "repeated": 0
-        },
-        "all": {
-          "unique": 248,
-          "returning": 134,
-          "total": 504,
-          "repeated": 196
-        }
-      },
-      "combined": {
-        "A": {
-          "unique": 81,
-          "returning": 67,
-          "total": 279,
-          "repeated": 166
-        },
-        "B": {
-          "unique": 69,
-          "returning": 55,
-          "total": 257,
-          "repeated": 151
-        },
-        "C": {
-          "unique": 61,
-          "returning": 38,
-          "total": 151,
-          "repeated": 75
-        },
-        "D": {
-          "unique": 34,
-          "returning": 23,
-          "total": 96,
-          "repeated": 44
-        },
-        "E": {
-          "unique": 3,
-          "returning": 0,
-          "total": 3,
-          "repeated": 0
-        },
-        "all": {
-          "unique": 248,
-          "returning": 183,
-          "total": 787,
-          "repeated": 436
-        }
-      }
-    },
     "repeat": {
       "A": {
         "unique": 81,
@@ -403,74 +471,6 @@ window.PROSPECT_EVENT_HISTORY = Object.freeze({
         "unique": 248,
         "returning": 144,
         "total": 663,
-        "repeated": 305
-      }
-    }
-  },
-  "previousFestival": {
-    "publication": "2026-12-20",
-    "entries": [
-      [
-        "A",
-        78,
-        338
-      ],
-      [
-        "B",
-        65,
-        315
-      ],
-      [
-        "C",
-        59,
-        222
-      ],
-      [
-        "D",
-        30,
-        211
-      ],
-      [
-        "E",
-        3,
-        19
-      ]
-    ],
-    "repeat": {
-      "A": {
-        "unique": 78,
-        "returning": 48,
-        "total": 247,
-        "repeated": 119
-      },
-      "B": {
-        "unique": 64,
-        "returning": 41,
-        "total": 215,
-        "repeated": 106
-      },
-      "C": {
-        "unique": 59,
-        "returning": 29,
-        "total": 116,
-        "repeated": 47
-      },
-      "D": {
-        "unique": 30,
-        "returning": 20,
-        "total": 76,
-        "repeated": 33
-      },
-      "E": {
-        "unique": 3,
-        "returning": 0,
-        "total": 3,
-        "repeated": 0
-      },
-      "all": {
-        "unique": 234,
-        "returning": 138,
-        "total": 655,
         "repeated": 305
       }
     }
