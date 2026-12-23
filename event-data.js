@@ -1,6 +1,6 @@
 window.PROSPECT_EVENT_HISTORY = Object.freeze({
-  "snapshotId": "savant-2026-12-23-0730-trial-ytd-v1",
-  "asOf": "2026-12-23",
+  "snapshotId": "savant-2026-12-24-0730-trial-ytd-v1",
+  "asOf": "2026-12-24",
   "latestEventId": "event-2026-high",
   "scoringVersion": "v7-operational-member-denominator",
   "memberDefinition": {
@@ -408,21 +408,21 @@ window.PROSPECT_EVENT_HISTORY = Object.freeze({
     }
   },
   "previousFestival": {
-    "publication": "2026-12-22",
+    "publication": "2026-12-23",
     "entries": [
       [
         "A",
-        93,
+        97,
         338
       ],
       [
         "B",
-        74,
+        75,
         315
       ],
       [
         "C",
-        66,
+        68,
         222
       ],
       [
@@ -438,22 +438,22 @@ window.PROSPECT_EVENT_HISTORY = Object.freeze({
     ],
     "repeat": {
       "A": {
-        "unique": 93,
-        "returning": 57,
-        "total": 253,
-        "repeated": 120
+        "unique": 97,
+        "returning": 59,
+        "total": 255,
+        "repeated": 121
       },
       "B": {
-        "unique": 74,
-        "returning": 48,
+        "unique": 75,
+        "returning": 49,
         "total": 218,
-        "repeated": 107
+        "repeated": 108
       },
       "C": {
-        "unique": 66,
-        "returning": 33,
-        "total": 119,
-        "repeated": 48
+        "unique": 68,
+        "returning": 34,
+        "total": 120,
+        "repeated": 49
       },
       "D": {
         "unique": 38,
@@ -468,10 +468,10 @@ window.PROSPECT_EVENT_HISTORY = Object.freeze({
         "repeated": 0
       },
       "all": {
-        "unique": 274,
-        "returning": 161,
-        "total": 672,
-        "repeated": 308
+        "unique": 281,
+        "returning": 165,
+        "total": 675,
+        "repeated": 311
       }
     }
   }
