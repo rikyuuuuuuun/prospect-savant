@@ -1,6 +1,6 @@
 window.PROSPECT_SCHOOL_AGE_RETENTION = Object.freeze({
-  "snapshotId": "savant-2026-12-24-0730-trial-ytd-v1",
-  "asOf": "2026-12-24",
+  "snapshotId": "savant-2026-12-25-0730-trial-ytd-v1",
+  "asOf": "2026-12-25",
   "minimumSample": 20,
   "milestones": [
     "年長→小1",
